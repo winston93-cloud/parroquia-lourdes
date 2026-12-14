@@ -93,7 +93,8 @@ export function InstitucionalLayout() {
           })}
         </nav>
         <a className="btn-primary inst-nav__cta" href="#ubicacion">
-          Soy nuevo / Visítanos
+          <span className="inst-nav__cta-full">Soy nuevo / Visítanos</span>
+          <span className="inst-nav__cta-short">Visítanos</span>
         </a>
       </header>
 
@@ -409,7 +410,7 @@ export function InstitucionalLayout() {
         .inst-nav__brand strong {
           display: block;
           font-family: var(--font-display);
-          font-size: 1rem;
+          font-size: 0.92rem;
           line-height: 1.2;
         }
         .inst-nav__brand small {
@@ -448,8 +449,26 @@ export function InstitucionalLayout() {
         }
         .inst-nav__cta {
           margin-left: auto;
-          font-size: 0.88rem;
-          padding-inline: 1rem;
+          font-size: 0.82rem;
+          padding-inline: 0.85rem;
+          flex-shrink: 0;
+        }
+        .inst-nav__cta-full {
+          display: none;
+        }
+        .inst-nav__cta-short {
+          display: inline;
+        }
+        @media (min-width: 480px) {
+          .inst-nav__cta-full {
+            display: inline;
+          }
+          .inst-nav__cta-short {
+            display: none;
+          }
+          .inst-nav__brand strong {
+            font-size: 1rem;
+          }
         }
         @media (min-width: 1024px) {
           .inst-nav__links {
@@ -457,6 +476,8 @@ export function InstitucionalLayout() {
           }
           .inst-nav__cta {
             margin-left: 0;
+            font-size: 0.88rem;
+            padding-inline: 1rem;
           }
         }
 
@@ -513,6 +534,22 @@ export function InstitucionalLayout() {
           display: flex;
           flex-wrap: wrap;
           gap: 0.75rem;
+        }
+        @media (max-width: 640px) {
+          .inst-hero__actions {
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            max-width: 22rem;
+          }
+          .inst-hero__actions :global(.btn-primary),
+          .inst-hero__actions :global(.btn-ghost) {
+            width: 100%;
+            justify-content: center;
+          }
+          .inst-hero__copy {
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+          }
         }
 
         .inst-strip {

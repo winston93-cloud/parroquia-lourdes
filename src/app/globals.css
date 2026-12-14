@@ -351,19 +351,39 @@ body {
 }
 
 @media (max-width: 640px) {
+  /* Espacio para el switcher fijo abajo (no tapar CTAs / footer) */
+  .inst,
+  .dev,
+  .com {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .inst-hero,
+  .dev-hero,
+  .com-hero {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
   .vista-switcher {
     top: auto;
-    bottom: 0.75rem;
+    bottom: max(0.65rem, env(safe-area-inset-bottom, 0px));
     right: 0.5rem;
     left: 0.5rem;
     max-width: none;
     justify-content: space-between;
+    padding: 0.4rem 0.45rem 0.4rem 0.7rem;
+  }
+  .vista-switcher__label {
+    font-size: 0.65rem;
   }
   .vista-switcher__name {
     display: none;
   }
   .vista-switcher__btn.is-active .vista-switcher__name {
     display: inline;
+    max-width: 7.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
