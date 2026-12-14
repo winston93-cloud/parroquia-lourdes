@@ -96,22 +96,23 @@ export function InstitucionalLayout() {
             </a>
           </div>
         </div>
-        <div className="inst-hero__media">
+        <div className="inst-hero__media hero-media">
           <SafeImage
             src="/images/hero-exterior.jpeg"
             alt="Fachada del templo y gruta de Lourdes al atardecer"
-            className="inst-hero__photo motion-hero-photo"
+            className="inst-hero__photo hero-media__img motion-hero-photo"
             width={1200}
             height={900}
             priority
           />
+          <div className="hero-media__overlay" aria-hidden />
         </div>
       </section>
 
       <section id="horarios" className="inst-strip" aria-label="Horarios destacados">
         <div className="container-narrow inst-strip__grid">
           {horarios.misas.map((b, i) => (
-            <Reveal key={b.titulo} as="article" className="inst-strip__card" delay={i * 80}>
+            <Reveal key={b.titulo} as="article" className="inst-strip__card glass-card" delay={i * 80}>
               <span className="inst-strip__icon" aria-hidden>
                 <Church size={22} strokeWidth={1.75} />
               </span>
@@ -135,7 +136,7 @@ export function InstitucionalLayout() {
             <p className="inst-welcome__name">{identidad.parroco}</p>
             <p>{identidad.bienvenidaParroco}</p>
             <p>{identidad.historia}</p>
-            <aside className="inst-welcome__aside">
+            <aside className="inst-welcome__aside glass-card">
               <h3>Misión</h3>
               <p>{identidad.mision}</p>
               <h3>Visión</h3>
@@ -143,12 +144,16 @@ export function InstitucionalLayout() {
             </aside>
           </Reveal>
           <Reveal as="figure" className="inst-welcome__photo" variant="mask" delay={120}>
-            <SafeImage
-              src="/images/hero-templo.jpeg"
-              alt="Templo y gruta de Nuestra Señora de Lourdes"
-              width={900}
-              height={1100}
-            />
+            <div className="hero-media inst-welcome__frame">
+              <SafeImage
+                src="/images/hero-templo.jpeg"
+                alt="Templo y gruta de Nuestra Señora de Lourdes"
+                width={900}
+                height={1100}
+                className="hero-media__img"
+              />
+              <div className="hero-media__overlay" aria-hidden />
+            </div>
             <figcaption>Templo y gruta · Nuestra Señora de Lourdes</figcaption>
           </Reveal>
         </div>
@@ -181,7 +186,7 @@ export function InstitucionalLayout() {
             })}
           </div>
           {activo && (
-            <Reveal as="article" className="inst-panel" delay={60} key={activo.id}>
+            <Reveal as="article" className="inst-panel glass-card" delay={60} key={activo.id}>
               <div>
                 <div className="inst-panel__head">
                   <span className="inst-panel__icon" aria-hidden>
@@ -221,7 +226,7 @@ export function InstitucionalLayout() {
               <Reveal
                 key={p.id}
                 as="article"
-                className="inst-pastoral__card"
+                className="inst-pastoral__card glass-card"
                 delay={i * 70}
               >
                 <h3 className="motif-dot">{p.nombre}</h3>
@@ -309,9 +314,11 @@ export function InstitucionalLayout() {
           position: sticky;
           top: 0;
           z-index: 40;
-          background: color-mix(in srgb, var(--bg) 94%, transparent);
-          backdrop-filter: blur(8px);
-          border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+          background: color-mix(in srgb, #fff 72%, transparent);
+          backdrop-filter: blur(16px) saturate(1.15);
+          -webkit-backdrop-filter: blur(16px) saturate(1.15);
+          border-bottom: 1px solid color-mix(in srgb, #fff 50%, transparent);
+          box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 5%, transparent);
         }
         .inst-nav__brand {
           display: flex;
@@ -415,19 +422,22 @@ export function InstitucionalLayout() {
         .inst-hero__media {
           width: 100%;
           min-width: 0;
+          aspect-ratio: 4 / 3;
+          box-shadow:
+            0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
+            0 24px 48px color-mix(in srgb, var(--ink) 14%, transparent);
         }
         .inst-hero__photo {
           width: 100%;
-          aspect-ratio: 4 / 3;
+          height: 100%;
           object-fit: cover;
           object-position: center 40%;
-          border-radius: 1rem;
           display: block;
           background: var(--surface);
         }
 
         .inst-strip {
-          background: var(--surface);
+          background: transparent;
           padding: clamp(2rem, 4vw, 3rem) var(--page-margin);
         }
         .inst-strip__grid {
@@ -441,10 +451,8 @@ export function InstitucionalLayout() {
           }
         }
         .inst-strip__card {
-          background: var(--bg);
-          border-radius: 1.15rem;
-          padding: 1.5rem 1.35rem;
-          box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 7%, transparent);
+          border-radius: 1.25rem;
+          padding: 1.6rem 1.4rem;
           min-height: 100%;
         }
         .inst-strip__icon {
@@ -510,11 +518,9 @@ export function InstitucionalLayout() {
           margin: 0 0 1rem;
         }
         .inst-welcome__aside {
-          background: var(--surface);
           padding: 1.5rem 1.35rem;
-          border-radius: 1.15rem;
+          border-radius: 1.25rem;
           margin-top: 1.5rem;
-          box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 5%, transparent);
         }
         .inst-welcome__aside h3 {
           margin: 0 0 0.5rem;
@@ -526,14 +532,18 @@ export function InstitucionalLayout() {
         .inst-welcome__photo {
           margin: 0;
         }
+        .inst-welcome__frame {
+          aspect-ratio: 4 / 5;
+          box-shadow:
+            0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
+            0 18px 40px color-mix(in srgb, var(--ink) 12%, transparent);
+        }
         .inst-welcome__photo :global(img),
         .inst-welcome__photo :global(.img-fallback) {
           width: 100%;
-          aspect-ratio: 4 / 5;
+          height: 100%;
           object-fit: cover;
-          border-radius: 1.15rem;
           display: block;
-          box-shadow: 0 14px 36px color-mix(in srgb, var(--ink) 10%, transparent);
         }
         .inst-welcome__photo figcaption {
           margin-top: 0.75rem;
@@ -574,10 +584,8 @@ export function InstitucionalLayout() {
         .inst-panel {
           display: grid;
           gap: 1.5rem;
-          background: var(--bg);
           padding: clamp(1.35rem, 3vw, 2rem);
-          border-radius: 1.25rem;
-          box-shadow: 0 12px 32px color-mix(in srgb, var(--ink) 8%, transparent);
+          border-radius: 1.35rem;
         }
         @media (min-width: 720px) {
           .inst-panel {
@@ -623,10 +631,8 @@ export function InstitucionalLayout() {
           }
         }
         .inst-pastoral__card {
-          background: var(--surface);
-          border-radius: 1.1rem;
-          padding: 1.35rem 1.25rem;
-          box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 5%, transparent);
+          border-radius: 1.25rem;
+          padding: 1.45rem 1.3rem;
         }
         .inst-pastoral h3 {
           font-size: 1.2rem;
@@ -634,7 +640,7 @@ export function InstitucionalLayout() {
         }
 
         .inst-gal {
-          background: var(--surface);
+          background: transparent;
         }
         .inst-gal__grid {
           display: grid;
@@ -655,9 +661,20 @@ export function InstitucionalLayout() {
           background: transparent;
           cursor: zoom-in;
           overflow: hidden;
-          border-radius: 0.9rem;
+          border-radius: 1rem;
           aspect-ratio: 4 / 3;
-          box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 8%, transparent);
+          box-shadow:
+            0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
+            0 12px 28px color-mix(in srgb, var(--ink) 10%, transparent);
+          transition:
+            transform 300ms var(--ease-out-quart),
+            box-shadow 300ms var(--ease-out-quart);
+        }
+        .inst-gal__item:hover {
+          transform: translateY(-2px) scale(1.02);
+          box-shadow:
+            0 2px 6px color-mix(in srgb, var(--ink) 10%, transparent),
+            0 22px 44px color-mix(in srgb, var(--ink) 16%, transparent);
         }
         .inst-gal__item img,
         .inst-gal__item :global(.img-fallback) {

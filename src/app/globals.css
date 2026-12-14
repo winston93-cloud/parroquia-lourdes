@@ -137,7 +137,7 @@ html {
 
 .btn-primary:hover,
 .btn-ghost:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-primary:active,
@@ -147,9 +147,15 @@ html {
 
 .vista-switcher__btn {
   transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    transform 160ms var(--ease-out-quart);
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 200ms var(--ease-out-quart),
+    box-shadow 220ms ease;
+}
+
+.vista-switcher__btn:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, #fff 14%, transparent);
 }
 
 .vista-switcher__btn:active {
@@ -218,7 +224,7 @@ body {
   border-radius: 50%;
 }
 
-/* ─── Vista switcher (barra fija) ─── */
+/* ─── Vista switcher (glass premium) ─── */
 .vista-switcher {
   position: fixed;
   top: 0.75rem;
@@ -227,12 +233,17 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.4rem 0.35rem 0.75rem;
-  background: color-mix(in srgb, #0f172a 88%, transparent);
+  padding: 0.4rem 0.45rem 0.4rem 0.85rem;
+  background: color-mix(in srgb, #0f172a 72%, transparent);
   color: #fff;
   border-radius: 999px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 28px color-mix(in srgb, #000 28%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 16%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, #000 12%, transparent),
+    0 12px 36px color-mix(in srgb, #0f172a 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent);
   max-width: calc(100vw - 1.5rem);
 }
 
@@ -268,9 +279,12 @@ body {
 }
 
 .vista-switcher__btn.is-active {
-  background: #fff;
+  background: linear-gradient(135deg, #fff 0%, #e8eef7 100%);
   color: #0f172a;
   font-weight: 600;
+  box-shadow:
+    0 4px 14px color-mix(in srgb, #000 18%, transparent),
+    0 0 0 1px color-mix(in srgb, #fff 40%, transparent);
 }
 
 .vista-switcher__num {
@@ -336,19 +350,23 @@ body {
   cursor: pointer;
 }
 
-/* ─── Institucional ─── */
+/* ─── Institucional (luminosa + glass) ─── */
 .inst {
-  --bg: #ffffff;
-  --surface: #f8fafc;
+  --bg: #f5f8fc;
+  --surface: #ffffff;
   --ink: #0f2942;
   --muted: #5b6b7c;
   --accent: #b8860b;
   --accent-ink: #0f2942;
   --field: #0f2942;
   --field-ink: #fff6df;
+  --glow: color-mix(in srgb, #0f2942 22%, transparent);
   --font-display: var(--font-playfair), "Times New Roman", serif;
   --font-body: var(--font-jakarta), system-ui, sans-serif;
-  background: var(--bg);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #dbe7f5 0%, transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, #fff4d8 0%, transparent 45%),
+    var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -360,19 +378,23 @@ body {
   line-height: 1.05;
 }
 
-/* ─── Devocional ─── */
+/* ─── Devocional (cálida + dorado) ─── */
 .dev {
   --bg: #faf7f2;
-  --surface: #f3eee6;
+  --surface: #fffaf3;
   --ink: #1b365d;
   --muted: #5c6b82;
   --accent: #c59b27;
   --accent-ink: #1b365d;
   --field: #1b365d;
   --field-ink: #faf7f2;
+  --glow: color-mix(in srgb, #c59b27 28%, transparent);
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-lora), Georgia, serif;
-  background: var(--bg);
+  background:
+    radial-gradient(1000px 480px at 50% -5%, #f3e4c4 0%, transparent 50%),
+    radial-gradient(800px 400px at 0% 30%, #e8eef7 0%, transparent 45%),
+    var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -384,9 +406,9 @@ body {
   line-height: 1.1;
 }
 
-/* ─── Comunidad ─── */
+/* ─── Comunidad (cielo + dinámica) ─── */
 .com {
-  --bg: #f0f9ff;
+  --bg: #eef8ff;
   --surface: #ffffff;
   --ink: #0c4a6e;
   --muted: #64748b;
@@ -395,9 +417,13 @@ body {
   --sky: #0284c7;
   --field: #0284c7;
   --field-ink: #fff;
+  --glow: color-mix(in srgb, #0284c7 30%, transparent);
   --font-display: var(--font-outfit), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
-  background: var(--bg);
+  background:
+    radial-gradient(1100px 520px at 85% -8%, #bae6fd 0%, transparent 50%),
+    radial-gradient(700px 380px at 0% 20%, #fde68a66 0%, transparent 40%),
+    var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -409,6 +435,74 @@ body {
   line-height: 1.05;
 }
 
+/* Glass + depth primitives */
+.glass-card {
+  background: color-mix(in srgb, #fff 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
+    0 10px 28px color-mix(in srgb, var(--ink) 8%, transparent);
+  transition:
+    transform 300ms var(--ease-out-quart),
+    box-shadow 300ms var(--ease-out-quart),
+    background-color 300ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow:
+    0 2px 4px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 22px 44px color-mix(in srgb, var(--ink) 14%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--field) 10%, transparent),
+    0 0 28px var(--glow, transparent);
+}
+
+.dev-card-surface {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, #1b365d 6%, transparent),
+    0 12px 28px color-mix(in srgb, #c59b27 12%, transparent);
+  transition:
+    transform 300ms var(--ease-out-quart),
+    box-shadow 300ms var(--ease-out-quart);
+}
+
+.dev-card-surface:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 6px color-mix(in srgb, #1b365d 8%, transparent),
+    0 20px 40px color-mix(in srgb, #c59b27 20%, transparent),
+    0 0 24px color-mix(in srgb, #c59b27 18%, transparent);
+}
+
+.hero-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.15rem;
+}
+
+.hero-media__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-media__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #000 40%, transparent) 0%,
+    transparent 42%,
+    color-mix(in srgb, #000 22%, transparent) 100%
+  );
+}
+
 /* Shared utilities tied to vista tokens */
 .btn-primary {
   display: inline-flex;
@@ -418,13 +512,48 @@ body {
   min-height: var(--touch-min);
   padding: 0.75rem 1.35rem;
   border-radius: var(--radius-btn);
-  background: var(--field);
+  background: linear-gradient(
+    135deg,
+    var(--field) 0%,
+    color-mix(in srgb, var(--field) 72%, #7dd3fc) 100%
+  );
   color: var(--field-ink);
   font-weight: 600;
   text-decoration: none;
   border: 0;
   cursor: pointer;
   font-size: 1rem;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, #000 10%, transparent),
+    0 10px 22px var(--glow, color-mix(in srgb, var(--field) 25%, transparent)),
+    inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent);
+  transition:
+    transform 200ms var(--ease-out-quart),
+    box-shadow 250ms ease,
+    filter 250ms ease;
+}
+
+.inst .btn-primary {
+  background: linear-gradient(135deg, #0f2942 0%, #1e4a73 55%, #2f6ea3 100%);
+  color: #fff6df;
+}
+
+.dev .btn-primary {
+  background: linear-gradient(135deg, #1b365d 0%, #2a4f82 45%, #c59b27 140%);
+  color: #faf7f2;
+}
+
+.com .btn-primary {
+  background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 2px 4px color-mix(in srgb, #000 12%, transparent),
+    0 16px 32px var(--glow, color-mix(in srgb, var(--field) 32%, transparent)),
+    inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent);
 }
 
 .btn-ghost {
@@ -435,13 +564,25 @@ body {
   min-height: var(--touch-min);
   padding: 0.75rem 1.35rem;
   border-radius: var(--radius-btn);
-  background: transparent;
+  background: color-mix(in srgb, #fff 55%, transparent);
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-  border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent);
   cursor: pointer;
   font-size: 1rem;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 200ms var(--ease-out-quart),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.btn-ghost:hover {
+  background: color-mix(in srgb, #fff 82%, transparent);
+  border-color: color-mix(in srgb, var(--field) 35%, transparent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .section-pad {

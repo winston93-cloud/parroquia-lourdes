@@ -67,7 +67,7 @@ export function DevocionalLayout() {
           height={1000}
           priority
         />
-        <div className="dev-hero__veil motion-hero-veil" />
+        <div className="dev-hero__veil motion-hero-veil" aria-hidden />
         <div className="dev-hero__content motion-hero-copy">
           <p className="dev-hero__anni">{identidad.aniversario}</p>
           <h2>Nuestra Señora de Lourdes, ruega por nosotros</h2>
@@ -146,7 +146,7 @@ export function DevocionalLayout() {
             />
             <figcaption>Nuestra Señora de Lourdes</figcaption>
           </Reveal>
-          <Reveal className="dev-advocacion__frame" delay={120}>
+          <Reveal className="dev-advocacion__frame dev-card-surface" delay={120}>
             <h2>Advocación mariana</h2>
             <p>
               En esta casa parroquial veneramos a la Virgen en su advocación de
@@ -196,7 +196,7 @@ export function DevocionalLayout() {
           <h2 className="dev-section-title">Sacramentos</h2>
           <div className="dev-sac__grid">
             {sacramentos.map((s) => (
-              <article key={s.id} className="dev-card">
+              <article key={s.id} className="dev-card dev-card-surface">
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
                 <ul>
@@ -319,9 +319,9 @@ export function DevocionalLayout() {
           inset: 0;
           background: linear-gradient(
             180deg,
-            color-mix(in srgb, #0b1c33 25%, transparent) 0%,
-            color-mix(in srgb, #0b1c33 55%, transparent) 45%,
-            color-mix(in srgb, #0b1c33 88%, transparent) 100%
+            color-mix(in srgb, #000 40%, transparent) 0%,
+            transparent 42%,
+            color-mix(in srgb, #0b1c33 78%, transparent) 100%
           );
         }
         .dev-hero__content {
@@ -376,28 +376,31 @@ export function DevocionalLayout() {
           width: 100%;
           border-collapse: separate;
           border-spacing: 0;
-          font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-          background: var(--bg);
+          font-size: clamp(1.1rem, 1.55vw, 1.28rem);
+          background: var(--surface);
           border: 1px solid var(--accent);
           overflow: hidden;
+          box-shadow:
+            0 1px 2px color-mix(in srgb, #1b365d 6%, transparent),
+            0 14px 34px color-mix(in srgb, #c59b27 14%, transparent);
         }
         .dev-board caption {
           font-family: var(--font-display);
-          font-size: clamp(1.45rem, 2.4vw, 1.85rem);
-          padding: 1.15rem 1.35rem;
+          font-size: clamp(1.55rem, 2.6vw, 2rem);
+          padding: 1.35rem 1.55rem;
           text-align: left;
-          background: var(--field);
+          background: linear-gradient(135deg, #1b365d 0%, #2a4f82 70%, #8a7020 160%);
           color: var(--field-ink);
           border: 1px solid var(--accent);
           border-bottom: 0;
         }
         .dev-board th,
         .dev-board td {
-          padding: 1.15rem 1.35rem;
+          padding: 1.35rem 1.55rem;
           border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
           text-align: left;
           vertical-align: top;
-          line-height: 1.45;
+          line-height: 1.5;
         }
         .dev-board tr:last-child td {
           border-bottom: 0;
@@ -441,11 +444,10 @@ export function DevocionalLayout() {
           color: var(--ink);
         }
         .dev-advocacion__frame {
-          border: 1px solid var(--accent);
-          padding: clamp(1.5rem, 4vw, 2.35rem);
-          background: var(--bg);
+          padding: clamp(1.6rem, 4vw, 2.5rem);
           max-width: 42rem;
           text-align: left;
+          border-radius: 0.35rem;
         }
         .dev-advocacion__frame h2 {
           margin-top: 0;
@@ -536,12 +538,11 @@ export function DevocionalLayout() {
           }
         }
         .dev-card {
-          border: 1px solid var(--accent);
-          padding: 1.4rem;
-          background: var(--bg);
+          padding: 1.5rem;
           display: flex;
           flex-direction: column;
           gap: 0.75rem;
+          border-radius: 0.35rem;
         }
         .dev-card h3 {
           margin: 0;

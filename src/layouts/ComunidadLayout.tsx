@@ -84,7 +84,7 @@ export function ComunidadLayout() {
       </header>
 
       <section id="inicio" className="com-bento section-pad">
-        <article className="com-bento__welcome motion-hero-copy">
+        <article className="com-bento__welcome glass-card motion-hero-copy">
           <p className="com-kicker">{identidad.aniversario}</p>
           <h1>Fe que se vive en comunidad</h1>
           <p>{identidad.lema}</p>
@@ -137,7 +137,7 @@ export function ComunidadLayout() {
                 <Reveal
                   key={p.id}
                   as="article"
-                  className="com-card"
+                  className="com-card glass-card"
                   delay={i * 70}
                 >
                   <span className="com-card__icon" aria-hidden>
@@ -176,7 +176,7 @@ export function ComunidadLayout() {
           </div>
           <div className="com-sac-grid">
             {sacFiltrados.map((s) => (
-              <article key={s.id} className="com-card com-card--sac">
+              <article key={s.id} className="com-card com-card--sac glass-card">
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
                 <a
@@ -223,7 +223,7 @@ export function ComunidadLayout() {
       </section>
 
       <section id="ubicacion" className="section-pad">
-        <div className="container-narrow com-map-card">
+        <div className="container-narrow com-map-card glass-card">
           <div>
             <h2>Encuéntranos</h2>
             <p>
@@ -270,10 +270,14 @@ export function ComunidadLayout() {
           align-items: center;
           gap: 0.75rem;
           padding: 0.45rem 0.55rem 0.45rem 0.75rem;
-          background: color-mix(in srgb, #fff 90%, transparent);
+          background: color-mix(in srgb, #fff 72%, transparent);
           border-radius: 999px;
-          backdrop-filter: blur(10px);
-          box-shadow: 0 10px 30px color-mix(in srgb, #0284c7 12%, transparent);
+          border: 1px solid color-mix(in srgb, #fff 60%, transparent);
+          backdrop-filter: blur(16px) saturate(1.2);
+          -webkit-backdrop-filter: blur(16px) saturate(1.2);
+          box-shadow:
+            0 1px 2px color-mix(in srgb, #0284c7 10%, transparent),
+            0 14px 34px color-mix(in srgb, #0284c7 14%, transparent);
         }
         .com-nav__brand {
           display: inline-flex;
@@ -338,9 +342,8 @@ export function ComunidadLayout() {
         }
         .com-bento__welcome,
         .com-bento__next {
-          background: var(--surface);
-          border-radius: 1.6rem;
-          padding: clamp(1.35rem, 3vw, 2.1rem);
+          border-radius: 1.7rem;
+          padding: clamp(1.45rem, 3vw, 2.2rem);
         }
         .com-bento__welcome h1 {
           font-size: clamp(2.2rem, 5vw, 3.6rem);
@@ -353,15 +356,28 @@ export function ComunidadLayout() {
         }
 
         .com-bento__next {
-          background: linear-gradient(145deg, #0369a1 0%, #0284c7 55%, #0ea5e9 100%);
+          background:
+            linear-gradient(
+              145deg,
+              color-mix(in srgb, #0369a1 88%, transparent) 0%,
+              color-mix(in srgb, #0284c7 82%, transparent) 55%,
+              color-mix(in srgb, #38bdf8 75%, transparent) 100%
+            );
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
           color: #fff;
-          min-height: 280px;
+          min-height: 300px;
           display: flex;
           flex-direction: column;
           justify-content: center;
           position: relative;
           overflow: hidden;
-          box-shadow: 0 18px 40px color-mix(in srgb, #0284c7 35%, transparent);
+          border: 1px solid color-mix(in srgb, #fff 28%, transparent);
+          box-shadow:
+            0 1px 2px color-mix(in srgb, #0369a1 20%, transparent),
+            0 22px 48px color-mix(in srgb, #0284c7 38%, transparent),
+            0 0 40px color-mix(in srgb, #38bdf8 28%, transparent),
+            inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent);
         }
         .com-bento__next-icon {
           position: absolute;
@@ -435,7 +451,7 @@ export function ComunidadLayout() {
         }
 
         .com-groups {
-          background: #e0f2fe;
+          background: transparent;
         }
         .com-groups h2,
         #sacramentos h2,
@@ -458,10 +474,8 @@ export function ComunidadLayout() {
           }
         }
         .com-card {
-          background: var(--surface);
           border-radius: 1.45rem;
-          padding: 1.45rem 1.3rem;
-          box-shadow: 0 12px 28px color-mix(in srgb, #0284c7 10%, transparent);
+          padding: 1.5rem 1.35rem;
           min-height: 100%;
         }
         .com-card__icon {
@@ -518,7 +532,7 @@ export function ComunidadLayout() {
         }
 
         .com-feed {
-          background: #e0f2fe;
+          background: transparent;
         }
         .com-masonry {
           display: grid;
@@ -549,13 +563,25 @@ export function ComunidadLayout() {
           padding: 0;
           background: transparent;
           cursor: zoom-in;
-          border-radius: 1.2rem;
+          border-radius: 1.25rem;
           overflow: hidden;
           width: 100%;
           height: 100%;
           aspect-ratio: 1;
-          box-shadow: 0 10px 24px color-mix(in srgb, #0c4a6e 12%, transparent);
+          box-shadow:
+            0 1px 2px color-mix(in srgb, #0c4a6e 10%, transparent),
+            0 14px 30px color-mix(in srgb, #0284c7 16%, transparent);
           display: block;
+          transition:
+            transform 300ms var(--ease-out-quart),
+            box-shadow 300ms var(--ease-out-quart);
+        }
+        .com-masonry button:hover {
+          transform: translateY(-3px) scale(1.02);
+          box-shadow:
+            0 2px 6px color-mix(in srgb, #0c4a6e 12%, transparent),
+            0 24px 48px color-mix(in srgb, #0284c7 28%, transparent),
+            0 0 28px color-mix(in srgb, #38bdf8 22%, transparent);
         }
         .com-masonry button.is-tall {
           aspect-ratio: auto;
@@ -587,10 +613,8 @@ export function ComunidadLayout() {
         .com-map-card {
           display: grid;
           gap: 1.25rem;
-          background: var(--surface);
           border-radius: 1.5rem;
           padding: 1.5rem;
-          box-shadow: 0 12px 28px color-mix(in srgb, #0284c7 10%, transparent);
         }
         @media (min-width: 800px) {
           .com-map-card {
