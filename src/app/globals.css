@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+/* ─── Motivo: nicho circular de la Virgen (fachada en A) ─── */
+:root {
+  --motif-radius: 50%;
+  --touch-min: 44px;
+  --page-margin: clamp(1rem, 4vw, 3.5rem);
+  --radius-btn: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.motif-mask {
+  border-radius: var(--motif-radius);
+  object-fit: cover;
+}
+
+.motif-dot::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.55em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.05em;
+}
+
+.img-fallback {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface, #f4f4f4) 90%, var(--ink, #111));
+  color: var(--muted, #6b6b6b);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-height: 8rem;
+}
+
+.img-fallback--motif {
+  border-radius: 50%;
+}
+
+/* ─── Vista switcher (barra fija) ─── */
+.vista-switcher {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.75rem;
+  background: color-mix(in srgb, #0f172a 88%, transparent);
+  color: #fff;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px color-mix(in srgb, #000 28%, transparent);
+  max-width: calc(100vw - 1.5rem);
+}
+
+.vista-switcher__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.vista-switcher__pills {
+  display: flex;
+  gap: 0.2rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vista-switcher__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--touch-min);
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vista-switcher__btn.is-active {
+  background: #fff;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.vista-switcher__num {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .vista-switcher {
+    top: auto;
+    bottom: 0.75rem;
+    right: 0.5rem;
+    left: 0.5rem;
+    max-width: none;
+    justify-content: space-between;
+  }
+  .vista-switcher__name {
+    display: none;
+  }
+  .vista-switcher__btn.is-active .vista-switcher__name {
+    display: inline;
+  }
+}
+
+/* ─── Lightbox ─── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: color-mix(in srgb, #000 82%, transparent);
+  cursor: zoom-out;
+}
+
+.lightbox__img {
+  max-width: min(96vw, 1100px);
+  max-height: 88dvh;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  cursor: default;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+
+/* ─── Institucional ─── */
+.inst {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --ink: #0f2942;
+  --muted: #5b6b7c;
+  --accent: #b8860b;
+  --accent-ink: #0f2942;
+  --field: #0f2942;
+  --field-ink: #fff6df;
+  --font-display: var(--font-playfair), "Times New Roman", serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.inst h1, .inst h2, .inst h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* ─── Devocional ─── */
+.dev {
+  --bg: #faf7f2;
+  --surface: #f3eee6;
+  --ink: #1b365d;
+  --muted: #5c6b82;
+  --accent: #c59b27;
+  --accent-ink: #1b365d;
+  --field: #1b365d;
+  --field-ink: #faf7f2;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-lora), Georgia, serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.dev h1, .dev h2, .dev h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+/* ─── Comunidad ─── */
+.com {
+  --bg: #f0f9ff;
+  --surface: #ffffff;
+  --ink: #0c4a6e;
+  --muted: #64748b;
+  --accent: #d97706;
+  --accent-ink: #fff;
+  --sky: #0284c7;
+  --field: #0284c7;
+  --field-ink: #fff;
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.com h1, .com h2, .com h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* Shared utilities tied to vista tokens */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch-min);
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-btn);
+  background: var(--field);
+  color: var(--field-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch-min);
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.section-pad {
+  padding: clamp(3.5rem, 8vw, 6.5rem) var(--page-margin);
+}
+
+.container-narrow {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
