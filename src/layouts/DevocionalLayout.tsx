@@ -63,8 +63,8 @@ export function DevocionalLayout() {
       <section id="inicio" className="dev-hero">
         <div className="dev-hero__media">
           <SafeImage
-            src="/images/clean/hero-templo-fachada.jpg"
-            alt="Fachada y nicho de Nuestra Señora de Lourdes"
+            src="/images/clean/hero-altar.jpg"
+            alt="Altar y atmósfera litúrgica del templo"
             className="dev-hero__bg ken-burns"
             width={1400}
             height={1050}
@@ -78,7 +78,7 @@ export function DevocionalLayout() {
           <p>«{identidad.lema}»</p>
           <div className="dev-hero__actions">
             <a className="btn-primary" href="#horarios">
-              Horarios
+              Tablón litúrgico
             </a>
             <a
               className="btn-ghost"
@@ -97,10 +97,11 @@ export function DevocionalLayout() {
       <section id="horarios" className="section-pad">
         <div className="container-narrow">
           <Reveal>
+            <p className="dev-kicker">Celebraciones</p>
             <h2 className="dev-section-title">Tablón litúrgico</h2>
           </Reveal>
-          <Reveal delay={90}>
-            <div className="dev-board glass-card">
+          <Reveal delay={100}>
+            <div className="dev-board">
               <table>
                 <caption>Misas</caption>
                 <thead>
@@ -152,7 +153,7 @@ export function DevocionalLayout() {
             />
             <figcaption>Nuestra Señora de Lourdes</figcaption>
           </Reveal>
-          <Reveal className="dev-advocacion__copy" delay={120}>
+          <Reveal className="dev-advocacion__copy" delay={140}>
             <h2>Advocación mariana</h2>
             <p>
               En esta casa parroquial veneramos a la Virgen en su advocación de
@@ -203,7 +204,7 @@ export function DevocionalLayout() {
           <h2 className="dev-section-title">Sacramentos</h2>
           <div className="dev-sac__grid">
             {sacramentos.map((s) => (
-              <article key={s.id} className="dev-card dev-card-surface lift-card">
+              <article key={s.id} className="dev-card lift-card">
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
                 <ul>
@@ -258,44 +259,53 @@ export function DevocionalLayout() {
       {lb && <Lightbox src={lb.src} alt={lb.alt} onClose={() => setLb(null)} />}
 
       <style jsx>{`
+        .dev-kicker {
+          text-align: center;
+          margin: 0 0 0.4rem;
+          font-size: 0.78rem;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: var(--accent);
+        }
         .dev-head {
           text-align: center;
-          padding: 2rem var(--page-margin) 1.25rem;
+          padding: 2.25rem var(--page-margin) 1.35rem;
         }
         .dev-head__logo {
-          width: 96px;
-          height: 96px;
+          width: 108px;
+          height: 108px;
           object-fit: cover;
           margin: 0 auto 1rem;
           border: 1px solid var(--accent);
-          padding: 3px;
-          background: var(--bg);
+          padding: 5px;
+          background: var(--surface);
+          box-shadow: 0 12px 28px color-mix(in srgb, #c59b27 16%, transparent);
         }
         .dev-head__title {
-          font-size: clamp(2.2rem, 5vw, 3.4rem);
+          font-size: clamp(2.3rem, 5.2vw, 3.6rem);
           margin: 0;
-          letter-spacing: 0.01em;
         }
         .dev-head__meta {
           color: var(--muted);
-          margin: 0.35rem 0 1rem;
-          font-family: var(--font-label);
-          font-size: 0.82rem;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
+          margin: 0.4rem 0 1rem;
+          font-size: 0.95rem;
         }
         .dev-head__rule {
           height: 1px;
-          background: var(--accent);
-          opacity: 0.55;
-          margin: 0.85rem auto;
-          max-width: 12rem;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            var(--accent),
+            transparent
+          );
+          margin: 0.9rem auto;
+          max-width: 18rem;
         }
         .dev-head__nav {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
-          gap: 0.35rem 1.1rem;
+          gap: 0.35rem 1.2rem;
           font-size: 0.95rem;
         }
         .dev-head__nav a {
@@ -304,145 +314,121 @@ export function DevocionalLayout() {
           min-height: var(--touch-min);
           display: inline-flex;
           align-items: center;
+          border-bottom: 1px solid transparent;
+          transition: border-color 420ms ease-out, color 420ms ease-out;
+        }
+        .dev-head__nav a:hover {
+          border-bottom-color: var(--accent);
+          color: #152a4a;
         }
 
         .dev-hero {
           position: relative;
           width: 100%;
-          min-height: min(88vh, 820px);
+          min-height: min(92vh, 880px);
           display: grid;
           place-items: end center;
           overflow: hidden;
-        }
-        .dev-hero__media {
-          position: absolute;
-          inset: 0;
-          overflow: hidden;
-        }
-        .dev-hero__bg {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center 35%;
-        }
-        .dev-hero__veil {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(
-            180deg,
-            color-mix(in srgb, #000 40%, transparent) 0%,
-            transparent 42%,
-            color-mix(in srgb, #0b1c33 78%, transparent) 100%
-          );
         }
         .dev-hero__content {
           position: relative;
           z-index: 1;
           text-align: center;
           color: #faf7f2;
-          padding: 3.5rem var(--page-margin) 4rem;
-          max-width: 52rem;
+          padding: 3.5rem var(--page-margin) 4.25rem;
+          max-width: 54rem;
           width: 100%;
         }
         .dev-hero__anni {
-          letter-spacing: 0.16em;
+          letter-spacing: 0.18em;
           text-transform: uppercase;
           font-size: 0.78rem;
-          font-family: var(--font-label);
-          color: var(--accent);
-          margin: 0 0 0.85rem;
+          color: #e8c96a;
+          margin: 0 0 0.9rem;
         }
         .dev-hero h2 {
-          font-size: clamp(2.2rem, 5.5vw, 4rem);
-          margin: 0 0 0.85rem;
+          font-size: clamp(2.4rem, 6vw, 4.4rem);
+          margin: 0 0 0.9rem;
           color: inherit;
+          text-shadow: 0 16px 40px color-mix(in srgb, #000 40%, transparent);
         }
         .dev-hero__content > p {
-          font-size: clamp(1.1rem, 2vw, 1.35rem);
+          font-size: clamp(1.15rem, 2.1vw, 1.4rem);
           margin: 0;
+          font-style: italic;
         }
         .dev-hero__actions {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
           gap: 0.75rem;
-          margin-top: 1.75rem;
+          margin-top: 1.85rem;
         }
         .dev-hero .btn-ghost {
           border-color: color-mix(in srgb, #faf7f2 45%, transparent);
           color: #faf7f2;
+          border-radius: 0.2rem;
         }
 
         .dev-section-title {
           text-align: center;
-          font-size: clamp(2rem, 3.5vw, 2.9rem);
-          margin: 0 0 1.75rem;
+          font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+          margin: 0 0 1.85rem;
         }
         .dev-board {
           display: grid;
-          gap: 0;
+          gap: 1.75rem;
           overflow-x: auto;
-          -webkit-overflow-scrolling: touch;
-          padding: clamp(1.25rem, 3vw, 2rem);
-          border-radius: 1rem;
-          border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+          padding: clamp(1.35rem, 3vw, 2.1rem);
+          background: color-mix(in srgb, #fffaf3 92%, transparent);
+          border: 1px solid var(--accent);
           box-shadow:
-            0 1px 2px color-mix(in srgb, #1b365d 6%, transparent),
-            0 18px 40px color-mix(in srgb, #c59b27 14%, transparent);
+            0 1px 2px color-mix(in srgb, #1b365d 8%, transparent),
+            0 22px 48px color-mix(in srgb, #c59b27 18%, transparent),
+            inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent);
         }
         .dev-board table {
           width: 100%;
           border-collapse: collapse;
-          font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-          background: transparent;
-          border: 0;
-        }
-        .dev-board table + table {
-          margin-top: 1.5rem;
-          padding-top: 0.5rem;
+          font-size: clamp(1.05rem, 1.45vw, 1.22rem);
         }
         .dev-board caption {
           font-family: var(--font-display);
-          font-size: clamp(1.55rem, 2.6vw, 2rem);
-          padding: 0.85rem 1rem;
+          font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+          padding: 0.95rem 1.1rem;
           text-align: left;
-          background: linear-gradient(135deg, #1b365d 0%, #2a4f82 70%, #8a7020 160%);
-          color: var(--field-ink);
-          border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+          background: linear-gradient(135deg, #1b365d 0%, #2a4f82 65%, #c59b27 160%);
+          color: #faf7f2;
+          border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
           caption-side: top;
-          border-radius: 0.5rem;
-          margin-bottom: 0.35rem;
         }
         .dev-board th,
         .dev-board td {
           padding: 1.15rem 0.85rem;
-          border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+          border-bottom: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
           text-align: left;
           vertical-align: top;
           line-height: 1.5;
-        }
-        .dev-board td:last-child {
-          font-family: var(--font-label);
-          font-variant-numeric: tabular-nums;
-          letter-spacing: 0.02em;
         }
         .dev-board tr:last-child td {
           border-bottom: 0;
         }
         .dev-board th {
-          font-size: 0.72rem;
-          font-family: var(--font-label);
+          font-size: 0.74rem;
           letter-spacing: 0.1em;
           text-transform: uppercase;
           color: var(--muted);
-          background: transparent;
-          font-weight: 500;
+          font-weight: 600;
+        }
+        .dev-board td:last-child {
+          color: #152a4a;
+          font-weight: 600;
         }
 
         .dev-advocacion {
-          background: color-mix(in srgb, var(--surface) 70%, transparent);
+          background: color-mix(in srgb, #fffaf3 75%, transparent);
+          border-top: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+          border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
         }
         .dev-advocacion__inner {
           display: grid;
@@ -451,57 +437,45 @@ export function DevocionalLayout() {
         }
         @media (min-width: 900px) {
           .dev-advocacion__inner {
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: 1fr 1.05fr;
             gap: 3.5rem;
-            text-align: left;
           }
         }
         .dev-advocacion__figure {
           margin: 0;
-          width: 100%;
         }
         .dev-advocacion__photo {
           width: 100%;
           aspect-ratio: 4 / 5;
           object-fit: cover;
           object-position: center 30%;
-          border-radius: 1rem;
-          border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-          padding: 0;
-          background: transparent;
           display: block;
-          box-shadow:
-            0 1px 2px color-mix(in srgb, #1b365d 8%, transparent),
-            0 20px 44px color-mix(in srgb, #c59b27 16%, transparent);
+          border: 1px solid var(--accent);
+          padding: 8px;
+          background: var(--bg);
+          box-shadow: 0 20px 48px color-mix(in srgb, #c59b27 18%, transparent);
           transition: transform 420ms ease-out, box-shadow 420ms ease-out;
         }
         .dev-advocacion__figure:hover .dev-advocacion__photo {
-          transform: translateY(-4px) scale(1.015);
-          box-shadow:
-            0 8px 20px color-mix(in srgb, #1b365d 10%, transparent),
-            0 28px 56px color-mix(in srgb, #c59b27 22%, transparent);
+          transform: translateY(-4px) scale(1.02);
+          box-shadow: 0 28px 56px color-mix(in srgb, #c59b27 24%, transparent);
         }
         .dev-advocacion__figure figcaption {
-          margin-top: 0.85rem;
-          font-family: var(--font-label);
-          font-size: 0.78rem;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: var(--muted);
+          margin-top: 0.9rem;
+          text-align: center;
+          font-family: var(--font-display);
+          font-size: 1.25rem;
+          color: var(--ink);
         }
         .dev-advocacion__copy {
-          padding: clamp(1.25rem, 3vw, 2rem);
-          max-width: 38rem;
-          text-align: left;
-          border-radius: 1rem;
-          border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-          background: color-mix(in srgb, #fffdf8 85%, transparent);
-          backdrop-filter: blur(10px);
-          box-shadow: 0 14px 36px color-mix(in srgb, #c59b27 10%, transparent);
+          padding: clamp(1.4rem, 3vw, 2.2rem);
+          border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+          background: color-mix(in srgb, #fffaf3 90%, transparent);
+          box-shadow: 0 16px 40px color-mix(in srgb, #1b365d 8%, transparent);
         }
         .dev-advocacion__copy h2 {
           margin-top: 0;
-          font-size: clamp(2.1rem, 3.5vw, 3rem);
+          font-size: clamp(2.1rem, 3.4vw, 3rem);
         }
         .dev-advocacion__copy > p {
           font-size: 1.08rem;
@@ -510,7 +484,7 @@ export function DevocionalLayout() {
         .dev-advocacion__copy blockquote {
           margin: 1.75rem 0 0;
           padding: 1rem 0 0 1.15rem;
-          border-left: 1px solid var(--accent);
+          border-left: 2px solid var(--accent);
           font-style: italic;
           font-size: 1.08rem;
         }
@@ -519,29 +493,32 @@ export function DevocionalLayout() {
           font-style: normal;
           color: var(--muted);
           font-size: 0.95rem;
-          font-family: var(--font-label);
-          letter-spacing: 0.04em;
         }
 
         .dev-filters {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
-          gap: 0.4rem;
-          margin-bottom: 1.25rem;
+          gap: 0.45rem;
+          margin-bottom: 1.35rem;
         }
         .dev-filters button {
           min-height: var(--touch-min);
           padding: 0.4rem 0.95rem;
-          border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+          border: 1px solid var(--accent);
           background: transparent;
           color: var(--ink);
-          border-radius: 999px;
+          border-radius: 0;
           cursor: pointer;
           font: inherit;
-          font-size: 0.85rem;
-          font-family: var(--font-label);
-          letter-spacing: 0.04em;
+          font-size: 0.88rem;
+          transition:
+            background 420ms ease-out,
+            color 420ms ease-out,
+            transform 420ms ease-out;
+        }
+        .dev-filters button:hover {
+          transform: translateY(-1px);
         }
         .dev-filters button.is-active {
           background: var(--field);
@@ -551,31 +528,28 @@ export function DevocionalLayout() {
         .dev-retablo {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: 0.65rem;
+          gap: 0.75rem;
         }
         @media (min-width: 800px) {
           .dev-retablo {
             grid-template-columns: repeat(4, 1fr);
-            gap: 0.85rem;
+            gap: 0.95rem;
           }
         }
         .dev-retablo button {
-          border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-          padding: 4px;
+          border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+          padding: 5px;
           background: var(--surface);
           cursor: zoom-in;
           overflow: hidden;
-          border-radius: 0.65rem;
-          transition:
-            transform 420ms ease-out,
-            box-shadow 420ms ease-out;
-          box-shadow: 0 8px 22px color-mix(in srgb, #1b365d 8%, transparent);
+          transition: transform 420ms ease-out, box-shadow 420ms ease-out;
+          box-shadow: 0 10px 26px color-mix(in srgb, #1b365d 8%, transparent);
         }
         .dev-retablo button:hover {
-          transform: translateY(-4px) scale(1.015);
+          transform: translateY(-4px) scale(1.02);
           box-shadow:
-            0 12px 28px color-mix(in srgb, #1b365d 10%, transparent),
-            0 0 24px color-mix(in srgb, #c59b27 16%, transparent);
+            0 16px 36px color-mix(in srgb, #1b365d 10%, transparent),
+            0 0 24px color-mix(in srgb, #c59b27 18%, transparent);
         }
         .dev-retablo img,
         .dev-retablo :global(.img-fallback) {
@@ -585,9 +559,6 @@ export function DevocionalLayout() {
           display: block;
         }
 
-        .dev-sac {
-          background: transparent;
-        }
         .dev-sac__grid {
           display: grid;
           gap: 1rem;
@@ -604,15 +575,25 @@ export function DevocionalLayout() {
           }
         }
         .dev-card {
-          padding: 1.5rem;
+          padding: 1.55rem;
           display: flex;
           flex-direction: column;
           gap: 0.75rem;
-          border-radius: 0.85rem;
+          background: color-mix(in srgb, #fffaf3 92%, transparent);
+          border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+          box-shadow:
+            0 1px 2px color-mix(in srgb, #1b365d 6%, transparent),
+            0 14px 32px color-mix(in srgb, #c59b27 12%, transparent);
+        }
+        .dev-card:hover {
+          box-shadow:
+            0 4px 12px color-mix(in srgb, #1b365d 8%, transparent),
+            0 24px 48px color-mix(in srgb, #c59b27 20%, transparent),
+            0 0 28px color-mix(in srgb, #c59b27 14%, transparent);
         }
         .dev-card h3 {
           margin: 0;
-          font-size: 1.45rem;
+          font-size: 1.5rem;
         }
         .dev-card ul {
           margin: 0;
@@ -625,7 +606,7 @@ export function DevocionalLayout() {
         }
 
         .dev-foot {
-          background: var(--field);
+          background: linear-gradient(165deg, #1b365d 0%, #243f6a 55%, #8a7020 160%);
           color: var(--field-ink);
           padding: 3rem var(--page-margin) 2rem;
           text-align: center;
@@ -644,6 +625,7 @@ export function DevocionalLayout() {
         .dev-foot .btn-ghost {
           border-color: color-mix(in srgb, #faf7f2 40%, transparent);
           color: #faf7f2;
+          border-radius: 0.2rem;
         }
         .dev-foot__map {
           width: 100%;

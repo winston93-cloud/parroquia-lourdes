@@ -155,7 +155,7 @@ a.btn-ghost:hover {
 }
 
 .lift-card:hover {
-  transform: translateY(-4px) scale(1.015);
+  transform: translateY(-4px) scale(1.02);
 }
 
 .gallery-zoom img,
@@ -402,24 +402,25 @@ body {
   cursor: pointer;
 }
 
-/* ─── Institucional (luminosa · glass) ─── */
+/* ─── Institucional · luminosa editorial ─── */
 .inst {
-  --bg: #f5f8fc;
-  --surface: #ffffff;
-  --ink: #14233a;
-  --muted: #5c6570;
-  --accent: #9a7b2f;
-  --accent-ink: #14233a;
-  --field: #14233a;
+  --bg: #f8fafc;
+  --surface: #f1f5f9;
+  --ink: #0f2942;
+  --muted: #64748b;
+  --accent: #b8860b;
+  --accent-ink: #0f2942;
+  --field: #0f2942;
   --field-ink: #fff;
-  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --line: color-mix(in srgb, #0f2942 12%, transparent);
+  --radius-card: 1.15rem;
   --font-display: var(--font-playfair), "Times New Roman", serif;
   --font-body: var(--font-jakarta), system-ui, sans-serif;
-  --font-label: var(--font-mono), ui-monospace, monospace;
+  --font-label: var(--font-jakarta), system-ui, sans-serif;
   background:
-    radial-gradient(1200px 520px at 8% -12%, #dbe7f5 0%, transparent 55%),
-    radial-gradient(900px 420px at 100% 0%, #fff6e0 0%, transparent 48%),
-    var(--bg);
+    radial-gradient(1100px 480px at 12% -8%, #e2e8f0 0%, transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, #fef3c7 0%, transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 40%, #f1f5f9 100%);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -427,35 +428,36 @@ body {
 .inst h1, .inst h2, .inst h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.05;
 }
 
 .inst .inst-kicker,
 .inst .inst-hero__eyebrow {
   font-family: var(--font-label);
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--accent);
 }
 
-/* ─── Devocional (cálida · solemne) ─── */
+/* ─── Devocional · cálida solemne ─── */
 .dev {
-  --bg: #f6f1e8;
-  --surface: #fffdf8;
+  --bg: #faf7f2;
+  --surface: #fffaf3;
   --ink: #1b365d;
-  --muted: #5c6b82;
-  --accent: #b8922a;
+  --muted: #6b7280;
+  --accent: #c59b27;
   --accent-ink: #1b365d;
   --field: #1b365d;
   --field-ink: #faf7f2;
-  --line: color-mix(in srgb, var(--accent) 45%, transparent);
+  --line: color-mix(in srgb, #c59b27 50%, transparent);
+  --radius-card: 0.35rem;
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-lora), Georgia, serif;
-  --font-label: var(--font-mono), ui-monospace, monospace;
-  --motion-duration: 420ms;
+  --font-label: var(--font-lora), Georgia, serif;
   background:
-    radial-gradient(1000px 480px at 50% -8%, #f3e4c4 0%, transparent 52%),
-    radial-gradient(800px 400px at 0% 28%, #e8eef7 0%, transparent 46%),
-    var(--bg);
+    radial-gradient(980px 460px at 50% -6%, #f0e0c0 0%, transparent 50%),
+    radial-gradient(720px 380px at 0% 40%, #e8e4d8 0%, transparent 45%),
+    linear-gradient(180deg, #faf7f2 0%, #f5f0e8 55%, #efe8dc 100%);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -463,36 +465,39 @@ body {
 .dev .lift-card,
 .dev .btn-primary,
 .dev .btn-ghost,
-.dev .gallery-zoom img {
+.dev .gallery-zoom img,
+.dev a {
   transition-duration: 420ms;
 }
 
 .dev h1, .dev h2, .dev h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.1;
+  letter-spacing: 0.015em;
+  line-height: 1.12;
 }
 
-/* ─── Comunidad (dinámica · cielo) ─── */
+/* ─── Comunidad · dinámica cielo + ámbar ─── */
 .com {
-  --bg: #eef8ff;
+  --bg: #f0f9ff;
   --surface: #ffffff;
   --ink: #0c4a6e;
-  --muted: #5b6b7c;
-  --accent: #b45309;
+  --muted: #64748b;
+  --accent: #d97706;
   --accent-ink: #fff;
-  --sky: #0369a1;
-  --field: #0369a1;
+  --sky: #0284c7;
+  --field: #0284c7;
   --field-ink: #fff;
-  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --line: color-mix(in srgb, #0284c7 16%, transparent);
+  --radius-card: 1.25rem; /* rounded-2xl */
   --font-display: var(--font-outfit), system-ui, sans-serif;
-  --font-body: var(--font-jakarta), system-ui, sans-serif;
-  --font-label: var(--font-mono), ui-monospace, monospace;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-label: var(--font-outfit), system-ui, sans-serif;
   background:
-    radial-gradient(1100px 520px at 88% -10%, #bae6fd 0%, transparent 52%),
-    radial-gradient(700px 380px at 0% 18%, #fde68a55 0%, transparent 42%),
-    var(--bg);
+    radial-gradient(1000px 500px at 90% -12%, #7dd3fc 0%, transparent 50%),
+    radial-gradient(700px 360px at -5% 20%, #fdba7466 0%, transparent 42%),
+    radial-gradient(600px 300px at 50% 100%, #bae6fd55 0%, transparent 50%),
+    linear-gradient(165deg, #e0f2fe 0%, #f0f9ff 45%, #fff7ed 100%);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -500,13 +505,14 @@ body {
 .com h1, .com h2, .com h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
 .com .com-kicker {
   font-family: var(--font-label);
-  font-weight: 500;
+  font-weight: 700;
+  color: var(--accent);
 }
 
 /* Glass ligero — tarjetas principales */
@@ -525,28 +531,6 @@ body {
     0 4px 10px color-mix(in srgb, var(--ink) 8%, transparent),
     0 22px 48px color-mix(in srgb, var(--ink) 14%, transparent);
   border-color: color-mix(in srgb, #fff 70%, transparent);
-}
-
-.dev-card-surface {
-  background: color-mix(in srgb, #fffdf8 88%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, #1b365d 6%, transparent),
-    0 14px 32px color-mix(in srgb, #c59b27 12%, transparent);
-  transition:
-    transform 420ms ease-out,
-    box-shadow 420ms ease-out,
-    border-color 420ms ease-out;
-}
-
-.dev-card-surface:hover {
-  transform: translateY(-4px) scale(1.015);
-  box-shadow:
-    0 4px 12px color-mix(in srgb, #1b365d 8%, transparent),
-    0 24px 48px color-mix(in srgb, #c59b27 18%, transparent),
-    0 0 28px color-mix(in srgb, #c59b27 14%, transparent);
 }
 
 .hero-media {
@@ -594,15 +578,66 @@ body {
   pointer-events: none;
   background:
     linear-gradient(
-      120deg,
-      color-mix(in srgb, #0b1c33 35%, transparent) 0%,
-      transparent 42%
+      115deg,
+      color-mix(in srgb, #0f2942 55%, transparent) 0%,
+      transparent 48%
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, #0b1c33 22%, transparent) 0%,
-      color-mix(in srgb, #0b1c33 12%, transparent) 40%,
-      color-mix(in srgb, #0b1c33 72%, transparent) 100%
+      color-mix(in srgb, #000 30%, transparent) 0%,
+      transparent 42%,
+      color-mix(in srgb, #0f2942 75%, transparent) 100%
+    );
+}
+
+.dev-hero__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #1b365d 45%, transparent) 0%,
+      transparent 38%,
+      color-mix(in srgb, #1b365d 82%, transparent) 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, #c59b27 18%, transparent) 0%,
+      transparent 40%
+    );
+}
+
+.com-hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.com-hero__photo {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+.com-hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, #0284c7 50%, transparent) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #000 25%, transparent) 0%,
+      transparent 45%,
+      color-mix(in srgb, #0c4a6e 70%, transparent) 100%
     );
 }
 
@@ -654,18 +689,20 @@ body {
 }
 
 .inst .btn-primary {
-  background: linear-gradient(135deg, #0f2942 0%, #1a3d5c 55%, #2a4f6e 100%);
+  background: linear-gradient(135deg, #0f2942 0%, #163a5c 50%, #b8860b 160%);
   color: #fff;
 }
 
 .dev .btn-primary {
-  background: linear-gradient(135deg, #1b365d 0%, #2a4f82 60%, #8a7020 160%);
+  background: linear-gradient(135deg, #1b365d 0%, #274a7a 55%, #c59b27 150%);
   color: #faf7f2;
+  border-radius: 0.2rem;
 }
 
 .com .btn-primary {
-  background: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #38bdf8 140%);
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #d97706 150%);
   color: #fff;
+  border-radius: 1rem;
 }
 
 .btn-primary:hover {

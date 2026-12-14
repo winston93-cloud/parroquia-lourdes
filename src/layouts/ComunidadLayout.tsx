@@ -83,18 +83,44 @@ export function ComunidadLayout() {
         </a>
       </header>
 
-      <section id="inicio" className="com-bento section-pad">
-        <article className="com-bento__welcome motion-hero-copy">
+      <section id="inicio" className="com-hero">
+        <div className="com-hero__media">
+          <SafeImage
+            src="/images/clean/hero-templo-fachada.jpg"
+            alt="Comunidad parroquial en el templo"
+            className="com-hero__photo motion-hero-photo"
+            width={1400}
+            height={1050}
+            priority
+          />
+          <div className="com-hero__scrim" aria-hidden />
+        </div>
+        <div className="com-hero__copy motion-hero-copy">
           <p className="com-kicker">{identidad.aniversario}</p>
           <h1>Fe que se vive en comunidad</h1>
           <p>{identidad.lema}</p>
+          <div className="com-hero__actions">
+            <a className="btn-primary" href="#horarios">
+              Próxima misa
+            </a>
+            <a className="btn-ghost btn-ghost--on-dark" href="#comunidad">
+              Ver grupos
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="com-bento section-pad">
+        <article className="com-bento__welcome glass-card lift-card">
+          <p className="com-kicker">Bienvenida</p>
+          <h2>Una casa abierta</h2>
           <p className="com-bento__lead">{identidad.bienvenidaParroco}</p>
-          <a className="btn-primary" href="#horarios">
-            Ver horarios
+          <a className="btn-primary" href="#sacramentos">
+            Conocer sacramentos
           </a>
         </article>
 
-        <article id="horarios" className="com-bento__next motion-pulse-once">
+        <article id="horarios" className="com-bento__next motion-pulse-once lift-card">
           <div className="com-bento__next-icon" aria-hidden>
             <Church size={34} strokeWidth={1.75} />
           </div>
@@ -121,13 +147,19 @@ export function ComunidadLayout() {
         <div className="com-bento__mosaic">
           {mosaico.slice(0, 3).map((f, i) => (
             <Reveal key={f.id} delay={i * 90} variant="scale">
-              <SafeImage
-                src={f.src}
-                alt={f.alt}
-                width={400}
-                height={400}
-                className="com-bento__shot"
-              />
+              <button
+                type="button"
+                className="com-bento__shot-btn gallery-zoom"
+                onClick={() => setLb({ src: f.src, alt: f.alt })}
+              >
+                <SafeImage
+                  src={f.src}
+                  alt={f.alt}
+                  width={400}
+                  height={400}
+                  className="com-bento__shot"
+                />
+              </button>
             </Reveal>
           ))}
         </div>
@@ -136,6 +168,7 @@ export function ComunidadLayout() {
       <section id="comunidad" className="section-pad com-groups">
         <div className="container-narrow">
           <Reveal>
+            <p className="com-kicker">Participa</p>
             <h2>Grupos y pastorales</h2>
           </Reveal>
           <div className="com-groups__grid">
@@ -278,14 +311,14 @@ export function ComunidadLayout() {
           align-items: center;
           gap: 0.75rem;
           padding: 0.45rem 0.55rem 0.45rem 0.75rem;
-          background: color-mix(in srgb, #fff 72%, transparent);
+          background: color-mix(in srgb, #fff 74%, transparent);
           border-radius: 999px;
-          border: 1px solid color-mix(in srgb, #fff 60%, transparent);
-          backdrop-filter: blur(16px) saturate(1.2);
-          -webkit-backdrop-filter: blur(16px) saturate(1.2);
+          border: 1px solid color-mix(in srgb, #fff 65%, transparent);
+          backdrop-filter: blur(16px) saturate(1.25);
+          -webkit-backdrop-filter: blur(16px) saturate(1.25);
           box-shadow:
-            0 1px 2px color-mix(in srgb, #0284c7 10%, transparent),
-            0 14px 34px color-mix(in srgb, #0284c7 14%, transparent);
+            0 1px 2px color-mix(in srgb, #0284c7 12%, transparent),
+            0 16px 36px color-mix(in srgb, #0284c7 16%, transparent);
         }
         .com-nav__brand {
           display: inline-flex;
@@ -311,11 +344,15 @@ export function ComunidadLayout() {
         .com-nav nav a {
           color: var(--ink);
           text-decoration: none;
+          transition: color 300ms ease-out, transform 300ms ease-out;
+        }
+        .com-nav nav a:hover {
+          color: var(--sky);
+          transform: translateY(-1px);
         }
         .com-nav__wa {
           margin-left: auto;
           font-size: 0.88rem;
-          background: var(--sky);
         }
         @media (min-width: 960px) {
           .com-nav nav {
@@ -328,12 +365,59 @@ export function ComunidadLayout() {
 
         .com-kicker {
           margin: 0 0 0.4rem;
-          font-size: 0.75rem;
+          font-size: 0.78rem;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: var(--accent);
-          font-weight: 500;
-          font-family: var(--font-label);
+          font-weight: 700;
+        }
+
+        .com-hero {
+          position: relative;
+          min-height: min(78vh, 720px);
+          display: grid;
+          align-items: end;
+          overflow: hidden;
+          color: #fff;
+          margin-top: -0.25rem;
+        }
+        .com-hero__media {
+          position: absolute;
+          inset: 0;
+        }
+        .com-hero__photo {
+          width: 100% !important;
+          height: 100% !important;
+          max-width: none !important;
+          object-fit: cover;
+          object-position: center 35%;
+          display: block;
+        }
+        .com-hero__copy {
+          position: relative;
+          z-index: 1;
+          padding: clamp(2.5rem, 7vw, 4.5rem) var(--page-margin)
+            clamp(2.25rem, 5vw, 3.5rem);
+          max-width: 42rem;
+        }
+        .com-hero h1 {
+          font-size: clamp(2.5rem, 6.5vw, 4.4rem);
+          margin: 0 0 0.65rem;
+          color: #fff;
+          text-shadow: 0 14px 36px color-mix(in srgb, #000 35%, transparent);
+        }
+        .com-hero__copy > p:not(.com-kicker) {
+          margin: 0;
+          font-size: clamp(1.05rem, 2vw, 1.25rem);
+          color: color-mix(in srgb, #fff 88%, transparent);
+        }
+        .com-hero .com-kicker {
+          color: #fdba74;
+        }
+        .com-hero__actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          margin-top: 1.5rem;
         }
 
         .com-bento {
@@ -352,49 +436,28 @@ export function ComunidadLayout() {
         }
         .com-bento__welcome,
         .com-bento__next {
-          border-radius: 1.5rem;
+          border-radius: 1.25rem;
           padding: clamp(1.45rem, 3vw, 2.2rem);
         }
-        .com-bento__welcome {
-          background: color-mix(in srgb, #fff 80%, transparent);
-          border: 1px solid color-mix(in srgb, #fff 55%, transparent);
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          box-shadow:
-            0 1px 2px color-mix(in srgb, #0c4a6e 6%, transparent),
-            0 14px 32px color-mix(in srgb, #0284c7 10%, transparent);
-          transition:
-            transform 300ms ease-out,
-            box-shadow 300ms ease-out;
-        }
-        .com-bento__welcome:hover {
-          transform: translateY(-4px) scale(1.01);
-          box-shadow:
-            0 4px 12px color-mix(in srgb, #0c4a6e 8%, transparent),
-            0 24px 48px color-mix(in srgb, #0284c7 16%, transparent);
-        }
-        .com-bento__welcome h1 {
-          font-size: clamp(2.2rem, 5vw, 3.6rem);
-          margin: 0 0 0.5rem;
-          letter-spacing: -0.03em;
+        .com-bento__welcome h2 {
+          font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+          margin: 0 0 0.75rem;
         }
         .com-bento__lead {
           color: var(--muted);
           line-height: 1.55;
-          margin: 0.75rem 0 1.25rem;
-          max-width: 36rem;
+          margin: 0 0 1.25rem;
         }
 
         .com-bento__next {
           background:
             linear-gradient(
               145deg,
-              color-mix(in srgb, #0369a1 90%, transparent) 0%,
-              color-mix(in srgb, #0284c7 84%, transparent) 55%,
-              color-mix(in srgb, #38bdf8 78%, transparent) 100%
+              #0369a1 0%,
+              #0284c7 48%,
+              #38bdf8 78%,
+              #d97706 140%
             );
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
           color: #fff;
           min-height: 300px;
           display: flex;
@@ -404,48 +467,36 @@ export function ComunidadLayout() {
           overflow: hidden;
           border: 1px solid color-mix(in srgb, #fff 28%, transparent);
           box-shadow:
-            0 1px 2px color-mix(in srgb, #0369a1 20%, transparent),
-            0 22px 48px color-mix(in srgb, #0284c7 36%, transparent),
-            0 0 40px color-mix(in srgb, #38bdf8 26%, transparent),
-            inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent);
-          transition:
-            transform 300ms ease-out,
-            box-shadow 300ms ease-out;
+            0 1px 2px color-mix(in srgb, #0369a1 22%, transparent),
+            0 24px 52px color-mix(in srgb, #0284c7 38%, transparent),
+            0 0 44px color-mix(in srgb, #38bdf8 28%, transparent),
+            inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent);
         }
         .com-bento__next:hover {
-          transform: translateY(-4px) scale(1.015);
           box-shadow:
-            0 4px 14px color-mix(in srgb, #0369a1 24%, transparent),
-            0 28px 56px color-mix(in srgb, #0284c7 42%, transparent),
-            0 0 48px color-mix(in srgb, #38bdf8 32%, transparent);
+            0 6px 16px color-mix(in srgb, #0369a1 26%, transparent),
+            0 30px 60px color-mix(in srgb, #0284c7 44%, transparent),
+            0 0 52px color-mix(in srgb, #d97706 28%, transparent);
         }
         .com-bento__next-icon {
           position: absolute;
           right: 1.1rem;
           top: 1.1rem;
-          width: 3.4rem;
-          height: 3.4rem;
-          border-radius: 50%;
+          width: 3.5rem;
+          height: 3.5rem;
+          border-radius: 999px;
           display: grid;
           place-items: center;
           background: color-mix(in srgb, #fff 18%, transparent);
-          border: 1px solid color-mix(in srgb, #fff 28%, transparent);
           color: #fff;
         }
         .com-bento__next .com-kicker {
           color: #fde68a;
-          font-size: 0.88rem;
         }
         .com-bento__live {
           display: inline-flex;
           align-items: center;
           gap: 0.55rem;
-        }
-        .com-bento__live .live-dot {
-          color: #fbbf24;
-        }
-        .com-bento__live .live-dot--hoy {
-          color: #34d399;
         }
         .com-bento__next h2 {
           color: inherit;
@@ -454,20 +505,17 @@ export function ComunidadLayout() {
           max-width: 16ch;
         }
         .com-bento__when {
-          font-size: clamp(1.15rem, 2vw, 1.35rem);
-          font-weight: 500;
+          font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+          font-weight: 700;
           margin: 0.65rem 0 0.15rem;
-          font-family: var(--font-label);
-          letter-spacing: 0.04em;
         }
         .com-bento__hora {
           margin: 0;
-          font-size: clamp(2.6rem, 6vw, 3.6rem);
-          font-weight: 500;
-          font-family: var(--font-label);
-          letter-spacing: 0.02em;
+          font-size: clamp(2.5rem, 6vw, 3.5rem);
+          font-weight: 800;
+          font-family: var(--font-display);
+          letter-spacing: -0.03em;
           line-height: 1;
-          font-variant-numeric: tabular-nums;
         }
         .com-bento__hint {
           opacity: 0.85;
@@ -486,6 +534,11 @@ export function ComunidadLayout() {
           font-weight: 700;
           text-decoration: none;
           width: fit-content;
+          transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+        }
+        .com-bento__cta:hover {
+          transform: translateY(-2px) scale(1.02);
+          box-shadow: 0 10px 24px color-mix(in srgb, #000 18%, transparent);
         }
 
         .com-bento__mosaic {
@@ -498,24 +551,30 @@ export function ComunidadLayout() {
             grid-column: 2;
           }
         }
+        .com-bento__shot-btn {
+          border: 0;
+          padding: 0;
+          background: transparent;
+          cursor: zoom-in;
+          border-radius: 1.25rem;
+          overflow: hidden;
+          display: block;
+          width: 100%;
+          box-shadow:
+            0 1px 2px color-mix(in srgb, #0c4a6e 10%, transparent),
+            0 12px 28px color-mix(in srgb, #0284c7 16%, transparent);
+          transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+        }
+        .com-bento__shot-btn:hover {
+          transform: translateY(-4px) scale(1.02);
+        }
         .com-bento__shot {
           width: 100%;
           aspect-ratio: 1;
           object-fit: cover;
-          border-radius: 1.15rem;
-          box-shadow:
-            0 1px 2px color-mix(in srgb, #0c4a6e 8%, transparent),
-            0 12px 28px color-mix(in srgb, #0284c7 14%, transparent);
-          transition: transform 300ms ease-out, box-shadow 300ms ease-out;
-        }
-        .com-bento__mosaic :global(.reveal:hover) .com-bento__shot,
-        .com-bento__mosaic :global(.reveal:hover img) {
-          transform: translateY(-4px) scale(1.03);
+          display: block;
         }
 
-        .com-groups {
-          background: transparent;
-        }
         .com-groups h2,
         #sacramentos h2,
         .com-feed h2,
@@ -537,7 +596,7 @@ export function ComunidadLayout() {
           }
         }
         .com-card {
-          border-radius: 1.35rem;
+          border-radius: 1.25rem;
           padding: 1.5rem 1.35rem;
           min-height: 100%;
         }
@@ -550,10 +609,12 @@ export function ComunidadLayout() {
           background: color-mix(in srgb, var(--sky) 14%, #fff);
           color: var(--sky);
           margin-bottom: 1rem;
-          transition: transform 300ms ease-out;
+          transition: transform 300ms ease-out, background 300ms ease-out;
         }
         .com-card:hover .com-card__icon {
           transform: scale(1.08);
+          background: color-mix(in srgb, var(--accent) 18%, #fff);
+          color: var(--accent);
         }
         .com-card h3 {
           margin: 0 0 0.45rem;
@@ -572,7 +633,7 @@ export function ComunidadLayout() {
         }
         .com-card--sac .btn-primary {
           align-self: flex-start;
-          background: var(--accent);
+          background: linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #0284c7 160%);
         }
 
         .com-filters {
@@ -585,25 +646,27 @@ export function ComunidadLayout() {
           min-height: var(--touch-min);
           padding: 0.4rem 0.95rem;
           border-radius: 999px;
-          border: 1px solid var(--line);
-          background: transparent;
+          border: 1px solid color-mix(in srgb, #0284c7 22%, transparent);
+          background: color-mix(in srgb, #fff 70%, transparent);
           color: var(--ink);
           cursor: pointer;
           font: inherit;
-          font-size: 0.82rem;
-          font-family: var(--font-label);
-          letter-spacing: 0.04em;
+          font-size: 0.88rem;
+          transition:
+            background 300ms ease-out,
+            color 300ms ease-out,
+            transform 300ms ease-out;
+        }
+        .com-filters button:hover {
+          transform: translateY(-1px);
         }
         .com-filters button.is-active {
-          background: var(--field);
+          background: var(--sky);
           color: #fff;
-          border-color: var(--field);
-          font-weight: 500;
+          border-color: var(--sky);
+          font-weight: 600;
         }
 
-        .com-feed {
-          background: transparent;
-        }
         .com-masonry {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
@@ -633,7 +696,7 @@ export function ComunidadLayout() {
           padding: 0;
           background: transparent;
           cursor: zoom-in;
-          border-radius: 1.15rem;
+          border-radius: 1.25rem;
           overflow: hidden;
           width: 100%;
           height: 100%;
@@ -642,16 +705,14 @@ export function ComunidadLayout() {
             0 1px 2px color-mix(in srgb, #0c4a6e 10%, transparent),
             0 14px 30px color-mix(in srgb, #0284c7 16%, transparent);
           display: block;
-          transition:
-            transform 300ms ease-out,
-            box-shadow 300ms ease-out;
+          transition: transform 300ms ease-out, box-shadow 300ms ease-out;
         }
         .com-masonry button:hover {
-          transform: translateY(-4px) scale(1.015);
+          transform: translateY(-4px) scale(1.02);
           box-shadow:
-            0 4px 12px color-mix(in srgb, #0c4a6e 12%, transparent),
-            0 24px 48px color-mix(in srgb, #0284c7 26%, transparent),
-            0 0 28px color-mix(in srgb, #38bdf8 20%, transparent);
+            0 6px 16px color-mix(in srgb, #0c4a6e 12%, transparent),
+            0 26px 52px color-mix(in srgb, #0284c7 28%, transparent),
+            0 0 28px color-mix(in srgb, #d97706 18%, transparent);
         }
         .com-masonry button.is-tall {
           aspect-ratio: auto;
@@ -674,6 +735,7 @@ export function ComunidadLayout() {
           left: 0.65rem;
           bottom: 0.65rem;
           background: color-mix(in srgb, #0c4a6e 75%, transparent);
+          backdrop-filter: blur(8px);
           color: #fff;
           font-size: 0.72rem;
           padding: 0.3rem 0.6rem;
@@ -683,7 +745,7 @@ export function ComunidadLayout() {
         .com-map-card {
           display: grid;
           gap: 1.25rem;
-          border-radius: 1.5rem;
+          border-radius: 1.25rem;
           padding: 1.5rem;
         }
         @media (min-width: 800px) {
@@ -691,7 +753,6 @@ export function ComunidadLayout() {
             grid-template-columns: 0.9fr 1.1fr;
             align-items: center;
             padding: 1.75rem;
-            gap: 1.75rem;
           }
         }
         .com-map-card iframe {

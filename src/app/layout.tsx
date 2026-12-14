@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import {
   Cormorant_Garamond,
   IBM_Plex_Mono,
+  Inter,
   Lora,
   Outfit,
   Playfair_Display,
@@ -49,6 +50,12 @@ const plexMono = IBM_Plex_Mono({
   display: 'swap',
 })
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'Parroquia Nuestra Señora de Lourdes | Ciudad Madero',
   description:
@@ -69,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-MX"
-      className={`${playfair.variable} ${jakarta.variable} ${cormorant.variable} ${lora.variable} ${outfit.variable} ${plexMono.variable}`}
+      className={`${playfair.variable} ${jakarta.variable} ${cormorant.variable} ${lora.variable} ${outfit.variable} ${plexMono.variable} ${inter.variable}`}
     >
       <body>
         <VistaProvider>
