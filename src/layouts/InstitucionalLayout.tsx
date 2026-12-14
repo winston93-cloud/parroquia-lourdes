@@ -138,7 +138,7 @@ export function InstitucionalLayout() {
           </Reveal>
           <div className="inst-strip__grid">
             {horarios.misas.map((b, i) => (
-              <Reveal key={b.titulo} as="article" className="inst-strip__col" delay={i * 70}>
+              <Reveal key={b.titulo} as="article" className="inst-strip__col lift-card" delay={i * 70}>
                 <h3>{b.titulo}</h3>
                 <p className="inst-strip__days">{b.dias}</p>
                 <ul>
@@ -223,7 +223,7 @@ export function InstitucionalLayout() {
             </div>
           </LayoutGroup>
           {activo && (
-            <Reveal as="article" className="inst-panel" delay={60} key={activo.id}>
+            <Reveal as="article" className="inst-panel glass-card" delay={60} key={activo.id}>
               <div>
                 <div className="inst-panel__head">
                   <SacIcon size={22} aria-hidden />
@@ -260,7 +260,7 @@ export function InstitucionalLayout() {
               <Reveal
                 key={p.id}
                 as="article"
-                className="inst-pastoral__card"
+                className="inst-pastoral__card glass-card lift-card"
                 delay={i * 70}
               >
                 <h3>{p.nombre}</h3>
@@ -361,11 +361,11 @@ export function InstitucionalLayout() {
         }
         .inst-nav.is-compact {
           padding: 0.65rem var(--page-margin);
-          background: color-mix(in srgb, #f7f4ef 82%, transparent);
-          backdrop-filter: blur(14px) saturate(1.1);
-          -webkit-backdrop-filter: blur(14px) saturate(1.1);
-          border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-          box-shadow: none;
+          background: color-mix(in srgb, #fff 78%, transparent);
+          backdrop-filter: blur(18px) saturate(1.2);
+          -webkit-backdrop-filter: blur(18px) saturate(1.2);
+          border-bottom: 1px solid color-mix(in srgb, #fff 55%, transparent);
+          box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 6%, transparent);
         }
         .inst-nav__brand {
           display: flex;
@@ -401,11 +401,14 @@ export function InstitucionalLayout() {
           text-decoration: none;
           position: relative;
           opacity: 0.72;
-          transition: opacity 200ms ease;
+          transition: opacity 300ms ease-out, transform 300ms ease-out;
         }
         .inst-nav__links a:hover,
         .inst-nav__links a.is-active {
           opacity: 1;
+        }
+        .inst-nav__links a:hover {
+          transform: translateY(-1px);
         }
         .inst-nav__links a.is-active::after {
           content: '';
@@ -529,19 +532,25 @@ export function InstitucionalLayout() {
           }
         }
         .inst-strip__col {
-          padding: 1.5rem 0 0;
+          padding: 1.35rem 1.15rem;
+          border-radius: 1.1rem;
+          background: color-mix(in srgb, #fff 72%, transparent);
+          border: 1px solid color-mix(in srgb, #fff 50%, transparent);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          box-shadow:
+            0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent),
+            0 10px 24px color-mix(in srgb, var(--ink) 6%, transparent);
+        }
+        .inst-strip__col:hover {
+          box-shadow:
+            0 4px 12px color-mix(in srgb, var(--ink) 8%, transparent),
+            0 20px 40px color-mix(in srgb, var(--ink) 10%, transparent);
         }
         @media (min-width: 768px) {
-          .inst-strip__col {
-            padding: 1.75rem 1.5rem 0 0;
-            border-right: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-          }
-          .inst-strip__col:last-child {
-            border-right: 0;
-            padding-right: 0;
-          }
-          .inst-strip__col:not(:first-child) {
-            padding-left: 1.5rem;
+          .inst-strip__grid {
+            gap: 1rem;
+            border-top: 0;
           }
         }
         .inst-strip__col h3 {
@@ -694,13 +703,15 @@ export function InstitucionalLayout() {
         .inst-panel {
           display: grid;
           gap: 1.5rem;
-          padding: 1.75rem 0 0;
-          border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+          padding: 1.75rem 1.5rem;
+          border-radius: 1.25rem;
+          margin-top: 0.5rem;
         }
         @media (min-width: 720px) {
           .inst-panel {
             grid-template-columns: 1fr auto;
             align-items: end;
+            padding: 2rem 1.75rem;
           }
         }
         .inst-panel__head {
@@ -731,25 +742,13 @@ export function InstitucionalLayout() {
         @media (min-width: 700px) {
           .inst-pastoral {
             grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
           }
         }
         .inst-pastoral__card {
-          padding: 0 0 1.25rem;
-          border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-        }
-        @media (min-width: 700px) {
-          .inst-pastoral__card {
-            padding: 0 1.25rem 0 0;
-            border-bottom: 0;
-            border-right: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-          }
-          .inst-pastoral__card:last-child {
-            border-right: 0;
-            padding-right: 0;
-          }
-          .inst-pastoral__card:not(:first-child) {
-            padding-left: 1.25rem;
-          }
+          padding: 1.5rem 1.35rem;
+          border-radius: 1.25rem;
+          min-height: 100%;
         }
         .inst-pastoral h3 {
           font-size: 1.2rem;
@@ -784,8 +783,20 @@ export function InstitucionalLayout() {
           background: transparent;
           cursor: zoom-in;
           overflow: hidden;
-          border-radius: 0;
+          border-radius: 1rem;
           aspect-ratio: 4 / 3;
+          box-shadow:
+            0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
+            0 12px 28px color-mix(in srgb, var(--ink) 8%, transparent);
+          transition:
+            transform 300ms ease-out,
+            box-shadow 300ms ease-out;
+        }
+        .inst-gal__item:hover {
+          transform: translateY(-4px) scale(1.015);
+          box-shadow:
+            0 4px 12px color-mix(in srgb, var(--ink) 10%, transparent),
+            0 22px 44px color-mix(in srgb, var(--ink) 14%, transparent);
         }
         .inst-gal__item img,
         .inst-gal__item :global(.img-fallback) {
@@ -797,7 +808,8 @@ export function InstitucionalLayout() {
           position: absolute;
           left: 0.65rem;
           bottom: 0.65rem;
-          background: color-mix(in srgb, #0f2942 78%, transparent);
+          background: color-mix(in srgb, #0f2942 72%, transparent);
+          backdrop-filter: blur(8px);
           color: #fff;
           font-size: 0.72rem;
           padding: 0.3rem 0.6rem;
@@ -829,8 +841,9 @@ export function InstitucionalLayout() {
         .inst-foot__map {
           width: 100%;
           min-height: 280px;
-          border: 1px solid color-mix(in srgb, #fff 22%, transparent);
-          border-radius: 0;
+          border: 0;
+          border-radius: 1.25rem;
+          box-shadow: 0 16px 40px color-mix(in srgb, #000 28%, transparent);
         }
         .inst-foot__copy {
           margin: 2rem 0 0;

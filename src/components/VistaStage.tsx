@@ -6,7 +6,7 @@ import { InstitucionalLayout } from '@/layouts/InstitucionalLayout'
 import { DevocionalLayout } from '@/layouts/DevocionalLayout'
 import { ComunidadLayout } from '@/layouts/ComunidadLayout'
 
-/** Cortina / crossfade 400ms entre las 3 atmósferas. */
+/** Crossfade suave entre las 3 atmósferas. */
 export function VistaStage() {
   const { vista } = useVista()
   const reduce = useReducedMotion()
@@ -16,10 +16,10 @@ export function VistaStage() {
       <motion.div
         key={vista}
         className="vista-stage"
-        initial={reduce ? false : { opacity: 0, y: 18, filter: 'blur(6px)' }}
-        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        exit={reduce ? undefined : { opacity: 0, y: -12, filter: 'blur(4px)' }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        initial={reduce ? false : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={reduce ? undefined : { opacity: 0, y: -10 }}
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
       >
         {vista === 'devocional' ? (
           <DevocionalLayout />

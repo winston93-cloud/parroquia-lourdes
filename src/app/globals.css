@@ -17,13 +17,14 @@ html {
 
 /* ─── Motion layer (TasteSkill / animate) ─── */
 .vista-stage {
-  animation: vista-in 520ms var(--ease-out-expo) both;
+  /* Framer AnimatePresence handles crossfade; keep CSS fallback soft */
+  animation: vista-in 480ms var(--ease-out-expo) both;
 }
 
 @keyframes vista-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -34,10 +35,10 @@ html {
 .reveal {
   --reveal-delay: 0ms;
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(24px);
   transition:
-    opacity 720ms var(--ease-out-quint) var(--reveal-delay),
-    transform 720ms var(--ease-out-quint) var(--reveal-delay);
+    opacity 700ms var(--ease-out-quint) var(--reveal-delay),
+    transform 700ms var(--ease-out-quint) var(--reveal-delay);
   will-change: opacity, transform;
 }
 
@@ -120,31 +121,59 @@ html {
 }
 
 .btn-primary,
-.btn-ghost {
+.btn-ghost,
+a.btn-primary,
+a.btn-ghost {
   transition:
-    transform 160ms var(--ease-out-quart),
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
-    box-shadow 220ms ease;
+    transform 300ms ease-out,
+    background 300ms ease-out,
+    border-color 300ms ease-out,
+    color 300ms ease-out,
+    box-shadow 300ms ease-out,
+    filter 300ms ease-out;
 }
 
 .btn-primary:hover,
-.btn-ghost:hover {
-  transform: translateY(-2px);
+.btn-ghost:hover,
+a.btn-primary:hover,
+a.btn-ghost:hover {
+  transform: translateY(-2px) scale(1.02);
 }
 
 .btn-primary:active,
 .btn-ghost:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
+}
+
+.lift-card {
+  transition:
+    transform 300ms ease-out,
+    box-shadow 300ms ease-out,
+    border-color 300ms ease-out,
+    background 300ms ease-out;
+  will-change: transform;
+}
+
+.lift-card:hover {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.gallery-zoom img,
+.gallery-zoom :is(.img-fallback) {
+  transition: transform 450ms ease-out;
+}
+
+.gallery-zoom:hover img,
+.gallery-zoom:hover :is(.img-fallback) {
+  transform: scale(1.05);
 }
 
 .vista-switcher__btn {
   transition:
-    background-color 220ms ease,
-    color 220ms ease,
-    transform 200ms var(--ease-out-quart),
-    box-shadow 220ms ease;
+    background-color 300ms ease-out,
+    color 300ms ease-out,
+    transform 300ms ease-out,
+    box-shadow 300ms ease-out;
 }
 
 .vista-switcher__btn:hover {
@@ -154,6 +183,13 @@ html {
 
 .vista-switcher__btn:active {
   transform: scale(0.96);
+}
+
+.vista-switcher a,
+.inst a:not(.btn-primary):not(.btn-ghost),
+.dev a:not(.btn-primary):not(.btn-ghost),
+.com a:not(.btn-primary):not(.btn-ghost) {
+  transition: color 300ms ease-out, opacity 300ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -177,6 +213,12 @@ html {
   .motion-pulse-once {
     animation: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .lift-card:hover,
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  .gallery-zoom:hover img {
     transform: none !important;
   }
 }
@@ -228,13 +270,16 @@ body {
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.4rem 0.35rem 0.8rem;
-  background: color-mix(in srgb, #0f172a 55%, transparent);
+  background: color-mix(in srgb, #0f172a 62%, transparent);
   color: #fff;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, #fff 22%, transparent);
-  backdrop-filter: blur(14px) saturate(1.15);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  box-shadow: none;
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, #000 12%, transparent),
+    0 12px 32px color-mix(in srgb, #0f172a 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 16%, transparent);
   max-width: calc(100vw - 1.5rem);
 }
 
@@ -275,7 +320,8 @@ body {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: #fff;
+  background: linear-gradient(135deg, #fff 0%, #e8eef7 100%);
+  box-shadow: 0 4px 14px color-mix(in srgb, #000 16%, transparent);
   z-index: -1;
 }
 
@@ -356,9 +402,9 @@ body {
   cursor: pointer;
 }
 
-/* ─── Institucional (editorial · marfil) ─── */
+/* ─── Institucional (luminosa · glass) ─── */
 .inst {
-  --bg: #f7f4ef;
+  --bg: #f5f8fc;
   --surface: #ffffff;
   --ink: #14233a;
   --muted: #5c6570;
@@ -370,7 +416,10 @@ body {
   --font-display: var(--font-playfair), "Times New Roman", serif;
   --font-body: var(--font-jakarta), system-ui, sans-serif;
   --font-label: var(--font-mono), ui-monospace, monospace;
-  background: var(--bg);
+  background:
+    radial-gradient(1200px 520px at 8% -12%, #dbe7f5 0%, transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, #fff6e0 0%, transparent 48%),
+    var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -388,7 +437,7 @@ body {
   font-weight: 500;
 }
 
-/* ─── Devocional (papel · dorado fino) ─── */
+/* ─── Devocional (cálida · solemne) ─── */
 .dev {
   --bg: #f6f1e8;
   --surface: #fffdf8;
@@ -402,9 +451,20 @@ body {
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-lora), Georgia, serif;
   --font-label: var(--font-mono), ui-monospace, monospace;
-  background: var(--bg);
+  --motion-duration: 420ms;
+  background:
+    radial-gradient(1000px 480px at 50% -8%, #f3e4c4 0%, transparent 52%),
+    radial-gradient(800px 400px at 0% 28%, #e8eef7 0%, transparent 46%),
+    var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
+}
+
+.dev .lift-card,
+.dev .btn-primary,
+.dev .btn-ghost,
+.dev .gallery-zoom img {
+  transition-duration: 420ms;
 }
 
 .dev h1, .dev h2, .dev h3 {
@@ -414,9 +474,9 @@ body {
   line-height: 1.1;
 }
 
-/* ─── Comunidad (bento limpio) ─── */
+/* ─── Comunidad (dinámica · cielo) ─── */
 .com {
-  --bg: #f3f7fa;
+  --bg: #eef8ff;
   --surface: #ffffff;
   --ink: #0c4a6e;
   --muted: #5b6b7c;
@@ -429,7 +489,10 @@ body {
   --font-display: var(--font-outfit), system-ui, sans-serif;
   --font-body: var(--font-jakarta), system-ui, sans-serif;
   --font-label: var(--font-mono), ui-monospace, monospace;
-  background: var(--bg);
+  background:
+    radial-gradient(1100px 520px at 88% -10%, #bae6fd 0%, transparent 52%),
+    radial-gradient(700px 380px at 0% 18%, #fde68a55 0%, transparent 42%),
+    var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -446,26 +509,44 @@ body {
   font-weight: 500;
 }
 
-/* Sin cajitas de plantilla: solo filete cuando haga falta */
+/* Glass ligero — tarjetas principales */
 .glass-card {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
+  background: color-mix(in srgb, #fff 82%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
+    0 12px 28px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.glass-card.lift-card:hover {
+  box-shadow:
+    0 4px 10px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 22px 48px color-mix(in srgb, var(--ink) 14%, transparent);
+  border-color: color-mix(in srgb, #fff 70%, transparent);
 }
 
 .dev-card-surface {
-  background: transparent;
-  border-top: 1px solid var(--line);
-  border-bottom: 0;
-  border-left: 0;
-  border-right: 0;
-  box-shadow: none;
-  padding-top: 1.25rem;
+  background: color-mix(in srgb, #fffdf8 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, #1b365d 6%, transparent),
+    0 14px 32px color-mix(in srgb, #c59b27 12%, transparent);
+  transition:
+    transform 420ms ease-out,
+    box-shadow 420ms ease-out,
+    border-color 420ms ease-out;
 }
 
 .dev-card-surface:hover {
-  transform: none;
-  box-shadow: none;
+  transform: translateY(-4px) scale(1.015);
+  box-shadow:
+    0 4px 12px color-mix(in srgb, #1b365d 8%, transparent),
+    0 24px 48px color-mix(in srgb, #c59b27 18%, transparent),
+    0 0 28px color-mix(in srgb, #c59b27 14%, transparent);
 }
 
 .hero-media {
@@ -511,12 +592,18 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #0b1c33 28%, transparent) 0%,
-    color-mix(in srgb, #0b1c33 18%, transparent) 38%,
-    color-mix(in srgb, #0b1c33 78%, transparent) 100%
-  );
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, #0b1c33 35%, transparent) 0%,
+      transparent 42%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #0b1c33 22%, transparent) 0%,
+      color-mix(in srgb, #0b1c33 12%, transparent) 40%,
+      color-mix(in srgb, #0b1c33 72%, transparent) 100%
+    );
 }
 
 .dev-hero__media {
@@ -543,7 +630,7 @@ body {
   display: block;
 }
 
-/* Shared utilities — plano, sin glow de plantilla */
+/* Botones premium — gradiente suave + glow en hover */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -559,30 +646,34 @@ body {
   border: 0;
   cursor: pointer;
   font-size: 1rem;
-  box-shadow: none;
-  transition:
-    transform 200ms var(--ease-out-quart),
-    opacity 200ms ease,
-    background-color 200ms ease;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, #000 10%, transparent),
+    0 8px 20px color-mix(in srgb, var(--field) 22%, transparent);
+  position: relative;
+  overflow: hidden;
 }
 
 .inst .btn-primary {
-  background: #0f2942;
+  background: linear-gradient(135deg, #0f2942 0%, #1a3d5c 55%, #2a4f6e 100%);
   color: #fff;
 }
 
 .dev .btn-primary {
-  background: #1b365d;
+  background: linear-gradient(135deg, #1b365d 0%, #2a4f82 60%, #8a7020 160%);
   color: #faf7f2;
 }
 
 .com .btn-primary {
-  background: #0369a1;
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #38bdf8 140%);
   color: #fff;
 }
 
 .btn-primary:hover {
-  opacity: 0.92;
+  filter: brightness(1.08);
+  box-shadow:
+    0 4px 10px color-mix(in srgb, #000 12%, transparent),
+    0 16px 36px color-mix(in srgb, var(--field) 32%, transparent),
+    0 0 24px color-mix(in srgb, var(--field) 22%, transparent);
 }
 
 .btn-ghost {
