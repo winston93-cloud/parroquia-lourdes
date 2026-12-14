@@ -260,19 +260,24 @@ body {
   border-radius: 50%;
 }
 
-/* ─── Vista switcher — siempre abajo: no pisa el menú sticky ─── */
+/* ─── Vista switcher — centrado arriba, menús sticky debajo ─── */
+:root {
+  --vista-switcher-h: 3.35rem;
+}
+
 .vista-switcher {
   position: fixed;
-  top: auto;
-  bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
-  right: 0.85rem;
-  left: auto;
+  top: max(0.55rem, env(safe-area-inset-top, 0px));
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
   z-index: 80;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.4rem 0.35rem 0.8rem;
-  background: color-mix(in srgb, #0f172a 72%, transparent);
+  background: color-mix(in srgb, #0f172a 78%, transparent);
   color: #fff;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, #fff 22%, transparent);
@@ -282,7 +287,8 @@ body {
     0 1px 2px color-mix(in srgb, #000 12%, transparent),
     0 12px 32px color-mix(in srgb, #0f172a 28%, transparent),
     inset 0 1px 0 color-mix(in srgb, #fff 16%, transparent);
-  max-width: min(36rem, calc(100vw - 1.5rem));
+  max-width: min(34rem, calc(100vw - 1.25rem));
+  width: max-content;
 }
 
 .vista-switcher__label {
@@ -352,26 +358,33 @@ body {
   position: relative;
 }
 
-/* Hueco inferior en todas las vistas para el switcher flotante */
+/* Contenido arranca debajo del switcher (no se pisan) */
 .inst,
 .dev,
 .com {
-  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  padding-top: calc(var(--vista-switcher-h) + 0.85rem + env(safe-area-inset-top, 0px));
+  padding-bottom: 2rem;
+}
+
+/* Navs sticky se anclan debajo del switcher, no debajo de él */
+.inst-nav {
+  top: calc(var(--vista-switcher-h) + 0.55rem + env(safe-area-inset-top, 0px)) !important;
+}
+
+.com-nav {
+  top: calc(var(--vista-switcher-h) + 0.55rem + env(safe-area-inset-top, 0px)) !important;
 }
 
 @media (max-width: 640px) {
-  .inst-hero,
-  .dev-hero,
-  .com-hero {
-    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  :root {
+    --vista-switcher-h: 3.1rem;
   }
 
   .vista-switcher {
-    right: 0.5rem;
-    left: 0.5rem;
+    width: calc(100vw - 1rem);
     max-width: none;
     justify-content: space-between;
-    padding: 0.4rem 0.45rem 0.4rem 0.7rem;
+    padding: 0.35rem 0.4rem 0.35rem 0.65rem;
   }
   .vista-switcher__label {
     font-size: 0.65rem;
@@ -384,6 +397,10 @@ body {
     max-width: 7.5rem;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .inst-hero__copy {
+    padding-top: 0.5rem;
   }
 }
 

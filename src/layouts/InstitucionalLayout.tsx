@@ -376,7 +376,7 @@ export function InstitucionalLayout() {
           gap: 1.25rem;
           padding: 1.15rem var(--page-margin);
           position: sticky;
-          top: 0;
+          top: calc(var(--vista-switcher-h) + 0.55rem + env(safe-area-inset-top, 0px));
           z-index: 40;
           background: transparent;
           border-bottom: 1px solid transparent;
@@ -546,9 +546,6 @@ export function InstitucionalLayout() {
           .inst-hero__actions :global(.btn-ghost) {
             width: 100%;
             justify-content: center;
-          }
-          .inst-hero__copy {
-            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
           }
         }
 

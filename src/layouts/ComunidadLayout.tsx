@@ -326,7 +326,7 @@ export function ComunidadLayout() {
       <style jsx>{`
         .com-nav {
           position: sticky;
-          top: 0.75rem;
+          top: calc(var(--vista-switcher-h) + 0.55rem + env(safe-area-inset-top, 0px));
           z-index: 40;
           margin: 0.75rem var(--page-margin) 0;
           display: flex;
