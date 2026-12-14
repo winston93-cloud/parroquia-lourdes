@@ -84,7 +84,7 @@ export function ComunidadLayout() {
       </header>
 
       <section id="inicio" className="com-bento section-pad">
-        <article className="com-bento__welcome glass-card motion-hero-copy">
+        <article className="com-bento__welcome motion-hero-copy">
           <p className="com-kicker">{identidad.aniversario}</p>
           <h1>Fe que se vive en comunidad</h1>
           <p>{identidad.lema}</p>

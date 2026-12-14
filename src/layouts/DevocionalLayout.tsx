@@ -64,11 +64,11 @@ export function DevocionalLayout() {
       <section id="inicio" className="dev-hero">
         <div className="dev-hero__media">
           <SafeImage
-            src="/images/hero-templo.jpeg"
-            alt="Altar y Virgen de Lourdes en el templo parroquial"
+            src="/images/clean/hero-templo-fachada.jpg"
+            alt="Fachada y nicho de Nuestra Señora de Lourdes"
             className="dev-hero__bg ken-burns"
-            width={1600}
-            height={1000}
+            width={1400}
+            height={1050}
             priority
           />
         </div>
@@ -145,11 +145,11 @@ export function DevocionalLayout() {
         <div className="container-narrow dev-advocacion__inner">
           <Reveal as="figure" className="dev-advocacion__figure" variant="scale" delay={40}>
             <SafeImage
-              src="/images/hero-exterior.jpeg"
+              src="/images/clean/hero-templo-fachada.jpg"
               alt="Nuestra Señora de Lourdes en el nicho y gruta del templo"
               className="dev-advocacion__photo"
-              width={900}
-              height={900}
+              width={1400}
+              height={1050}
             />
             <figcaption>Nuestra Señora de Lourdes</figcaption>
           </Reveal>

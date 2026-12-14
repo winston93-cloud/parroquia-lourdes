@@ -453,28 +453,11 @@ body {
   line-height: 1.05;
 }
 
-/* Glass + depth primitives */
+/* Glass — solo donde hace falta (nav / switcher), no en cada bloque */
 .glass-card {
-  background: color-mix(in srgb, #fff 78%, transparent);
-  backdrop-filter: blur(14px) saturate(1.15);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
-    0 10px 28px color-mix(in srgb, var(--ink) 8%, transparent);
-  transition:
-    transform 300ms var(--ease-out-quart),
-    box-shadow 300ms var(--ease-out-quart),
-    background-color 300ms ease;
-}
-
-.glass-card:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow:
-    0 2px 4px color-mix(in srgb, var(--ink) 8%, transparent),
-    0 22px 44px color-mix(in srgb, var(--ink) 14%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--field) 10%, transparent),
-    0 0 28px var(--glow, transparent);
+  background: color-mix(in srgb, #fff 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: none;
 }
 
 .dev-card-surface {
@@ -521,7 +504,7 @@ body {
   );
 }
 
-/* Shared utilities tied to vista tokens */
+/* Shared utilities — plano, sin glow de plantilla */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -530,48 +513,37 @@ body {
   min-height: var(--touch-min);
   padding: 0.75rem 1.35rem;
   border-radius: var(--radius-btn);
-  background: linear-gradient(
-    135deg,
-    var(--field) 0%,
-    color-mix(in srgb, var(--field) 72%, #7dd3fc) 100%
-  );
+  background: var(--field);
   color: var(--field-ink);
   font-weight: 600;
   text-decoration: none;
   border: 0;
   cursor: pointer;
   font-size: 1rem;
-  box-shadow:
-    0 1px 2px color-mix(in srgb, #000 10%, transparent),
-    0 10px 22px var(--glow, color-mix(in srgb, var(--field) 25%, transparent)),
-    inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent);
+  box-shadow: none;
   transition:
     transform 200ms var(--ease-out-quart),
-    box-shadow 250ms ease,
-    filter 250ms ease;
+    opacity 200ms ease,
+    background-color 200ms ease;
 }
 
 .inst .btn-primary {
-  background: linear-gradient(135deg, #0f2942 0%, #1e4a73 55%, #2f6ea3 100%);
-  color: #fff6df;
+  background: #0f2942;
+  color: #fff;
 }
 
 .dev .btn-primary {
-  background: linear-gradient(135deg, #1b365d 0%, #2a4f82 45%, #c59b27 140%);
+  background: #1b365d;
   color: #faf7f2;
 }
 
 .com .btn-primary {
-  background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+  background: #0369a1;
   color: #fff;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.06);
-  box-shadow:
-    0 2px 4px color-mix(in srgb, #000 12%, transparent),
-    0 16px 32px var(--glow, color-mix(in srgb, var(--field) 32%, transparent)),
-    inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent);
+  opacity: 0.92;
 }
 
 .btn-ghost {
@@ -582,25 +554,31 @@ body {
   min-height: var(--touch-min);
   padding: 0.75rem 1.35rem;
   border-radius: var(--radius-btn);
-  background: color-mix(in srgb, #fff 55%, transparent);
+  background: transparent;
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-  border: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
   cursor: pointer;
   font-size: 1rem;
-  backdrop-filter: blur(8px);
   transition:
     transform 200ms var(--ease-out-quart),
     background-color 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease;
+    border-color 220ms ease;
 }
 
 .btn-ghost:hover {
-  background: color-mix(in srgb, #fff 82%, transparent);
-  border-color: color-mix(in srgb, var(--field) 35%, transparent);
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 8%, transparent);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.btn-ghost--on-dark {
+  color: #fff;
+  border-color: color-mix(in srgb, #fff 55%, transparent);
+  background: color-mix(in srgb, #fff 8%, transparent);
+}
+
+.btn-ghost--on-dark:hover {
+  background: color-mix(in srgb, #fff 16%, transparent);
 }
 
 .section-pad {
@@ -660,7 +638,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.035;
+  opacity: 0.02;
   mix-blend-mode: multiply;
 }
 

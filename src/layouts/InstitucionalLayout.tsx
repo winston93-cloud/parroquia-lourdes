@@ -10,7 +10,6 @@ import {
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
 import { Reveal } from '@/components/Reveal'
-import { TextReveal } from '@/components/TextReveal'
 import { useScrollNav } from '@/hooks/useScrollNav'
 import {
   Baby,
@@ -97,24 +96,30 @@ export function InstitucionalLayout() {
       </header>
 
       <section id="inicio" className="inst-hero">
-        <div className="inst-hero__copy">
-          <p className="inst-hero__eyebrow motif-dot">{identidad.aniversario}</p>
-          <TextReveal as="h1" className="inst-hero__title">
-            {identidad.nombre}
-          </TextReveal>
-          <TextReveal as="p" className="inst-hero__city" delay={0.12}>
+        <div className="inst-hero__bleed">
+          <SafeImage
+            src="/images/clean/hero-templo-fachada.jpg"
+            alt="Fachada del templo y gruta de Lourdes al atardecer"
+            className="inst-hero__photo motion-hero-photo"
+            width={1400}
+            height={1050}
+            priority
+          />
+          <div className="inst-hero__scrim" aria-hidden />
+        </div>
+        <div className="inst-hero__copy motion-hero-copy">
+          <p className="inst-hero__eyebrow">{identidad.aniversario}</p>
+          <h1>{identidad.nombre}</h1>
+          <p className="inst-hero__city">
             {identidad.ciudad}, {identidad.estado}
-          </TextReveal>
-          <TextReveal as="p" className="inst-hero__lema" delay={0.2}>
-            «{identidad.lema}»
-          </TextReveal>
-          <p className="inst-hero__lead">{identidad.bienvenidaParroco}</p>
+          </p>
+          <p className="inst-hero__lema">«{identidad.lema}»</p>
           <div className="inst-hero__actions">
             <a className="btn-primary" href="#horarios">
               <Clock size={18} /> Horarios de Misa
             </a>
             <a
-              className="btn-ghost"
+              className="btn-ghost btn-ghost--on-dark"
               href={enlaceWhatsAppGeneral()}
               target="_blank"
               rel="noreferrer"
@@ -123,65 +128,59 @@ export function InstitucionalLayout() {
             </a>
           </div>
         </div>
-        <div className="inst-hero__media hero-media">
-          <SafeImage
-            src="/images/hero-exterior.jpeg"
-            alt="Fachada del templo y gruta de Lourdes al atardecer"
-            className="inst-hero__photo hero-media__img motion-hero-photo"
-            width={1200}
-            height={900}
-            priority
-          />
-          <div className="hero-media__overlay" aria-hidden />
-        </div>
       </section>
 
       <section id="horarios" className="inst-strip" aria-label="Horarios destacados">
-        <div className="container-narrow inst-strip__grid">
-          {horarios.misas.map((b, i) => (
-            <Reveal key={b.titulo} as="article" className="inst-strip__card glass-card" delay={i * 80}>
-              <span className="inst-strip__icon" aria-hidden>
-                <Church size={22} strokeWidth={1.75} />
-              </span>
-              <h2>{b.titulo}</h2>
-              <p>{b.dias}</p>
-              <ul>
-                {b.horas.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-              {b.nota ? <small>{b.nota}</small> : null}
-            </Reveal>
-          ))}
+        <div className="container-narrow">
+          <Reveal>
+            <p className="inst-kicker">Celebraciones</p>
+            <h2 className="inst-strip__title">Horarios de Misa</h2>
+          </Reveal>
+          <div className="inst-strip__grid">
+            {horarios.misas.map((b, i) => (
+              <Reveal key={b.titulo} as="article" className="inst-strip__col" delay={i * 70}>
+                <h3>{b.titulo}</h3>
+                <p className="inst-strip__days">{b.dias}</p>
+                <ul>
+                  {b.horas.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                {b.nota ? <small>{b.nota}</small> : null}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="bienvenida" className="section-pad">
         <div className="container-narrow inst-welcome">
           <Reveal className="inst-welcome__text" delay={40}>
-            <TextReveal as="h2">Bienvenida del párroco</TextReveal>
+            <p className="inst-kicker">Párroco</p>
+            <h2>Bienvenida</h2>
             <p className="inst-welcome__name">{identidad.parroco}</p>
             <p>{identidad.bienvenidaParroco}</p>
             <p>{identidad.historia}</p>
-            <aside className="inst-welcome__aside glass-card">
-              <h3>Misión</h3>
-              <p>{identidad.mision}</p>
-              <h3>Visión</h3>
-              <p>{identidad.vision}</p>
-            </aside>
-          </Reveal>
-          <Reveal as="figure" className="inst-welcome__photo" variant="mask" delay={120}>
-            <div className="hero-media inst-welcome__frame">
-              <SafeImage
-                src="/images/hero-templo.jpeg"
-                alt="Templo y gruta de Nuestra Señora de Lourdes"
-                width={900}
-                height={1100}
-                className="hero-media__img"
-              />
-              <div className="hero-media__overlay" aria-hidden />
+            <div className="inst-welcome__mv">
+              <div>
+                <h3>Misión</h3>
+                <p>{identidad.mision}</p>
+              </div>
+              <div>
+                <h3>Visión</h3>
+                <p>{identidad.vision}</p>
+              </div>
             </div>
-            <figcaption>Templo y gruta · Nuestra Señora de Lourdes</figcaption>
+          </Reveal>
+          <Reveal as="figure" className="inst-welcome__photo" delay={120}>
+            <SafeImage
+              src="/images/clean/hero-altar.jpg"
+              alt="Altar del templo parroquial"
+              width={1280}
+              height={960}
+              className="inst-welcome__img"
+            />
+            <figcaption>Interior del templo · Nuestra Señora de Lourdes</figcaption>
           </Reveal>
         </div>
       </section>
@@ -189,9 +188,10 @@ export function InstitucionalLayout() {
       <section id="sacramentos" className="section-pad inst-sac">
         <div className="container-narrow">
           <Reveal>
-            <TextReveal as="h2">Sacramentos y servicios</TextReveal>
+            <p className="inst-kicker">Oficina parroquial</p>
+            <h2>Sacramentos y servicios</h2>
             <p className="inst-lead">
-              Requisitos claros y contacto directo con la oficina parroquial.
+              Requisitos claros y contacto directo con la notaría.
             </p>
           </Reveal>
           <LayoutGroup id="inst-sac-tabs">
@@ -223,20 +223,16 @@ export function InstitucionalLayout() {
             </div>
           </LayoutGroup>
           {activo && (
-            <Reveal as="article" className="inst-panel glass-card" delay={60} key={activo.id}>
+            <Reveal as="article" className="inst-panel" delay={60} key={activo.id}>
               <div>
                 <div className="inst-panel__head">
-                  <span className="inst-panel__icon" aria-hidden>
-                    <SacIcon size={22} />
-                  </span>
+                  <SacIcon size={22} aria-hidden />
                   <h3>{activo.nombre}</h3>
                 </div>
                 <p>{activo.descripcion}</p>
                 <ul>
                   {activo.requisitos.map((r) => (
-                    <li key={r} className="motif-dot">
-                      {r}
-                    </li>
+                    <li key={r}>{r}</li>
                   ))}
                 </ul>
               </div>
@@ -256,17 +252,18 @@ export function InstitucionalLayout() {
       <section id="comunidad" className="section-pad">
         <div className="container-narrow">
           <Reveal>
-            <TextReveal as="h2">Vida pastoral</TextReveal>
+            <p className="inst-kicker">Comunidad</p>
+            <h2>Vida pastoral</h2>
           </Reveal>
           <div className="inst-pastoral">
             {pastorales.map((p, i) => (
               <Reveal
                 key={p.id}
                 as="article"
-                className="inst-pastoral__card glass-card"
+                className="inst-pastoral__card"
                 delay={i * 70}
               >
-                <h3 className="motif-dot">{p.nombre}</h3>
+                <h3>{p.nombre}</h3>
                 <p>{p.descripcion}</p>
               </Reveal>
             ))}
@@ -420,19 +417,6 @@ export function InstitucionalLayout() {
           border-radius: 2px;
           background: var(--field);
         }
-        .inst-hero__title {
-          font-size: clamp(2.2rem, 5vw, 4rem);
-          margin: 0;
-        }
-        .inst-hero__city {
-          display: block;
-          margin: 0.35rem 0 0;
-          font-size: clamp(1.05rem, 2vw, 1.4rem);
-          color: var(--muted);
-          font-family: var(--font-body);
-          font-weight: 500;
-          letter-spacing: 0;
-        }
         .inst-nav__cta {
           margin-left: auto;
           font-size: 0.88rem;
@@ -447,132 +431,158 @@ export function InstitucionalLayout() {
           }
         }
 
-        .inst-hero {
-          display: grid;
-          gap: 2rem;
-          padding: clamp(2rem, 5vw, 4rem) var(--page-margin) 3rem;
-          align-items: center;
+        .inst-kicker {
+          margin: 0 0 0.4rem;
+          font-size: 0.78rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--accent);
+          font-weight: 600;
         }
-        @media (min-width: 900px) {
-          .inst-hero {
-            grid-template-columns: 1fr 1.05fr;
-            gap: 3rem;
-            min-height: min(82vh, 760px);
-          }
+
+        .inst-hero {
+          position: relative;
+          min-height: min(88vh, 820px);
+          display: grid;
+          align-items: end;
+          overflow: hidden;
+          color: #f8fafc;
+        }
+        .inst-hero__bleed {
+          position: absolute;
+          inset: 0;
+        }
+        .inst-hero__photo {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center 35%;
+          display: block;
+        }
+        .inst-hero__scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            color-mix(in srgb, #0b1c33 28%, transparent) 0%,
+            color-mix(in srgb, #0b1c33 18%, transparent) 38%,
+            color-mix(in srgb, #0b1c33 78%, transparent) 100%
+          );
+        }
+        .inst-hero__copy {
+          position: relative;
+          z-index: 1;
+          padding: clamp(3rem, 8vw, 5.5rem) var(--page-margin) clamp(2.5rem, 6vw, 4rem);
+          max-width: 44rem;
         }
         .inst-hero__eyebrow {
-          color: var(--accent);
-          font-size: 0.85rem;
+          color: #f5e6b8;
+          font-size: 0.82rem;
           font-weight: 600;
-          letter-spacing: 0.04em;
+          letter-spacing: 0.14em;
           text-transform: uppercase;
-          margin: 0 0 0.75rem;
+          margin: 0 0 0.85rem;
+        }
+        .inst-hero h1 {
+          font-size: clamp(2.4rem, 6vw, 4.4rem);
+          margin: 0;
+          color: #fff;
+          text-wrap: balance;
+        }
+        .inst-hero__city {
+          margin: 0.65rem 0 0;
+          font-size: clamp(1.05rem, 2vw, 1.3rem);
+          color: color-mix(in srgb, #fff 78%, transparent);
+          font-family: var(--font-body);
+          font-weight: 500;
         }
         .inst-hero__lema {
           font-family: var(--font-display);
-          font-size: clamp(1.2rem, 2vw, 1.55rem);
-          color: var(--accent);
-          margin: 1.15rem 0;
-        }
-        .inst-hero__lead {
-          font-size: clamp(1.05rem, 1.2vw, 1.15rem);
-          line-height: 1.55;
-          color: var(--muted);
-          max-width: 38rem;
-          margin: 0 0 1.5rem;
+          font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+          color: #f5e6b8;
+          margin: 1.1rem 0 1.6rem;
         }
         .inst-hero__actions {
           display: flex;
           flex-wrap: wrap;
           gap: 0.75rem;
         }
-        .inst-hero__media {
-          width: 100%;
-          min-width: 0;
-          aspect-ratio: 4 / 3;
-          box-shadow:
-            0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
-            0 24px 48px color-mix(in srgb, var(--ink) 14%, transparent);
-        }
-        .inst-hero__photo {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center 40%;
-          display: block;
-          background: var(--surface);
-        }
 
         .inst-strip {
-          background: transparent;
-          padding: clamp(2rem, 4vw, 3rem) var(--page-margin);
+          background: var(--bg);
+          padding: clamp(3rem, 6vw, 5rem) var(--page-margin);
+          border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+        }
+        .inst-strip__title {
+          font-size: clamp(2rem, 3.5vw, 2.8rem);
+          margin: 0 0 2rem;
         }
         .inst-strip__grid {
           display: grid;
-          gap: 1.15rem;
+          gap: 2rem 0;
+          border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
         }
         @media (min-width: 768px) {
           .inst-strip__grid {
             grid-template-columns: repeat(3, 1fr);
-            gap: 1.35rem;
           }
         }
-        .inst-strip__card {
-          border-radius: 1.25rem;
-          padding: 1.6rem 1.4rem;
-          min-height: 100%;
+        .inst-strip__col {
+          padding: 1.5rem 0 0;
         }
-        .inst-strip__icon {
-          display: grid;
-          place-items: center;
-          width: 2.6rem;
-          height: 2.6rem;
-          border-radius: 0.85rem;
-          background: color-mix(in srgb, var(--field) 10%, var(--surface));
-          color: var(--field);
-          margin-bottom: 0.85rem;
+        @media (min-width: 768px) {
+          .inst-strip__col {
+            padding: 1.75rem 1.5rem 0 0;
+            border-right: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+          }
+          .inst-strip__col:last-child {
+            border-right: 0;
+            padding-right: 0;
+          }
+          .inst-strip__col:not(:first-child) {
+            padding-left: 1.5rem;
+          }
         }
-        .inst-strip__card h2 {
+        .inst-strip__col h3 {
           font-size: 1.35rem;
           margin: 0 0 0.35rem;
         }
-        .inst-strip__card p {
+        .inst-strip__days {
           color: var(--muted);
-          margin: 0 0 0.9rem;
-          font-size: 0.92rem;
+          margin: 0 0 1rem;
+          font-size: 0.95rem;
         }
-        .inst-strip__card ul {
+        .inst-strip__col ul {
           margin: 0;
           padding: 0;
           list-style: none;
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.45rem;
+          display: grid;
+          gap: 0.35rem;
         }
-        .inst-strip__card li {
-          background: var(--surface);
-          padding: 0.35rem 0.7rem;
-          border-radius: 999px;
+        .inst-strip__col li {
+          font-family: var(--font-display);
+          font-size: 1.55rem;
           font-weight: 600;
-          font-size: 0.92rem;
+          letter-spacing: -0.02em;
+          line-height: 1.15;
         }
-        .inst-strip__card small {
+        .inst-strip__col small {
           display: block;
-          margin-top: 0.9rem;
+          margin-top: 1rem;
           color: var(--muted);
-          line-height: 1.4;
-          font-size: 0.8rem;
+          line-height: 1.45;
+          font-size: 0.82rem;
         }
 
         .inst-welcome {
           display: grid;
-          gap: 2rem;
+          gap: 2.5rem;
           align-items: start;
         }
         @media (min-width: 900px) {
           .inst-welcome {
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 2.5rem;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 3.5rem;
           }
         }
         .inst-welcome h2 {
@@ -582,33 +592,49 @@ export function InstitucionalLayout() {
         .inst-welcome__name {
           color: var(--accent);
           font-weight: 600;
-          margin: 0 0 1rem;
+          margin: 0 0 1.25rem;
         }
-        .inst-welcome__aside {
-          padding: 1.5rem 1.35rem;
-          border-radius: 1.25rem;
-          margin-top: 1.5rem;
+        .inst-welcome__text p {
+          max-width: 38rem;
+          line-height: 1.65;
+          color: color-mix(in srgb, var(--ink) 88%, transparent);
         }
-        .inst-welcome__aside h3 {
-          margin: 0 0 0.5rem;
-          font-size: 1.3rem;
+        .inst-welcome__mv {
+          display: grid;
+          gap: 1.5rem;
+          margin-top: 2rem;
+          padding-top: 1.5rem;
+          border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
         }
-        .inst-welcome__aside h3 + p + h3 {
-          margin-top: 1.35rem;
+        @media (min-width: 560px) {
+          .inst-welcome__mv {
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+          }
+        }
+        .inst-welcome__mv h3 {
+          margin: 0 0 0.45rem;
+          font-size: 1.15rem;
+        }
+        .inst-welcome__mv p {
+          margin: 0;
+          font-size: 0.95rem;
+          color: var(--muted);
         }
         .inst-welcome__photo {
           margin: 0;
         }
-        .inst-welcome__frame {
-          aspect-ratio: 4 / 5;
-          box-shadow:
-            0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
-            0 18px 40px color-mix(in srgb, var(--ink) 12%, transparent);
+        .inst-welcome__img {
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+          object-position: center 30%;
+          display: block;
         }
         .inst-welcome__photo :global(img),
         .inst-welcome__photo :global(.img-fallback) {
           width: 100%;
-          height: 100%;
+          aspect-ratio: 4 / 3;
           object-fit: cover;
           display: block;
         }
@@ -666,8 +692,8 @@ export function InstitucionalLayout() {
         .inst-panel {
           display: grid;
           gap: 1.5rem;
-          padding: clamp(1.35rem, 3vw, 2rem);
-          border-radius: 1.35rem;
+          padding: 1.75rem 0 0;
+          border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
         }
         @media (min-width: 720px) {
           .inst-panel {
@@ -678,28 +704,21 @@ export function InstitucionalLayout() {
         .inst-panel__head {
           display: flex;
           align-items: center;
-          gap: 0.75rem;
+          gap: 0.65rem;
           margin-bottom: 0.65rem;
-        }
-        .inst-panel__icon {
-          display: grid;
-          place-items: center;
-          width: 2.75rem;
-          height: 2.75rem;
-          border-radius: 0.9rem;
-          background: color-mix(in srgb, var(--accent) 18%, var(--surface));
           color: var(--field);
         }
         .inst-panel h3 {
           margin: 0;
           font-size: 1.55rem;
+          color: var(--ink);
         }
         .inst-panel ul {
-          padding-left: 0;
-          list-style: none;
+          padding-left: 1.1rem;
           display: grid;
-          gap: 0.55rem;
+          gap: 0.45rem;
           margin: 1rem 0 0;
+          color: var(--muted);
         }
 
         .inst-pastoral {
@@ -713,12 +732,32 @@ export function InstitucionalLayout() {
           }
         }
         .inst-pastoral__card {
-          border-radius: 1.25rem;
-          padding: 1.45rem 1.3rem;
+          padding: 0 0 1.25rem;
+          border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+        }
+        @media (min-width: 700px) {
+          .inst-pastoral__card {
+            padding: 0 1.25rem 0 0;
+            border-bottom: 0;
+            border-right: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+          }
+          .inst-pastoral__card:last-child {
+            border-right: 0;
+            padding-right: 0;
+          }
+          .inst-pastoral__card:not(:first-child) {
+            padding-left: 1.25rem;
+          }
         }
         .inst-pastoral h3 {
           font-size: 1.2rem;
           margin: 0 0 0.45rem;
+        }
+        .inst-pastoral p {
+          margin: 0;
+          color: var(--muted);
+          line-height: 1.55;
+          font-size: 0.95rem;
         }
 
         .inst-gal {
@@ -743,20 +782,8 @@ export function InstitucionalLayout() {
           background: transparent;
           cursor: zoom-in;
           overflow: hidden;
-          border-radius: 1rem;
+          border-radius: 0;
           aspect-ratio: 4 / 3;
-          box-shadow:
-            0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
-            0 12px 28px color-mix(in srgb, var(--ink) 10%, transparent);
-          transition:
-            transform 300ms var(--ease-out-quart),
-            box-shadow 300ms var(--ease-out-quart);
-        }
-        .inst-gal__item:hover {
-          transform: translateY(-2px) scale(1.02);
-          box-shadow:
-            0 2px 6px color-mix(in srgb, var(--ink) 10%, transparent),
-            0 22px 44px color-mix(in srgb, var(--ink) 16%, transparent);
         }
         .inst-gal__item img,
         .inst-gal__item :global(.img-fallback) {
