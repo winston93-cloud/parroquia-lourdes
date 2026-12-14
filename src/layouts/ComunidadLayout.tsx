@@ -9,7 +9,9 @@ import {
 import { calcularProximaMisa } from '@/lib/proximaMisa'
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
+import { InfoModal } from '@/components/InfoModal'
 import { Reveal } from '@/components/Reveal'
+import type { Sacramento } from '@/data/parroquiaData'
 import {
   Baby,
   Church,
@@ -36,6 +38,7 @@ export function ComunidadLayout() {
   const [proxima, setProxima] = useState(() => calcularProximaMisa())
   const [filtro, setFiltro] = useState<string>('todos')
   const [lb, setLb] = useState<{ src: string; alt: string } | null>(null)
+  const [sacOpen, setSacOpen] = useState<Sacramento | null>(null)
 
   useEffect(() => {
     const tick = () => setProxima(calcularProximaMisa())
@@ -220,14 +223,23 @@ export function ComunidadLayout() {
               <article key={s.id} className="com-card com-card--sac glass-card lift-card">
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
-                <a
-                  className="btn-primary"
-                  href={enlaceWhatsAppSacramento(s)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <MessageCircle size={16} /> Consultar ahora
-                </a>
+                <div className="com-card__actions">
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => setSacOpen(s)}
+                  >
+                    Más info
+                  </button>
+                  <a
+                    className="btn-primary"
+                    href={enlaceWhatsAppSacramento(s)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={16} /> Consultar
+                  </a>
+                </div>
               </article>
             ))}
           </div>
@@ -300,6 +312,16 @@ export function ComunidadLayout() {
       </footer>
 
       {lb && <Lightbox src={lb.src} alt={lb.alt} onClose={() => setLb(null)} />}
+      <InfoModal
+        open={!!sacOpen}
+        onClose={() => setSacOpen(null)}
+        tone="com"
+        title={sacOpen?.nombre ?? ''}
+        description={sacOpen?.descripcion}
+        items={sacOpen?.requisitos}
+        ctaHref={sacOpen ? enlaceWhatsAppSacramento(sacOpen) : undefined}
+        ctaLabel="Consultar por WhatsApp"
+      />
 
       <style jsx>{`
         .com-nav {
@@ -439,6 +461,16 @@ export function ComunidadLayout() {
           border-radius: 1.25rem;
           padding: clamp(1.45rem, 3vw, 2.2rem);
         }
+        .com-bento__welcome {
+          background: rgba(255, 255, 255, 0.78) !important;
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border: 1px solid rgba(255, 255, 255, 0.7);
+          box-shadow:
+            0 2px 8px rgba(2, 132, 199, 0.08),
+            0 18px 40px rgba(2, 132, 199, 0.14),
+            0 32px 64px rgba(217, 119, 6, 0.08);
+        }
         .com-bento__welcome h2 {
           font-size: clamp(1.9rem, 3.5vw, 2.6rem);
           margin: 0 0 0.75rem;
@@ -465,18 +497,19 @@ export function ComunidadLayout() {
           justify-content: center;
           position: relative;
           overflow: hidden;
-          border: 1px solid color-mix(in srgb, #fff 28%, transparent);
+          border: 1px solid rgba(255, 255, 255, 0.35);
           box-shadow:
-            0 1px 2px color-mix(in srgb, #0369a1 22%, transparent),
-            0 24px 52px color-mix(in srgb, #0284c7 38%, transparent),
-            0 0 44px color-mix(in srgb, #38bdf8 28%, transparent),
-            inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent);
+            0 4px 12px rgba(3, 105, 161, 0.3),
+            0 24px 52px rgba(2, 132, 199, 0.4),
+            0 0 48px rgba(56, 189, 248, 0.35),
+            0 0 64px rgba(217, 119, 6, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
         .com-bento__next:hover {
           box-shadow:
-            0 6px 16px color-mix(in srgb, #0369a1 26%, transparent),
-            0 30px 60px color-mix(in srgb, #0284c7 44%, transparent),
-            0 0 52px color-mix(in srgb, #d97706 28%, transparent);
+            0 8px 20px rgba(3, 105, 161, 0.35),
+            0 32px 64px rgba(2, 132, 199, 0.48),
+            0 0 56px rgba(217, 119, 6, 0.3);
         }
         .com-bento__next-icon {
           position: absolute;
@@ -599,6 +632,26 @@ export function ComunidadLayout() {
           border-radius: 1.25rem;
           padding: 1.5rem 1.35rem;
           min-height: 100%;
+          background: rgba(255, 255, 255, 0.78) !important;
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border: 1px solid rgba(255, 255, 255, 0.7);
+          box-shadow:
+            0 2px 8px rgba(2, 132, 199, 0.08),
+            0 16px 36px rgba(2, 132, 199, 0.14),
+            0 28px 56px rgba(217, 119, 6, 0.08);
+        }
+        .com-card:hover {
+          box-shadow:
+            0 8px 20px rgba(2, 132, 199, 0.12),
+            0 28px 56px rgba(2, 132, 199, 0.2),
+            0 0 36px rgba(217, 119, 6, 0.14);
+        }
+        .com-card__actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.55rem;
+          margin-top: 0.25rem;
         }
         .com-card__icon {
           display: grid;

@@ -367,15 +367,17 @@ body {
   }
 }
 
-/* ─── Lightbox ─── */
+/* ─── Lightbox (portal) ─── */
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 200;
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: color-mix(in srgb, #000 82%, transparent);
+  background: rgba(8, 12, 20, 0.72);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
   cursor: zoom-out;
 }
 
@@ -383,8 +385,11 @@ body {
   max-width: min(96vw, 1100px);
   max-height: 88dvh;
   object-fit: contain;
-  border-radius: 0.5rem;
+  border-radius: 1rem;
   cursor: default;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 32px 80px rgba(0, 0, 0, 0.45);
 }
 
 .lightbox__close {
@@ -397,9 +402,100 @@ body {
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
   color: #111;
   cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 300ms ease-out;
+  z-index: 1;
+}
+
+.lightbox__close:hover {
+  transform: scale(1.06);
+}
+
+/* ─── Info modal (portal) ─── */
+.info-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(8, 12, 20, 0.55);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.info-modal__panel {
+  width: min(520px, 100%);
+  max-height: min(86dvh, 720px);
+  overflow: auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 4px 12px rgba(15, 41, 66, 0.08),
+    0 28px 64px rgba(15, 41, 66, 0.22);
+  position: relative;
+}
+
+.info-modal--dev .info-modal__panel {
+  border-radius: 0.35rem;
+  background: rgba(250, 247, 242, 0.94);
+  border: 1px solid rgba(197, 155, 39, 0.55);
+  box-shadow:
+    0 4px 12px rgba(27, 54, 93, 0.08),
+    0 28px 64px rgba(197, 155, 39, 0.2);
+}
+
+.info-modal--com .info-modal__panel {
+  border-radius: 1.25rem;
+  box-shadow:
+    0 4px 12px rgba(2, 132, 199, 0.1),
+    0 28px 64px rgba(2, 132, 199, 0.22),
+    0 0 40px rgba(217, 119, 6, 0.12);
+}
+
+.info-modal__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 41, 66, 0.08);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.info-modal__panel h2 {
+  margin: 0 1.5rem 0.75rem 0;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.info-modal__desc {
+  margin: 0 0 1rem;
+  color: #5b6b7c;
+  line-height: 1.55;
+}
+
+.info-modal__list {
+  margin: 0 0 1.25rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  color: #5b6b7c;
+}
+
+.info-modal__cta {
+  display: inline-flex;
 }
 
 /* ─── Institucional · luminosa editorial ─── */
@@ -418,9 +514,10 @@ body {
   --font-body: var(--font-jakarta), system-ui, sans-serif;
   --font-label: var(--font-jakarta), system-ui, sans-serif;
   background:
-    radial-gradient(1100px 480px at 12% -8%, #e2e8f0 0%, transparent 55%),
-    radial-gradient(900px 420px at 100% 0%, #fef3c7 0%, transparent 45%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafc 40%, #f1f5f9 100%);
+    radial-gradient(900px 520px at 8% 12%, rgba(148, 163, 184, 0.35) 0%, transparent 55%),
+    radial-gradient(700px 420px at 92% 8%, rgba(184, 134, 11, 0.18) 0%, transparent 50%),
+    radial-gradient(600px 380px at 70% 70%, rgba(15, 41, 66, 0.06) 0%, transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 35%, #eef2f7 100%);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -455,9 +552,10 @@ body {
   --font-body: var(--font-lora), Georgia, serif;
   --font-label: var(--font-lora), Georgia, serif;
   background:
-    radial-gradient(980px 460px at 50% -6%, #f0e0c0 0%, transparent 50%),
-    radial-gradient(720px 380px at 0% 40%, #e8e4d8 0%, transparent 45%),
-    linear-gradient(180deg, #faf7f2 0%, #f5f0e8 55%, #efe8dc 100%);
+    radial-gradient(800px 500px at 50% 0%, rgba(197, 155, 39, 0.22) 0%, transparent 55%),
+    radial-gradient(600px 400px at 0% 50%, rgba(27, 54, 93, 0.08) 0%, transparent 50%),
+    radial-gradient(500px 360px at 100% 80%, rgba(197, 155, 39, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, #faf7f2 0%, #f5f0e8 50%, #ebe3d4 100%);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -494,10 +592,10 @@ body {
   --font-body: var(--font-inter), system-ui, sans-serif;
   --font-label: var(--font-outfit), system-ui, sans-serif;
   background:
-    radial-gradient(1000px 500px at 90% -12%, #7dd3fc 0%, transparent 50%),
-    radial-gradient(700px 360px at -5% 20%, #fdba7466 0%, transparent 42%),
-    radial-gradient(600px 300px at 50% 100%, #bae6fd55 0%, transparent 50%),
-    linear-gradient(165deg, #e0f2fe 0%, #f0f9ff 45%, #fff7ed 100%);
+    radial-gradient(700px 480px at 95% 5%, rgba(14, 165, 233, 0.45) 0%, transparent 55%),
+    radial-gradient(560px 400px at 0% 25%, rgba(217, 119, 6, 0.28) 0%, transparent 48%),
+    radial-gradient(480px 320px at 50% 100%, rgba(56, 189, 248, 0.25) 0%, transparent 55%),
+    linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 40%, #fff7ed 100%);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -515,22 +613,42 @@ body {
   color: var(--accent);
 }
 
-/* Glass ligero — tarjetas principales */
+/* Glass REAL — fondo semitransparente + blur + sombra opaca (se ve) */
 .glass-card {
-  background: color-mix(in srgb, #fff 82%, transparent);
-  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
-  backdrop-filter: blur(14px) saturate(1.15);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
   box-shadow:
-    0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
-    0 12px 28px color-mix(in srgb, var(--ink) 8%, transparent);
+    0 2px 6px rgba(15, 41, 66, 0.06),
+    0 12px 28px rgba(15, 41, 66, 0.1),
+    0 28px 56px rgba(15, 41, 66, 0.08);
 }
 
 .glass-card.lift-card:hover {
   box-shadow:
-    0 4px 10px color-mix(in srgb, var(--ink) 8%, transparent),
-    0 22px 48px color-mix(in srgb, var(--ink) 14%, transparent);
-  border-color: color-mix(in srgb, #fff 70%, transparent);
+    0 6px 16px rgba(15, 41, 66, 0.1),
+    0 24px 48px rgba(15, 41, 66, 0.16),
+    0 40px 80px rgba(15, 41, 66, 0.1);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.dev .glass-card {
+  background: rgba(255, 250, 243, 0.78);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  box-shadow:
+    0 2px 6px rgba(27, 54, 93, 0.06),
+    0 14px 32px rgba(197, 155, 39, 0.14),
+    0 28px 56px rgba(27, 54, 93, 0.08);
+}
+
+.com .glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 2px 6px rgba(2, 132, 199, 0.08),
+    0 14px 32px rgba(2, 132, 199, 0.14),
+    0 28px 56px rgba(217, 119, 6, 0.08);
 }
 
 .hero-media {
@@ -805,7 +923,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.035;
+  opacity: 0.05;
   mix-blend-mode: multiply;
 }
 

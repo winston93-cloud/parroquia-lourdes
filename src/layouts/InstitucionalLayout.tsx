@@ -9,6 +9,7 @@ import {
 } from '@/data/parroquiaData'
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
+import { InfoModal } from '@/components/InfoModal'
 import { Reveal } from '@/components/Reveal'
 import { useScrollNav } from '@/hooks/useScrollNav'
 import {
@@ -50,6 +51,7 @@ export function InstitucionalLayout() {
   const [tab, setTab] = useState(sacramentos[0]?.id ?? 'bautizo')
   const activo = sacramentos.find((s) => s.id === tab) ?? sacramentos[0]
   const [lb, setLb] = useState<{ src: string; alt: string } | null>(null)
+  const [sacModal, setSacModal] = useState(false)
   const visibles = galeria.slice(0, 8)
   const SacIcon = SAC_ICON[activo?.id ?? ''] ?? Church
   const reduce = useReducedMotion()
@@ -230,7 +232,7 @@ export function InstitucionalLayout() {
           {activo && (
             <Reveal
               as="article"
-              className="inst-panel glass-card"
+              className="inst-panel glass-card lift-card"
               delay={60}
               key={activo.id}
             >
@@ -240,20 +242,27 @@ export function InstitucionalLayout() {
                   <h3>{activo.nombre}</h3>
                 </div>
                 <p>{activo.descripcion}</p>
-                <ul>
-                  {activo.requisitos.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
+                <p className="inst-panel__hint">
+                  {activo.requisitos.length} requisitos · consulta con notaría
+                </p>
               </div>
-              <a
-                className="btn-primary"
-                href={enlaceWhatsAppSacramento(activo)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MessageCircle size={18} /> Consultar por WhatsApp
-              </a>
+              <div className="inst-panel__actions">
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => setSacModal(true)}
+                >
+                  Ver requisitos
+                </button>
+                <a
+                  className="btn-primary"
+                  href={enlaceWhatsAppSacramento(activo)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <MessageCircle size={18} /> WhatsApp
+                </a>
+              </div>
             </Reveal>
           )}
         </div>
@@ -348,6 +357,16 @@ export function InstitucionalLayout() {
       </footer>
 
       {lb && <Lightbox src={lb.src} alt={lb.alt} onClose={() => setLb(null)} />}
+      <InfoModal
+        open={sacModal && !!activo}
+        onClose={() => setSacModal(false)}
+        tone="inst"
+        title={activo?.nombre ?? ''}
+        description={activo?.descripcion}
+        items={activo?.requisitos}
+        ctaHref={activo ? enlaceWhatsAppSacramento(activo) : undefined}
+        ctaLabel="Consultar por WhatsApp"
+      />
 
       <style jsx>{`
         .inst-nav {
@@ -517,6 +536,19 @@ export function InstitucionalLayout() {
         .inst-strip__col {
           padding: 1.5rem 1.35rem;
           border-radius: var(--radius-card);
+          background: rgba(255, 255, 255, 0.72) !important;
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border: 1px solid rgba(255, 255, 255, 0.65);
+          box-shadow:
+            0 2px 6px rgba(15, 41, 66, 0.06),
+            0 14px 32px rgba(15, 41, 66, 0.12),
+            0 32px 64px rgba(15, 41, 66, 0.08);
+        }
+        .inst-strip__col:hover {
+          box-shadow:
+            0 8px 20px rgba(15, 41, 66, 0.1),
+            0 28px 56px rgba(15, 41, 66, 0.16);
         }
         .inst-strip__col h3 {
           font-size: 1.35rem;
@@ -667,6 +699,12 @@ export function InstitucionalLayout() {
           gap: 1.5rem;
           padding: 1.75rem 1.5rem;
           border-radius: var(--radius-card);
+          background: rgba(255, 255, 255, 0.75) !important;
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          box-shadow:
+            0 2px 6px rgba(15, 41, 66, 0.06),
+            0 16px 40px rgba(15, 41, 66, 0.12);
         }
         @media (min-width: 720px) {
           .inst-panel {
@@ -674,6 +712,17 @@ export function InstitucionalLayout() {
             align-items: end;
             padding: 2rem 1.75rem;
           }
+        }
+        .inst-panel__hint {
+          margin: 0.85rem 0 0;
+          color: var(--muted);
+          font-size: 0.9rem;
+        }
+        .inst-panel__actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.65rem;
+          align-items: center;
         }
         .inst-panel__head {
           display: flex;
@@ -710,6 +759,12 @@ export function InstitucionalLayout() {
           padding: 1.5rem 1.35rem;
           border-radius: var(--radius-card);
           min-height: 100%;
+          background: rgba(255, 255, 255, 0.72) !important;
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          box-shadow:
+            0 2px 6px rgba(15, 41, 66, 0.06),
+            0 14px 32px rgba(15, 41, 66, 0.12);
         }
         .inst-pastoral h3 {
           font-size: 1.2rem;

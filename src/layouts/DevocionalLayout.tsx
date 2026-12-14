@@ -9,9 +9,11 @@ import {
 } from '@/data/parroquiaData'
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
+import { InfoModal } from '@/components/InfoModal'
 import { Reveal } from '@/components/Reveal'
 import { PaperGrain } from '@/components/PaperGrain'
 import { MessageCircle } from 'lucide-react'
+import type { Sacramento } from '@/data/parroquiaData'
 
 const CATS: Array<GaleriaCategoria | 'Todas'> = [
   'Todas',
@@ -25,6 +27,7 @@ export function DevocionalLayout() {
   const { identidad, horarios, sacramentos, galeria, contacto, nav } = parroquia
   const [cat, setCat] = useState<(typeof CATS)[number]>('Todas')
   const [lb, setLb] = useState<{ src: string; alt: string } | null>(null)
+  const [sacOpen, setSacOpen] = useState<Sacramento | null>(null)
 
   const fotos = useMemo(() => {
     const base = galeria.slice(0, 8)
@@ -207,19 +210,23 @@ export function DevocionalLayout() {
               <article key={s.id} className="dev-card lift-card">
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
-                <ul>
-                  {s.requisitos.slice(0, 3).map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-                <a
-                  className="btn-primary"
-                  href={enlaceWhatsAppSacramento(s)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <MessageCircle size={16} /> Notaría
-                </a>
+                <div className="dev-card__actions">
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => setSacOpen(s)}
+                  >
+                    Ver requisitos
+                  </button>
+                  <a
+                    className="btn-primary"
+                    href={enlaceWhatsAppSacramento(s)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={16} /> Notaría
+                  </a>
+                </div>
               </article>
             ))}
           </div>
@@ -257,6 +264,16 @@ export function DevocionalLayout() {
       </footer>
 
       {lb && <Lightbox src={lb.src} alt={lb.alt} onClose={() => setLb(null)} />}
+      <InfoModal
+        open={!!sacOpen}
+        onClose={() => setSacOpen(null)}
+        tone="dev"
+        title={sacOpen?.nombre ?? ''}
+        description={sacOpen?.descripcion}
+        items={sacOpen?.requisitos}
+        ctaHref={sacOpen ? enlaceWhatsAppSacramento(sacOpen) : undefined}
+        ctaLabel="Escribir a notaría"
+      />
 
       <style jsx>{`
         .dev-kicker {
@@ -380,12 +397,13 @@ export function DevocionalLayout() {
           gap: 1.75rem;
           overflow-x: auto;
           padding: clamp(1.35rem, 3vw, 2.1rem);
-          background: color-mix(in srgb, #fffaf3 92%, transparent);
-          border: 1px solid var(--accent);
+          background: rgba(255, 250, 243, 0.9);
+          border: 1px solid #c59b27;
           box-shadow:
-            0 1px 2px color-mix(in srgb, #1b365d 8%, transparent),
-            0 22px 48px color-mix(in srgb, #c59b27 18%, transparent),
-            inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent);
+            0 2px 8px rgba(27, 54, 93, 0.08),
+            0 24px 52px rgba(197, 155, 39, 0.22),
+            0 40px 80px rgba(27, 54, 93, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.7);
         }
         .dev-board table {
           width: 100%;
@@ -578,31 +596,38 @@ export function DevocionalLayout() {
           padding: 1.55rem;
           display: flex;
           flex-direction: column;
-          gap: 0.75rem;
-          background: color-mix(in srgb, #fffaf3 92%, transparent);
-          border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+          gap: 0.85rem;
+          background: rgba(255, 250, 243, 0.92);
+          border: 1px solid rgba(197, 155, 39, 0.55);
           box-shadow:
-            0 1px 2px color-mix(in srgb, #1b365d 6%, transparent),
-            0 14px 32px color-mix(in srgb, #c59b27 12%, transparent);
+            0 2px 6px rgba(27, 54, 93, 0.06),
+            0 16px 36px rgba(197, 155, 39, 0.16),
+            0 32px 64px rgba(27, 54, 93, 0.08);
         }
         .dev-card:hover {
           box-shadow:
-            0 4px 12px color-mix(in srgb, #1b365d 8%, transparent),
-            0 24px 48px color-mix(in srgb, #c59b27 20%, transparent),
-            0 0 28px color-mix(in srgb, #c59b27 14%, transparent);
+            0 8px 20px rgba(27, 54, 93, 0.1),
+            0 28px 56px rgba(197, 155, 39, 0.22),
+            0 0 32px rgba(197, 155, 39, 0.16);
         }
         .dev-card h3 {
           margin: 0;
           font-size: 1.5rem;
         }
-        .dev-card ul {
+        .dev-card p {
           margin: 0;
-          padding-left: 1.1rem;
-          color: var(--muted);
           flex: 1;
+          color: var(--muted);
+          line-height: 1.55;
         }
-        .dev-card .btn-primary {
-          align-self: flex-start;
+        .dev-card__actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.55rem;
+        }
+        .dev-card .btn-ghost {
+          border-radius: 0.2rem;
+          border-color: rgba(197, 155, 39, 0.55);
         }
 
         .dev-foot {
