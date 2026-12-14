@@ -361,11 +361,11 @@ export function InstitucionalLayout() {
         }
         .inst-nav.is-compact {
           padding: 0.65rem var(--page-margin);
-          background: color-mix(in srgb, #fff 78%, transparent);
-          backdrop-filter: blur(18px) saturate(1.2);
-          -webkit-backdrop-filter: blur(18px) saturate(1.2);
-          border-bottom: 1px solid color-mix(in srgb, #fff 55%, transparent);
-          box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 6%, transparent);
+          background: color-mix(in srgb, #f7f4ef 82%, transparent);
+          backdrop-filter: blur(14px) saturate(1.1);
+          -webkit-backdrop-filter: blur(14px) saturate(1.1);
+          border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+          box-shadow: none;
         }
         .inst-nav__brand {
           display: flex;
@@ -484,10 +484,11 @@ export function InstitucionalLayout() {
           margin: 0 0 0.85rem;
         }
         .inst-hero h1 {
-          font-size: clamp(2.4rem, 6vw, 4.4rem);
+          font-size: clamp(2.75rem, 7vw, 5.2rem);
           margin: 0;
           color: #fff;
           text-wrap: balance;
+          letter-spacing: -0.03em;
         }
         .inst-hero__city {
           margin: 0.65rem 0 0;
@@ -560,11 +561,12 @@ export function InstitucionalLayout() {
           gap: 0.35rem;
         }
         .inst-strip__col li {
-          font-family: var(--font-display);
-          font-size: 1.55rem;
-          font-weight: 600;
-          letter-spacing: -0.02em;
-          line-height: 1.15;
+          font-family: var(--font-label);
+          font-size: 1.35rem;
+          font-weight: 500;
+          letter-spacing: 0.02em;
+          line-height: 1.25;
+          font-variant-numeric: tabular-nums;
         }
         .inst-strip__col small {
           display: block;
@@ -827,8 +829,8 @@ export function InstitucionalLayout() {
         .inst-foot__map {
           width: 100%;
           min-height: 280px;
-          border: 0;
-          border-radius: 1.25rem;
+          border: 1px solid color-mix(in srgb, #fff 22%, transparent);
+          border-radius: 0;
         }
         .inst-foot__copy {
           margin: 2rem 0 0;

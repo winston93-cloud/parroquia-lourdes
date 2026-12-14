@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import {
   Cormorant_Garamond,
-  Inter,
+  IBM_Plex_Mono,
   Lora,
   Outfit,
   Playfair_Display,
@@ -42,9 +42,10 @@ const outfit = Outfit({
   display: 'swap',
 })
 
-const inter = Inter({
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500'],
+  variable: '--font-mono',
   display: 'swap',
 })
 
@@ -68,7 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-MX"
-      className={`${playfair.variable} ${jakarta.variable} ${cormorant.variable} ${lora.variable} ${outfit.variable} ${inter.variable}`}
+      className={`${playfair.variable} ${jakarta.variable} ${cormorant.variable} ${lora.variable} ${outfit.variable} ${plexMono.variable}`}
     >
       <body>
         <VistaProvider>

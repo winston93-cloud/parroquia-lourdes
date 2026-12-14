@@ -59,30 +59,24 @@ html {
 }
 
 .reveal--mask {
-  clip-path: inset(8% 8% 8% 8% round 1rem);
+  clip-path: inset(8% 8% 8% 8%);
   transform: scale(1.04);
 }
 
 .reveal--mask.is-in {
-  clip-path: inset(0 0 0 0 round 1rem);
+  clip-path: inset(0 0 0 0);
   transform: none;
 }
 
-/* Firma: foto de hero con “respiración” lenta */
+/* Firma: zoom lento imperceptible (sin fade que “frosta” la foto) */
 .motion-hero-photo {
-  animation: hero-breathe 14s var(--ease-out-quart) both;
+  animation: hero-breathe 16s var(--ease-out-quart) both;
   transform-origin: center 40%;
 }
 
 @keyframes hero-breathe {
-  from {
-    opacity: 0.55;
-    transform: scale(1.06);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
 }
 
 .motion-hero-copy > * {
@@ -233,17 +227,14 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.4rem 0.45rem 0.4rem 0.85rem;
-  background: color-mix(in srgb, #0f172a 72%, transparent);
+  padding: 0.35rem 0.4rem 0.35rem 0.8rem;
+  background: color-mix(in srgb, #0f172a 55%, transparent);
   color: #fff;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, #fff 16%, transparent);
-  backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, #000 12%, transparent),
-    0 12px 36px color-mix(in srgb, #0f172a 28%, transparent),
-    inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 22%, transparent);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: none;
   max-width: calc(100vw - 1.5rem);
 }
 
@@ -284,10 +275,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #fff 0%, #e8eef7 100%);
-  box-shadow:
-    0 4px 14px color-mix(in srgb, #000 18%, transparent),
-    0 0 0 1px color-mix(in srgb, #fff 40%, transparent);
+  background: #fff;
   z-index: -1;
 }
 
@@ -297,7 +285,7 @@ body {
 }
 
 .vista-switcher__btn.is-active:not(:has(.vista-switcher__pill)) {
-  background: linear-gradient(135deg, #fff 0%, #e8eef7 100%);
+  background: #fff;
 }
 
 .vista-switcher__num {
@@ -368,23 +356,21 @@ body {
   cursor: pointer;
 }
 
-/* ─── Institucional (luminosa + glass) ─── */
+/* ─── Institucional (editorial · marfil) ─── */
 .inst {
-  --bg: #f5f8fc;
+  --bg: #f7f4ef;
   --surface: #ffffff;
-  --ink: #0f2942;
-  --muted: #5b6b7c;
-  --accent: #b8860b;
-  --accent-ink: #0f2942;
-  --field: #0f2942;
-  --field-ink: #fff6df;
-  --glow: color-mix(in srgb, #0f2942 22%, transparent);
+  --ink: #14233a;
+  --muted: #5c6570;
+  --accent: #9a7b2f;
+  --accent-ink: #14233a;
+  --field: #14233a;
+  --field-ink: #fff;
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
   --font-display: var(--font-playfair), "Times New Roman", serif;
   --font-body: var(--font-jakarta), system-ui, sans-serif;
-  background:
-    radial-gradient(1200px 500px at 10% -10%, #dbe7f5 0%, transparent 55%),
-    radial-gradient(900px 420px at 100% 0%, #fff4d8 0%, transparent 45%),
-    var(--bg);
+  --font-label: var(--font-mono), ui-monospace, monospace;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -396,23 +382,27 @@ body {
   line-height: 1.05;
 }
 
-/* ─── Devocional (cálida + dorado) ─── */
+.inst .inst-kicker,
+.inst .inst-hero__eyebrow {
+  font-family: var(--font-label);
+  font-weight: 500;
+}
+
+/* ─── Devocional (papel · dorado fino) ─── */
 .dev {
-  --bg: #faf7f2;
-  --surface: #fffaf3;
+  --bg: #f6f1e8;
+  --surface: #fffdf8;
   --ink: #1b365d;
   --muted: #5c6b82;
-  --accent: #c59b27;
+  --accent: #b8922a;
   --accent-ink: #1b365d;
   --field: #1b365d;
   --field-ink: #faf7f2;
-  --glow: color-mix(in srgb, #c59b27 28%, transparent);
+  --line: color-mix(in srgb, var(--accent) 45%, transparent);
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-lora), Georgia, serif;
-  background:
-    radial-gradient(1000px 480px at 50% -5%, #f3e4c4 0%, transparent 50%),
-    radial-gradient(800px 400px at 0% 30%, #e8eef7 0%, transparent 45%),
-    var(--bg);
+  --font-label: var(--font-mono), ui-monospace, monospace;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -424,24 +414,22 @@ body {
   line-height: 1.1;
 }
 
-/* ─── Comunidad (cielo + dinámica) ─── */
+/* ─── Comunidad (bento limpio) ─── */
 .com {
-  --bg: #eef8ff;
+  --bg: #f3f7fa;
   --surface: #ffffff;
   --ink: #0c4a6e;
-  --muted: #64748b;
-  --accent: #d97706;
+  --muted: #5b6b7c;
+  --accent: #b45309;
   --accent-ink: #fff;
-  --sky: #0284c7;
-  --field: #0284c7;
+  --sky: #0369a1;
+  --field: #0369a1;
   --field-ink: #fff;
-  --glow: color-mix(in srgb, #0284c7 30%, transparent);
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
   --font-display: var(--font-outfit), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
-  background:
-    radial-gradient(1100px 520px at 85% -8%, #bae6fd 0%, transparent 50%),
-    radial-gradient(700px 380px at 0% 20%, #fde68a66 0%, transparent 40%),
-    var(--bg);
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-label: var(--font-mono), ui-monospace, monospace;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
@@ -453,30 +441,31 @@ body {
   line-height: 1.05;
 }
 
-/* Glass — solo donde hace falta (nav / switcher), no en cada bloque */
+.com .com-kicker {
+  font-family: var(--font-label);
+  font-weight: 500;
+}
+
+/* Sin cajitas de plantilla: solo filete cuando haga falta */
 .glass-card {
-  background: color-mix(in srgb, #fff 88%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  background: transparent;
+  border: 0;
   box-shadow: none;
 }
 
 .dev-card-surface {
-  background: var(--surface);
-  border: 1px solid var(--accent);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, #1b365d 6%, transparent),
-    0 12px 28px color-mix(in srgb, #c59b27 12%, transparent);
-  transition:
-    transform 300ms var(--ease-out-quart),
-    box-shadow 300ms var(--ease-out-quart);
+  background: transparent;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  border-left: 0;
+  border-right: 0;
+  box-shadow: none;
+  padding-top: 1.25rem;
 }
 
 .dev-card-surface:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 2px 6px color-mix(in srgb, #1b365d 8%, transparent),
-    0 20px 40px color-mix(in srgb, #c59b27 20%, transparent),
-    0 0 24px color-mix(in srgb, #c59b27 18%, transparent);
+  transform: none;
+  box-shadow: none;
 }
 
 .hero-media {
@@ -688,7 +677,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.02;
+  opacity: 0.035;
   mix-blend-mode: multiply;
 }
 
