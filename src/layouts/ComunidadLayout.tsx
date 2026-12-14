@@ -9,6 +9,7 @@ import {
 import { calcularProximaMisa } from '@/lib/proximaMisa'
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
+import { Reveal } from '@/components/Reveal'
 import {
   Baby,
   Church,
@@ -83,7 +84,7 @@ export function ComunidadLayout() {
       </header>
 
       <section id="inicio" className="com-bento section-pad">
-        <article className="com-bento__welcome">
+        <article className="com-bento__welcome motion-hero-copy">
           <p className="com-kicker">{identidad.aniversario}</p>
           <h1>Fe que se vive en comunidad</h1>
           <p>{identidad.lema}</p>
@@ -93,7 +94,7 @@ export function ComunidadLayout() {
           </a>
         </article>
 
-        <article id="horarios" className="com-bento__next">
+        <article id="horarios" className="com-bento__next motion-pulse-once">
           <div className="com-bento__next-icon" aria-hidden>
             <Church size={34} strokeWidth={1.75} />
           </div>
@@ -110,33 +111,41 @@ export function ComunidadLayout() {
         </article>
 
         <div className="com-bento__mosaic">
-          {mosaico.slice(0, 3).map((f) => (
-            <SafeImage
-              key={f.id}
-              src={f.src}
-              alt={f.alt}
-              width={400}
-              height={400}
-              className="com-bento__shot"
-            />
+          {mosaico.slice(0, 3).map((f, i) => (
+            <Reveal key={f.id} delay={i * 90} variant="scale">
+              <SafeImage
+                src={f.src}
+                alt={f.alt}
+                width={400}
+                height={400}
+                className="com-bento__shot"
+              />
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section id="comunidad" className="section-pad com-groups">
         <div className="container-narrow">
-          <h2>Grupos y pastorales</h2>
+          <Reveal>
+            <h2>Grupos y pastorales</h2>
+          </Reveal>
           <div className="com-groups__grid">
-            {pastorales.map((p) => {
+            {pastorales.map((p, i) => {
               const Icon = ICONS[p.icono]
               return (
-                <article key={p.id} className="com-card">
+                <Reveal
+                  key={p.id}
+                  as="article"
+                  className="com-card"
+                  delay={i * 70}
+                >
                   <span className="com-card__icon" aria-hidden>
                     <Icon size={26} strokeWidth={1.85} />
                   </span>
                   <h3>{p.nombre}</h3>
                   <p>{p.descripcion}</p>
-                </article>
+                </Reveal>
               )
             })}
           </div>
@@ -189,17 +198,25 @@ export function ComunidadLayout() {
           <h2>Vida en fotos</h2>
           <div className="com-masonry">
             {mosaico.map((f, i) => (
-              <button
+              <Reveal
                 key={f.id}
-                type="button"
+                delay={i * 55}
+                variant="scale"
                 className={
                   i % 5 === 0 ? 'is-tall' : i % 3 === 0 ? 'is-wide' : undefined
                 }
-                onClick={() => setLb({ src: f.src, alt: f.alt })}
               >
-                <SafeImage src={f.src} alt={f.alt} width={480} height={600} />
-                <span>{f.categoria}</span>
-              </button>
+                <button
+                  type="button"
+                  className={
+                    i % 5 === 0 ? 'is-tall' : i % 3 === 0 ? 'is-wide' : undefined
+                  }
+                  onClick={() => setLb({ src: f.src, alt: f.alt })}
+                >
+                  <SafeImage src={f.src} alt={f.alt} width={480} height={600} />
+                  <span>{f.categoria}</span>
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -515,6 +532,17 @@ export function ComunidadLayout() {
             gap: 0.9rem;
           }
         }
+        .com-masonry :global(.reveal) {
+          min-width: 0;
+        }
+        .com-masonry :global(.reveal.is-tall) {
+          grid-row: span 2;
+        }
+        @media (min-width: 800px) {
+          .com-masonry :global(.reveal.is-wide) {
+            grid-column: span 2;
+          }
+        }
         .com-masonry button {
           position: relative;
           border: 0;
@@ -523,17 +551,18 @@ export function ComunidadLayout() {
           cursor: zoom-in;
           border-radius: 1.2rem;
           overflow: hidden;
+          width: 100%;
+          height: 100%;
           aspect-ratio: 1;
           box-shadow: 0 10px 24px color-mix(in srgb, #0c4a6e 12%, transparent);
+          display: block;
         }
-        .com-masonry .is-tall {
-          grid-row: span 2;
+        .com-masonry button.is-tall {
           aspect-ratio: auto;
           min-height: 100%;
         }
         @media (min-width: 800px) {
-          .com-masonry .is-wide {
-            grid-column: span 2;
+          .com-masonry button.is-wide {
             aspect-ratio: 16 / 10;
           }
         }

@@ -9,6 +9,7 @@ import {
 } from '@/data/parroquiaData'
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
+import { Reveal } from '@/components/Reveal'
 import { MessageCircle } from 'lucide-react'
 
 const CATS: Array<GaleriaCategoria | 'Todas'> = [
@@ -61,13 +62,13 @@ export function DevocionalLayout() {
         <SafeImage
           src="/images/hero-templo.jpeg"
           alt="Altar y Virgen de Lourdes en el templo parroquial"
-          className="dev-hero__bg"
+          className="dev-hero__bg motion-hero-photo"
           width={1600}
           height={1000}
           priority
         />
-        <div className="dev-hero__veil" />
-        <div className="dev-hero__content">
+        <div className="dev-hero__veil motion-hero-veil" />
+        <div className="dev-hero__content motion-hero-copy">
           <p className="dev-hero__anni">{identidad.aniversario}</p>
           <h2>Nuestra Señora de Lourdes, ruega por nosotros</h2>
           <p>«{identidad.lema}»</p>
@@ -91,8 +92,10 @@ export function DevocionalLayout() {
 
       <section id="horarios" className="section-pad">
         <div className="container-narrow">
-          <h2 className="dev-section-title">Tablón litúrgico</h2>
-          <div className="dev-board">
+          <Reveal>
+            <h2 className="dev-section-title">Tablón litúrgico</h2>
+          </Reveal>
+          <Reveal className="dev-board" delay={90}>
             <table>
               <caption>Misas</caption>
               <thead>
@@ -127,13 +130,13 @@ export function DevocionalLayout() {
                 </tr>
               </tbody>
             </table>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section id="comunidad" className="section-pad dev-advocacion">
         <div className="container-narrow dev-advocacion__inner">
-          <figure className="dev-advocacion__figure">
+          <Reveal as="figure" className="dev-advocacion__figure" variant="scale" delay={40}>
             <SafeImage
               src="/images/hero-exterior.jpeg"
               alt="Nuestra Señora de Lourdes en el nicho y gruta del templo"
@@ -142,8 +145,8 @@ export function DevocionalLayout() {
               height={900}
             />
             <figcaption>Nuestra Señora de Lourdes</figcaption>
-          </figure>
-          <div className="dev-advocacion__frame">
+          </Reveal>
+          <Reveal className="dev-advocacion__frame" delay={120}>
             <h2>Advocación mariana</h2>
             <p>
               En esta casa parroquial veneramos a la Virgen en su advocación de
@@ -155,7 +158,7 @@ export function DevocionalLayout() {
               <p>{identidad.bienvenidaParroco}</p>
               <footer>— {identidad.parroco}</footer>
             </blockquote>
-          </div>
+          </Reveal>
         </div>
       </section>
 

@@ -6,10 +6,154 @@
   --touch-min: 44px;
   --page-margin: clamp(1rem, 4vw, 3.5rem);
   --radius-btn: 999px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ─── Motion layer (TasteSkill / animate) ─── */
+.vista-stage {
+  animation: vista-in 520ms var(--ease-out-expo) both;
+}
+
+@keyframes vista-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  --reveal-delay: 0ms;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 720ms var(--ease-out-quint) var(--reveal-delay),
+    transform 720ms var(--ease-out-quint) var(--reveal-delay);
+  will-change: opacity, transform;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal--fade {
+  transform: none;
+}
+
+.reveal--scale {
+  transform: scale(0.96);
+}
+
+.reveal--scale.is-in {
+  transform: none;
+}
+
+.reveal--mask {
+  clip-path: inset(8% 8% 8% 8% round 1rem);
+  transform: scale(1.04);
+}
+
+.reveal--mask.is-in {
+  clip-path: inset(0 0 0 0 round 1rem);
+  transform: none;
+}
+
+/* Firma: foto de hero con “respiración” lenta */
+.motion-hero-photo {
+  animation: hero-breathe 14s var(--ease-out-quart) both;
+  transform-origin: center 40%;
+}
+
+@keyframes hero-breathe {
+  from {
+    opacity: 0.55;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.motion-hero-copy > * {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: rise-in 780ms var(--ease-out-expo) both;
+}
+
+.motion-hero-copy > *:nth-child(1) { animation-delay: 80ms; }
+.motion-hero-copy > *:nth-child(2) { animation-delay: 150ms; }
+.motion-hero-copy > *:nth-child(3) { animation-delay: 220ms; }
+.motion-hero-copy > *:nth-child(4) { animation-delay: 290ms; }
+.motion-hero-copy > *:nth-child(5) { animation-delay: 360ms; }
+
+@keyframes rise-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Devocional: velo que baja suavemente */
+.motion-hero-veil {
+  animation: veil-settle 1.1s var(--ease-out-quart) both;
+}
+
+@keyframes veil-settle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* Comunidad: pulso suave una vez en próxima misa */
+.motion-pulse-once {
+  animation: soft-pulse 1.4s var(--ease-out-quart) 0.4s 1 both;
+}
+
+@keyframes soft-pulse {
+  0% { transform: scale(0.97); }
+  55% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+.btn-primary,
+.btn-ghost {
+  transition:
+    transform 160ms var(--ease-out-quart),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.btn-primary:hover,
+.btn-ghost:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary:active,
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.vista-switcher__btn {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-out-quart);
+}
+
+.vista-switcher__btn:active {
+  transform: scale(0.96);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -18,6 +162,22 @@ html {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .reveal--mask,
+  .reveal--scale {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .vista-stage,
+  .motion-hero-photo,
+  .motion-hero-copy > *,
+  .motion-hero-veil,
+  .motion-pulse-once {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

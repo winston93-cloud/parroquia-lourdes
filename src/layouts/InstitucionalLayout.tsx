@@ -8,6 +8,7 @@ import {
 } from '@/data/parroquiaData'
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
+import { Reveal } from '@/components/Reveal'
 import {
   Baby,
   Church,
@@ -71,7 +72,7 @@ export function InstitucionalLayout() {
       </header>
 
       <section id="inicio" className="inst-hero">
-        <div className="inst-hero__copy">
+        <div className="inst-hero__copy motion-hero-copy">
           <p className="inst-hero__eyebrow motif-dot">{identidad.aniversario}</p>
           <h1>
             {identidad.nombre}
@@ -99,7 +100,7 @@ export function InstitucionalLayout() {
           <SafeImage
             src="/images/hero-exterior.jpeg"
             alt="Fachada del templo y gruta de Lourdes al atardecer"
-            className="inst-hero__photo"
+            className="inst-hero__photo motion-hero-photo"
             width={1200}
             height={900}
             priority
@@ -109,8 +110,8 @@ export function InstitucionalLayout() {
 
       <section id="horarios" className="inst-strip" aria-label="Horarios destacados">
         <div className="container-narrow inst-strip__grid">
-          {horarios.misas.map((b) => (
-            <article key={b.titulo} className="inst-strip__card">
+          {horarios.misas.map((b, i) => (
+            <Reveal key={b.titulo} as="article" className="inst-strip__card" delay={i * 80}>
               <span className="inst-strip__icon" aria-hidden>
                 <Church size={22} strokeWidth={1.75} />
               </span>
@@ -122,14 +123,14 @@ export function InstitucionalLayout() {
                 ))}
               </ul>
               {b.nota ? <small>{b.nota}</small> : null}
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section id="bienvenida" className="section-pad">
         <div className="container-narrow inst-welcome">
-          <div className="inst-welcome__text">
+          <Reveal className="inst-welcome__text" delay={40}>
             <h2>Bienvenida del párroco</h2>
             <p className="inst-welcome__name">{identidad.parroco}</p>
             <p>{identidad.bienvenidaParroco}</p>
@@ -140,8 +141,8 @@ export function InstitucionalLayout() {
               <h3>Visión</h3>
               <p>{identidad.vision}</p>
             </aside>
-          </div>
-          <figure className="inst-welcome__photo">
+          </Reveal>
+          <Reveal as="figure" className="inst-welcome__photo" variant="mask" delay={120}>
             <SafeImage
               src="/images/hero-templo.jpeg"
               alt="Templo y gruta de Nuestra Señora de Lourdes"
@@ -149,16 +150,18 @@ export function InstitucionalLayout() {
               height={1100}
             />
             <figcaption>Templo y gruta · Nuestra Señora de Lourdes</figcaption>
-          </figure>
+          </Reveal>
         </div>
       </section>
 
       <section id="sacramentos" className="section-pad inst-sac">
         <div className="container-narrow">
-          <h2>Sacramentos y servicios</h2>
-          <p className="inst-lead">
-            Requisitos claros y contacto directo con la oficina parroquial.
-          </p>
+          <Reveal>
+            <h2>Sacramentos y servicios</h2>
+            <p className="inst-lead">
+              Requisitos claros y contacto directo con la oficina parroquial.
+            </p>
+          </Reveal>
           <div className="inst-tabs" role="tablist">
             {sacramentos.map((s) => {
               const Icon = SAC_ICON[s.id] ?? Church
@@ -178,7 +181,7 @@ export function InstitucionalLayout() {
             })}
           </div>
           {activo && (
-            <article className="inst-panel">
+            <Reveal as="article" className="inst-panel" delay={60} key={activo.id}>
               <div>
                 <div className="inst-panel__head">
                   <span className="inst-panel__icon" aria-hidden>
@@ -203,20 +206,27 @@ export function InstitucionalLayout() {
               >
                 <MessageCircle size={18} /> Consultar por WhatsApp
               </a>
-            </article>
+            </Reveal>
           )}
         </div>
       </section>
 
       <section id="comunidad" className="section-pad">
         <div className="container-narrow">
-          <h2>Vida pastoral</h2>
+          <Reveal>
+            <h2>Vida pastoral</h2>
+          </Reveal>
           <div className="inst-pastoral">
-            {pastorales.map((p) => (
-              <article key={p.id} className="inst-pastoral__card">
+            {pastorales.map((p, i) => (
+              <Reveal
+                key={p.id}
+                as="article"
+                className="inst-pastoral__card"
+                delay={i * 70}
+              >
                 <h3 className="motif-dot">{p.nombre}</h3>
                 <p>{p.descripcion}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -224,18 +234,21 @@ export function InstitucionalLayout() {
 
       <section id="galeria" className="section-pad inst-gal">
         <div className="container-narrow">
-          <h2>Galería</h2>
+          <Reveal>
+            <h2>Galería</h2>
+          </Reveal>
           <div className="inst-gal__grid">
-            {visibles.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                className="inst-gal__item"
-                onClick={() => setLb({ src: f.src, alt: f.alt })}
-              >
-                <SafeImage src={f.src} alt={f.alt} width={480} height={360} />
-                <span>{f.categoria}</span>
-              </button>
+            {visibles.map((f, i) => (
+              <Reveal key={f.id} delay={i * 50} variant="scale">
+                <button
+                  type="button"
+                  className="inst-gal__item"
+                  onClick={() => setLb({ src: f.src, alt: f.alt })}
+                >
+                  <SafeImage src={f.src} alt={f.alt} width={480} height={360} />
+                  <span>{f.categoria}</span>
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>
