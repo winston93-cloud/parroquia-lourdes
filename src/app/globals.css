@@ -482,7 +482,6 @@ body {
 .hero-media {
   position: relative;
   overflow: hidden;
-  border-radius: 1.15rem;
 }
 
 .hero-media__img {
@@ -498,10 +497,61 @@ body {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, #000 40%, transparent) 0%,
-    transparent 42%,
-    color-mix(in srgb, #000 22%, transparent) 100%
+    color-mix(in srgb, #000 28%, transparent) 0%,
+    transparent 45%,
+    color-mix(in srgb, #000 18%, transparent) 100%
   );
+}
+
+/* Hero a sangre — estilos globales (styled-jsx no alcanza a SafeImage) */
+.inst-hero__bleed {
+  position: absolute;
+  inset: 0;
+}
+
+.inst-hero__photo {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+.inst-hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #0b1c33 28%, transparent) 0%,
+    color-mix(in srgb, #0b1c33 18%, transparent) 38%,
+    color-mix(in srgb, #0b1c33 78%, transparent) 100%
+  );
+}
+
+.dev-hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.dev-hero__bg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+.inst-welcome__img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
 }
 
 /* Shared utilities — plano, sin glow de plantilla */
