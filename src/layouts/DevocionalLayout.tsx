@@ -60,7 +60,7 @@ export function DevocionalLayout() {
       <section id="inicio" className="dev-hero">
         <SafeImage
           src="/images/hero-templo.jpeg"
-          alt="Templo y altar de Nuestra Señora de Lourdes"
+          alt="Altar y Virgen de Lourdes en el templo parroquial"
           className="dev-hero__bg"
           width={1600}
           height={1000}
@@ -132,14 +132,17 @@ export function DevocionalLayout() {
       </section>
 
       <section id="comunidad" className="section-pad dev-advocacion">
-        <div className="container-narrow dev-advocacion__grid">
-          <SafeImage
-            src="/images/hero-exterior.jpeg"
-            alt="Gruta de Lourdes junto al templo"
-            className="dev-advocacion__photo"
-            width={640}
-            height={800}
-          />
+        <div className="container-narrow dev-advocacion__inner">
+          <figure className="dev-advocacion__figure">
+            <SafeImage
+              src="/images/hero-exterior.jpeg"
+              alt="Nuestra Señora de Lourdes en el nicho y gruta del templo"
+              className="dev-advocacion__photo"
+              width={900}
+              height={900}
+            />
+            <figcaption>Nuestra Señora de Lourdes</figcaption>
+          </figure>
           <div className="dev-advocacion__frame">
             <h2>Advocación mariana</h2>
             <p>
@@ -291,9 +294,11 @@ export function DevocionalLayout() {
           display: inline-flex;
           align-items: center;
         }
+
         .dev-hero {
           position: relative;
-          min-height: min(78vh, 720px);
+          width: 100%;
+          min-height: min(88vh, 820px);
           display: grid;
           place-items: end center;
           overflow: hidden;
@@ -304,14 +309,16 @@ export function DevocionalLayout() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+          object-position: center 35%;
         }
         .dev-hero__veil {
           position: absolute;
           inset: 0;
           background: linear-gradient(
             180deg,
-            color-mix(in srgb, #1b365d 35%, transparent),
-            color-mix(in srgb, #1b365d 82%, transparent)
+            color-mix(in srgb, #0b1c33 25%, transparent) 0%,
+            color-mix(in srgb, #0b1c33 55%, transparent) 45%,
+            color-mix(in srgb, #0b1c33 88%, transparent) 100%
           );
         }
         .dev-hero__content {
@@ -319,116 +326,147 @@ export function DevocionalLayout() {
           z-index: 1;
           text-align: center;
           color: #faf7f2;
-          padding: 3rem var(--page-margin) 3.5rem;
-          max-width: 48rem;
+          padding: 3.5rem var(--page-margin) 4rem;
+          max-width: 52rem;
+          width: 100%;
         }
         .dev-hero__anni {
           letter-spacing: 0.16em;
           text-transform: uppercase;
           font-size: 0.8rem;
           color: var(--accent);
-          margin: 0 0 0.75rem;
+          margin: 0 0 0.85rem;
         }
         .dev-hero h2 {
-          font-size: clamp(2rem, 5vw, 3.6rem);
-          margin: 0 0 0.75rem;
+          font-size: clamp(2.2rem, 5.5vw, 4rem);
+          margin: 0 0 0.85rem;
           color: inherit;
+        }
+        .dev-hero__content > p {
+          font-size: clamp(1.1rem, 2vw, 1.35rem);
+          margin: 0;
         }
         .dev-hero__actions {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
           gap: 0.75rem;
-          margin-top: 1.5rem;
+          margin-top: 1.75rem;
         }
         .dev-hero .btn-ghost {
           border-color: color-mix(in srgb, #faf7f2 45%, transparent);
           color: #faf7f2;
         }
+
         .dev-section-title {
           text-align: center;
-          font-size: clamp(2rem, 3.5vw, 2.8rem);
-          margin: 0 0 1.5rem;
+          font-size: clamp(2rem, 3.5vw, 2.9rem);
+          margin: 0 0 1.75rem;
         }
         .dev-board {
           display: grid;
-          gap: 1.5rem;
+          gap: 1.75rem;
           overflow-x: auto;
           -webkit-overflow-scrolling: touch;
         }
         .dev-board table {
           width: 100%;
-          border-collapse: collapse;
-          font-size: 1.05rem;
-          background: var(--surface);
+          border-collapse: separate;
+          border-spacing: 0;
+          font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+          background: var(--bg);
+          border: 1px solid var(--accent);
+          overflow: hidden;
         }
         .dev-board caption {
           font-family: var(--font-display);
-          font-size: 1.35rem;
-          padding: 0.85rem 1rem;
+          font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+          padding: 1.15rem 1.35rem;
           text-align: left;
           background: var(--field);
           color: var(--field-ink);
+          border: 1px solid var(--accent);
+          border-bottom: 0;
         }
         .dev-board th,
         .dev-board td {
-          padding: 0.85rem 1rem;
-          border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+          padding: 1.15rem 1.35rem;
+          border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
           text-align: left;
           vertical-align: top;
+          line-height: 1.45;
+        }
+        .dev-board tr:last-child td {
+          border-bottom: 0;
         }
         .dev-board th {
-          font-size: 0.8rem;
-          letter-spacing: 0.06em;
+          font-size: 0.82rem;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           color: var(--muted);
+          background: var(--surface);
         }
+
         .dev-advocacion {
           background: var(--surface);
         }
-        .dev-advocacion__grid {
+        .dev-advocacion__inner {
           display: grid;
-          gap: 2rem;
-          align-items: center;
+          gap: 2.25rem;
+          justify-items: center;
+          text-align: center;
         }
-        @media (min-width: 860px) {
-          .dev-advocacion__grid {
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 3rem;
-          }
+        .dev-advocacion__figure {
+          margin: 0;
+          width: min(100%, 420px);
         }
         .dev-advocacion__photo {
           width: 100%;
-          max-width: 420px;
-          margin-inline: auto;
-          aspect-ratio: 4/5;
+          aspect-ratio: 1;
           object-fit: cover;
-          border-radius: 50% 50% 42% 42%;
+          object-position: center 30%;
+          border-radius: 50%;
           border: 1px solid var(--accent);
-          padding: 6px;
+          padding: 8px;
           background: var(--bg);
+          display: block;
+        }
+        .dev-advocacion__figure figcaption {
+          margin-top: 0.85rem;
+          font-family: var(--font-display);
+          font-size: 1.2rem;
+          color: var(--ink);
         }
         .dev-advocacion__frame {
           border: 1px solid var(--accent);
-          padding: clamp(1.25rem, 3vw, 2rem);
+          padding: clamp(1.5rem, 4vw, 2.35rem);
           background: var(--bg);
+          max-width: 42rem;
+          text-align: left;
         }
         .dev-advocacion__frame h2 {
           margin-top: 0;
-          font-size: clamp(1.8rem, 3vw, 2.4rem);
+          font-size: clamp(1.9rem, 3vw, 2.5rem);
+          text-align: center;
+        }
+        .dev-advocacion__frame > p {
+          font-size: 1.08rem;
+          line-height: 1.65;
         }
         .dev-advocacion__frame blockquote {
-          margin: 1.5rem 0 0;
-          padding-left: 1rem;
+          margin: 1.75rem 0 0;
+          padding: 1rem 0 0 1.15rem;
           border-left: 2px solid var(--accent);
           font-style: italic;
+          font-size: 1.08rem;
         }
         .dev-advocacion__frame blockquote footer {
-          margin-top: 0.75rem;
+          margin-top: 0.85rem;
           font-style: normal;
           color: var(--muted);
           font-size: 0.95rem;
         }
+
         .dev-filters {
           display: flex;
           flex-wrap: wrap;
@@ -476,6 +514,7 @@ export function DevocionalLayout() {
           object-fit: cover;
           display: block;
         }
+
         .dev-sac {
           background: var(--surface);
         }
@@ -495,7 +534,7 @@ export function DevocionalLayout() {
         }
         .dev-card {
           border: 1px solid var(--accent);
-          padding: 1.25rem;
+          padding: 1.4rem;
           background: var(--bg);
           display: flex;
           flex-direction: column;
@@ -515,6 +554,7 @@ export function DevocionalLayout() {
           align-self: flex-start;
           border-radius: 0;
         }
+
         .dev-foot {
           background: var(--field);
           color: var(--field-ink);

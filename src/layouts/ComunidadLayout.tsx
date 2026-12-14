@@ -11,6 +11,7 @@ import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
 import {
   Baby,
+  Church,
   HeartHandshake,
   MapPinned,
   MessageCircle,
@@ -93,12 +94,19 @@ export function ComunidadLayout() {
         </article>
 
         <article id="horarios" className="com-bento__next">
+          <div className="com-bento__next-icon" aria-hidden>
+            <Church size={34} strokeWidth={1.75} />
+          </div>
           <p className="com-kicker">Próxima misa</p>
           <h2>{proxima.etiqueta}</h2>
           <p className="com-bento__when">{proxima.cuando}</p>
+          <p className="com-bento__hora">{proxima.hora} h</p>
           <p className="com-bento__hint">
-            Calculado con el tablón parroquial · se actualiza solo
+            Se actualiza solo con el tablón parroquial
           </p>
+          <a className="com-bento__cta" href="#ubicacion">
+            Cómo llegar
+          </a>
         </article>
 
         <div className="com-bento__mosaic">
@@ -124,7 +132,7 @@ export function ComunidadLayout() {
               return (
                 <article key={p.id} className="com-card">
                   <span className="com-card__icon" aria-hidden>
-                    <Icon size={22} />
+                    <Icon size={26} strokeWidth={1.85} />
                   </span>
                   <h3>{p.nombre}</h3>
                   <p>{p.descripcion}</p>
@@ -184,10 +192,13 @@ export function ComunidadLayout() {
               <button
                 key={f.id}
                 type="button"
-                className={i % 3 === 0 ? 'is-tall' : undefined}
+                className={
+                  i % 5 === 0 ? 'is-tall' : i % 3 === 0 ? 'is-wide' : undefined
+                }
                 onClick={() => setLb({ src: f.src, alt: f.alt })}
               >
                 <SafeImage src={f.src} alt={f.alt} width={480} height={600} />
+                <span>{f.categoria}</span>
               </button>
             ))}
           </div>
@@ -242,7 +253,7 @@ export function ComunidadLayout() {
           align-items: center;
           gap: 0.75rem;
           padding: 0.45rem 0.55rem 0.45rem 0.75rem;
-          background: color-mix(in srgb, #fff 88%, transparent);
+          background: color-mix(in srgb, #fff 90%, transparent);
           border-radius: 999px;
           backdrop-filter: blur(10px);
           box-shadow: 0 10px 30px color-mix(in srgb, #0284c7 12%, transparent);
@@ -285,6 +296,7 @@ export function ComunidadLayout() {
             margin-left: 0;
           }
         }
+
         .com-kicker {
           margin: 0 0 0.4rem;
           font-size: 0.8rem;
@@ -293,13 +305,14 @@ export function ComunidadLayout() {
           color: var(--accent);
           font-weight: 700;
         }
+
         .com-bento {
           display: grid;
           gap: 1rem;
         }
         @media (min-width: 900px) {
           .com-bento {
-            grid-template-columns: 1.3fr 0.9fr;
+            grid-template-columns: 1.15fr 1fr;
             grid-template-rows: auto auto;
           }
           .com-bento__welcome {
@@ -309,8 +322,8 @@ export function ComunidadLayout() {
         .com-bento__welcome,
         .com-bento__next {
           background: var(--surface);
-          border-radius: 1.5rem;
-          padding: clamp(1.25rem, 3vw, 2rem);
+          border-radius: 1.6rem;
+          padding: clamp(1.35rem, 3vw, 2.1rem);
         }
         .com-bento__welcome h1 {
           font-size: clamp(2.2rem, 5vw, 3.6rem);
@@ -321,28 +334,72 @@ export function ComunidadLayout() {
           line-height: 1.55;
           margin: 0.75rem 0 1.25rem;
         }
+
         .com-bento__next {
-          background: var(--sky);
+          background: linear-gradient(145deg, #0369a1 0%, #0284c7 55%, #0ea5e9 100%);
+          color: #fff;
+          min-height: 280px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          position: relative;
+          overflow: hidden;
+          box-shadow: 0 18px 40px color-mix(in srgb, #0284c7 35%, transparent);
+        }
+        .com-bento__next-icon {
+          position: absolute;
+          right: 1.1rem;
+          top: 1.1rem;
+          width: 3.6rem;
+          height: 3.6rem;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          background: color-mix(in srgb, #fff 18%, transparent);
           color: #fff;
         }
         .com-bento__next .com-kicker {
           color: #fde68a;
+          font-size: 0.92rem;
         }
         .com-bento__next h2 {
           color: inherit;
-          font-size: clamp(1.6rem, 3vw, 2.1rem);
+          font-size: clamp(1.9rem, 3.4vw, 2.55rem);
           margin: 0;
+          max-width: 16ch;
         }
         .com-bento__when {
-          font-size: 1.35rem;
+          font-size: clamp(1.35rem, 2.4vw, 1.7rem);
           font-weight: 700;
-          margin: 0.5rem 0;
+          margin: 0.65rem 0 0.15rem;
+        }
+        .com-bento__hora {
+          margin: 0;
+          font-size: clamp(2.4rem, 6vw, 3.4rem);
+          font-weight: 800;
+          font-family: var(--font-display);
+          letter-spacing: -0.03em;
+          line-height: 1;
         }
         .com-bento__hint {
-          opacity: 0.8;
-          font-size: 0.85rem;
-          margin: 0;
+          opacity: 0.85;
+          font-size: 0.88rem;
+          margin: 0.75rem 0 1rem;
         }
+        .com-bento__cta {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: var(--touch-min);
+          padding: 0.65rem 1.15rem;
+          border-radius: 999px;
+          background: #fff;
+          color: #0369a1;
+          font-weight: 700;
+          text-decoration: none;
+          width: fit-content;
+        }
+
         .com-bento__mosaic {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
@@ -359,6 +416,7 @@ export function ComunidadLayout() {
           object-fit: cover;
           border-radius: 1.25rem;
         }
+
         .com-groups {
           background: #e0f2fe;
         }
@@ -372,7 +430,7 @@ export function ComunidadLayout() {
         .com-groups__grid,
         .com-sac-grid {
           display: grid;
-          gap: 0.85rem;
+          gap: 0.95rem;
         }
         @media (min-width: 700px) {
           .com-groups__grid {
@@ -384,27 +442,30 @@ export function ComunidadLayout() {
         }
         .com-card {
           background: var(--surface);
-          border-radius: 1.35rem;
-          padding: 1.25rem;
+          border-radius: 1.45rem;
+          padding: 1.45rem 1.3rem;
+          box-shadow: 0 12px 28px color-mix(in srgb, #0284c7 10%, transparent);
+          min-height: 100%;
         }
         .com-card__icon {
           display: grid;
           place-items: center;
-          width: 2.5rem;
-          height: 2.5rem;
-          border-radius: 50%;
-          background: color-mix(in srgb, var(--sky) 16%, transparent);
+          width: 3.1rem;
+          height: 3.1rem;
+          border-radius: 1rem;
+          background: color-mix(in srgb, var(--sky) 14%, #fff);
           color: var(--sky);
-          margin-bottom: 0.75rem;
+          margin-bottom: 1rem;
         }
         .com-card h3 {
-          margin: 0 0 0.4rem;
-          font-size: 1.2rem;
+          margin: 0 0 0.45rem;
+          font-size: 1.25rem;
         }
         .com-card p {
           margin: 0;
           color: var(--muted);
           font-size: 0.98rem;
+          line-height: 1.45;
         }
         .com-card--sac {
           display: flex;
@@ -415,6 +476,7 @@ export function ComunidadLayout() {
           align-self: flex-start;
           background: var(--accent);
         }
+
         .com-filters {
           display: flex;
           flex-wrap: wrap;
@@ -437,48 +499,69 @@ export function ComunidadLayout() {
           color: #fff;
           font-weight: 600;
         }
+
         .com-feed {
           background: #e0f2fe;
         }
         .com-masonry {
-          columns: 2;
-          column-gap: 0.75rem;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.75rem;
+          grid-auto-flow: dense;
         }
         @media (min-width: 800px) {
           .com-masonry {
-            columns: 3;
-            column-gap: 1rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.9rem;
           }
         }
         .com-masonry button {
-          break-inside: avoid;
-          width: 100%;
-          margin: 0 0 0.75rem;
+          position: relative;
           border: 0;
           padding: 0;
           background: transparent;
           cursor: zoom-in;
-          border-radius: 1.15rem;
+          border-radius: 1.2rem;
           overflow: hidden;
+          aspect-ratio: 1;
+          box-shadow: 0 10px 24px color-mix(in srgb, #0c4a6e 12%, transparent);
+        }
+        .com-masonry .is-tall {
+          grid-row: span 2;
+          aspect-ratio: auto;
+          min-height: 100%;
+        }
+        @media (min-width: 800px) {
+          .com-masonry .is-wide {
+            grid-column: span 2;
+            aspect-ratio: 16 / 10;
+          }
         }
         .com-masonry img,
         .com-masonry :global(.img-fallback) {
           width: 100%;
-          display: block;
+          height: 100%;
           object-fit: cover;
+          display: block;
         }
-        .com-masonry .is-tall img {
-          aspect-ratio: 3/4;
+        .com-masonry span {
+          position: absolute;
+          left: 0.65rem;
+          bottom: 0.65rem;
+          background: color-mix(in srgb, #0c4a6e 75%, transparent);
+          color: #fff;
+          font-size: 0.72rem;
+          padding: 0.3rem 0.6rem;
+          border-radius: 999px;
         }
-        .com-masonry button:not(.is-tall) img {
-          aspect-ratio: 1;
-        }
+
         .com-map-card {
           display: grid;
           gap: 1.25rem;
           background: var(--surface);
           border-radius: 1.5rem;
           padding: 1.5rem;
+          box-shadow: 0 12px 28px color-mix(in srgb, #0284c7 10%, transparent);
         }
         @media (min-width: 800px) {
           .com-map-card {
