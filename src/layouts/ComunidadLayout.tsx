@@ -98,12 +98,20 @@ export function ComunidadLayout() {
           <div className="com-bento__next-icon" aria-hidden>
             <Church size={34} strokeWidth={1.75} />
           </div>
-          <p className="com-kicker">Próxima misa</p>
+          <p className="com-kicker com-bento__live">
+            <span
+              className={`live-dot${proxima.esHoy ? ' live-dot--hoy' : ''}`}
+              aria-hidden
+            />
+            {proxima.esHoy
+              ? 'Siguiente celebración hoy'
+              : 'Próxima celebración'}
+          </p>
           <h2>{proxima.etiqueta}</h2>
           <p className="com-bento__when">{proxima.cuando}</p>
-          <p className="com-bento__hora">{proxima.hora} h</p>
+          <p className="com-bento__hora">{proxima.hora} hrs</p>
           <p className="com-bento__hint">
-            Se actualiza solo con el tablón parroquial
+            Hora de Ciudad Madero · se actualiza sola
           </p>
           <a className="com-bento__cta" href="#ubicacion">
             Cómo llegar
@@ -208,9 +216,9 @@ export function ComunidadLayout() {
               >
                 <button
                   type="button"
-                  className={
-                    i % 5 === 0 ? 'is-tall' : i % 3 === 0 ? 'is-wide' : undefined
-                  }
+                  className={`gallery-zoom${
+                    i % 5 === 0 ? ' is-tall' : i % 3 === 0 ? ' is-wide' : ''
+                  }`}
                   onClick={() => setLb({ src: f.src, alt: f.alt })}
                 >
                   <SafeImage src={f.src} alt={f.alt} width={480} height={600} />
@@ -394,6 +402,17 @@ export function ComunidadLayout() {
         .com-bento__next .com-kicker {
           color: #fde68a;
           font-size: 0.92rem;
+        }
+        .com-bento__live {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+        }
+        .com-bento__live .live-dot {
+          color: #fbbf24;
+        }
+        .com-bento__live .live-dot--hoy {
+          color: #34d399;
         }
         .com-bento__next h2 {
           color: inherit;

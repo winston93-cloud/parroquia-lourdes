@@ -5,6 +5,7 @@ export type ProximaMisa = {
   hora: string
   cuando: string
   fecha: Date
+  esHoy: boolean
 }
 
 const DIAS = [
@@ -17,8 +18,35 @@ const DIAS = [
   'sábado',
 ]
 
-/** Calcula la próxima misa en zona America/Monterrey (aprox. local del navegador). */
-export function calcularProximaMisa(ahora = new Date()): ProximaMisa {
+/** Reloj de Ciudad Madero / Tampico. */
+export function ahoraEnTampico(base = new Date()): Date {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Monterrey',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(base)
+
+  const get = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0)
+
+  return new Date(
+    get('year'),
+    get('month') - 1,
+    get('day'),
+    get('hour') === 24 ? 0 : get('hour'),
+    get('minute'),
+    get('second')
+  )
+}
+
+/** Calcula la próxima misa con hora de Tampico/Ciudad Madero. */
+export function calcularProximaMisa(base = new Date()): ProximaMisa {
+  const ahora = ahoraEnTampico(base)
   const candidatos: ProximaMisa[] = []
 
   for (let offset = 0; offset < 8; offset++) {
@@ -33,12 +61,19 @@ export function calcularProximaMisa(ahora = new Date()): ProximaMisa {
       fecha.setHours(hh, mm, 0, 0)
       if (fecha.getTime() <= ahora.getTime()) continue
 
+      const esHoy = offset === 0
       let cuando: string
-      if (offset === 0) cuando = `Hoy · ${m.hora}`
+      if (esHoy) cuando = `Hoy · ${m.hora}`
       else if (offset === 1) cuando = `Mañana · ${m.hora}`
       else cuando = `${DIAS[dia]} · ${m.hora}`
 
-      candidatos.push({ etiqueta: m.etiqueta, hora: m.hora, cuando, fecha })
+      candidatos.push({
+        etiqueta: m.etiqueta,
+        hora: m.hora,
+        cuando,
+        fecha,
+        esHoy,
+      })
     }
   }
 
@@ -49,6 +84,7 @@ export function calcularProximaMisa(ahora = new Date()): ProximaMisa {
       hora: '08:00',
       cuando: 'Próximo domingo · 08:00',
       fecha: ahora,
+      esHoy: false,
     }
   )
 }

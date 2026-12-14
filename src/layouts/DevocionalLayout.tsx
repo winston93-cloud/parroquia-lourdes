@@ -10,6 +10,8 @@ import {
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
 import { Reveal } from '@/components/Reveal'
+import { PaperGrain } from '@/components/PaperGrain'
+import { SpotlightCard } from '@/components/SpotlightCard'
 import { MessageCircle } from 'lucide-react'
 
 const CATS: Array<GaleriaCategoria | 'Todas'> = [
@@ -33,6 +35,7 @@ export function DevocionalLayout() {
 
   return (
     <div className="dev">
+      <PaperGrain />
       <header className="dev-head">
         <SafeImage
           src={identidad.logo}
@@ -59,14 +62,16 @@ export function DevocionalLayout() {
       </header>
 
       <section id="inicio" className="dev-hero">
-        <SafeImage
-          src="/images/hero-templo.jpeg"
-          alt="Altar y Virgen de Lourdes en el templo parroquial"
-          className="dev-hero__bg motion-hero-photo"
-          width={1600}
-          height={1000}
-          priority
-        />
+        <div className="dev-hero__media">
+          <SafeImage
+            src="/images/hero-templo.jpeg"
+            alt="Altar y Virgen de Lourdes en el templo parroquial"
+            className="dev-hero__bg ken-burns"
+            width={1600}
+            height={1000}
+            priority
+          />
+        </div>
         <div className="dev-hero__veil motion-hero-veil" aria-hidden />
         <div className="dev-hero__content motion-hero-copy">
           <p className="dev-hero__anni">{identidad.aniversario}</p>
@@ -95,7 +100,8 @@ export function DevocionalLayout() {
           <Reveal>
             <h2 className="dev-section-title">Tablón litúrgico</h2>
           </Reveal>
-          <Reveal className="dev-board" delay={90}>
+          <Reveal delay={90}>
+            <SpotlightCard className="dev-board" glow="rgba(197, 155, 39, 0.22)">
             <table>
               <caption>Misas</caption>
               <thead>
@@ -130,6 +136,7 @@ export function DevocionalLayout() {
                 </tr>
               </tbody>
             </table>
+            </SpotlightCard>
           </Reveal>
         </div>
       </section>
@@ -182,6 +189,7 @@ export function DevocionalLayout() {
               <button
                 key={f.id}
                 type="button"
+                className="gallery-zoom"
                 onClick={() => setLb({ src: f.src, alt: f.alt })}
               >
                 <SafeImage src={f.src} alt={f.alt} width={400} height={500} />
@@ -196,7 +204,11 @@ export function DevocionalLayout() {
           <h2 className="dev-section-title">Sacramentos</h2>
           <div className="dev-sac__grid">
             {sacramentos.map((s) => (
-              <article key={s.id} className="dev-card dev-card-surface">
+              <SpotlightCard
+                key={s.id}
+                className="dev-card dev-card-surface"
+                glow="rgba(197, 155, 39, 0.32)"
+              >
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
                 <ul>
@@ -212,7 +224,7 @@ export function DevocionalLayout() {
                 >
                   <MessageCircle size={16} /> Notaría
                 </a>
-              </article>
+              </SpotlightCard>
             ))}
           </div>
         </div>
@@ -304,6 +316,11 @@ export function DevocionalLayout() {
           min-height: min(88vh, 820px);
           display: grid;
           place-items: end center;
+          overflow: hidden;
+        }
+        .dev-hero__media {
+          position: absolute;
+          inset: 0;
           overflow: hidden;
         }
         .dev-hero__bg {

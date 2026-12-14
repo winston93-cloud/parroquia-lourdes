@@ -263,6 +263,7 @@ body {
 }
 
 .vista-switcher__btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -276,15 +277,27 @@ body {
   font-size: 0.8rem;
   cursor: pointer;
   white-space: nowrap;
+  z-index: 0;
 }
 
-.vista-switcher__btn.is-active {
+.vista-switcher__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
   background: linear-gradient(135deg, #fff 0%, #e8eef7 100%);
-  color: #0f172a;
-  font-weight: 600;
   box-shadow:
     0 4px 14px color-mix(in srgb, #000 18%, transparent),
     0 0 0 1px color-mix(in srgb, #fff 40%, transparent);
+  z-index: -1;
+}
+
+.vista-switcher__btn.is-active {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.vista-switcher__btn.is-active:not(:has(.vista-switcher__pill)) {
+  background: linear-gradient(135deg, #fff 0%, #e8eef7 100%);
 }
 
 .vista-switcher__num {
@@ -296,6 +309,11 @@ body {
   background: color-mix(in srgb, currentColor 18%, transparent);
   font-size: 0.7rem;
   font-weight: 700;
+  position: relative;
+}
+
+.vista-switcher__name {
+  position: relative;
 }
 
 @media (max-width: 640px) {
@@ -592,4 +610,127 @@ body {
 .container-narrow {
   width: min(1120px, 100%);
   margin-inline: auto;
+}
+
+/* Text reveal editorial */
+.text-reveal {
+  overflow: hidden;
+  display: block;
+}
+
+.text-reveal__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Spotlight cursor glow */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.spotlight-card__glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-glow, rgba(197, 155, 39, 0.28)),
+    transparent 55%
+  );
+  z-index: 0;
+}
+
+.spotlight-card.is-hot .spotlight-card__glow {
+  opacity: 1;
+}
+
+.spotlight-card__body {
+  position: relative;
+  z-index: 1;
+  display: contents;
+}
+
+/* Paper grain (Devocional) */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+
+.paper-grain svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Ken Burns lento (15s) */
+.ken-burns {
+  animation: ken-burns 15s ease-out forwards;
+  transform-origin: center 35%;
+  will-change: transform;
+}
+
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns {
+    animation: none !important;
+    transform: none !important;
+  }
+  .paper-grain {
+    display: none;
+  }
+}
+
+/* Live pulse for próxima misa */
+.live-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 0 color-mix(in srgb, #fbbf24 55%, transparent);
+  animation: live-pulse 1.8s ease-out infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.live-dot--hoy {
+  background: #34d399;
+  box-shadow: 0 0 0 0 color-mix(in srgb, #34d399 55%, transparent);
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.gallery-zoom {
+  overflow: hidden;
+}
+
+.gallery-zoom img,
+.gallery-zoom .img-fallback {
+  transition: transform 500ms var(--ease-out-quart);
+}
+
+.gallery-zoom:hover img,
+.gallery-zoom:hover .img-fallback {
+  transform: scale(1.05);
 }

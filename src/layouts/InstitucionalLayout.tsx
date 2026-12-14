@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import {
   enlaceWhatsAppGeneral,
   enlaceWhatsAppSacramento,
@@ -9,6 +10,8 @@ import {
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
 import { Reveal } from '@/components/Reveal'
+import { TextReveal } from '@/components/TextReveal'
+import { useScrollNav } from '@/hooks/useScrollNav'
 import {
   Baby,
   Church,
@@ -32,6 +35,16 @@ const SAC_ICON: Record<string, typeof Church> = {
   xv: Baby,
 }
 
+const SECTION_IDS = [
+  'inicio',
+  'horarios',
+  'bienvenida',
+  'sacramentos',
+  'comunidad',
+  'galeria',
+  'ubicacion',
+]
+
 export function InstitucionalLayout() {
   const { identidad, horarios, sacramentos, pastorales, galeria, contacto, nav } =
     parroquia
@@ -40,10 +53,13 @@ export function InstitucionalLayout() {
   const [lb, setLb] = useState<{ src: string; alt: string } | null>(null)
   const visibles = galeria.slice(0, 8)
   const SacIcon = SAC_ICON[activo?.id ?? ''] ?? Church
+  const reduce = useReducedMotion()
+  const sectionIds = useMemo(() => SECTION_IDS, [])
+  const { compact, active } = useScrollNav(sectionIds)
 
   return (
     <div className="inst">
-      <header className="inst-nav">
+      <header className={`inst-nav${compact ? ' is-compact' : ''}`}>
         <a href="#inicio" className="inst-nav__brand">
           <SafeImage
             src={identidad.logo}
@@ -60,11 +76,20 @@ export function InstitucionalLayout() {
           </span>
         </a>
         <nav className="inst-nav__links" aria-label="Principal">
-          {nav.map((n) => (
-            <a key={n.href} href={n.href}>
-              {n.label}
-            </a>
-          ))}
+          {nav.map((n) => {
+            const id = n.href.replace('#', '')
+            const isOn = active === id
+            return (
+              <a
+                key={n.href}
+                href={n.href}
+                className={isOn ? 'is-active' : undefined}
+                aria-current={isOn ? 'true' : undefined}
+              >
+                {n.label}
+              </a>
+            )
+          })}
         </nav>
         <a className="btn-primary inst-nav__cta" href="#ubicacion">
           Soy nuevo / Visítanos
@@ -72,15 +97,17 @@ export function InstitucionalLayout() {
       </header>
 
       <section id="inicio" className="inst-hero">
-        <div className="inst-hero__copy motion-hero-copy">
+        <div className="inst-hero__copy">
           <p className="inst-hero__eyebrow motif-dot">{identidad.aniversario}</p>
-          <h1>
+          <TextReveal as="h1" className="inst-hero__title">
             {identidad.nombre}
-            <span className="inst-hero__city">
-              {identidad.ciudad}, {identidad.estado}
-            </span>
-          </h1>
-          <p className="inst-hero__lema">«{identidad.lema}»</p>
+          </TextReveal>
+          <TextReveal as="p" className="inst-hero__city" delay={0.12}>
+            {identidad.ciudad}, {identidad.estado}
+          </TextReveal>
+          <TextReveal as="p" className="inst-hero__lema" delay={0.2}>
+            «{identidad.lema}»
+          </TextReveal>
           <p className="inst-hero__lead">{identidad.bienvenidaParroco}</p>
           <div className="inst-hero__actions">
             <a className="btn-primary" href="#horarios">
@@ -132,7 +159,7 @@ export function InstitucionalLayout() {
       <section id="bienvenida" className="section-pad">
         <div className="container-narrow inst-welcome">
           <Reveal className="inst-welcome__text" delay={40}>
-            <h2>Bienvenida del párroco</h2>
+            <TextReveal as="h2">Bienvenida del párroco</TextReveal>
             <p className="inst-welcome__name">{identidad.parroco}</p>
             <p>{identidad.bienvenidaParroco}</p>
             <p>{identidad.historia}</p>
@@ -162,29 +189,39 @@ export function InstitucionalLayout() {
       <section id="sacramentos" className="section-pad inst-sac">
         <div className="container-narrow">
           <Reveal>
-            <h2>Sacramentos y servicios</h2>
+            <TextReveal as="h2">Sacramentos y servicios</TextReveal>
             <p className="inst-lead">
               Requisitos claros y contacto directo con la oficina parroquial.
             </p>
           </Reveal>
-          <div className="inst-tabs" role="tablist">
-            {sacramentos.map((s) => {
-              const Icon = SAC_ICON[s.id] ?? Church
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === s.id}
-                  className={tab === s.id ? 'is-active' : undefined}
-                  onClick={() => setTab(s.id)}
-                >
-                  <Icon size={16} strokeWidth={2} aria-hidden />
-                  {s.nombre}
-                </button>
-              )
-            })}
-          </div>
+          <LayoutGroup id="inst-sac-tabs">
+            <div className="inst-tabs" role="tablist">
+              {sacramentos.map((s) => {
+                const Icon = SAC_ICON[s.id] ?? Church
+                const on = tab === s.id
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    className={on ? 'is-active' : undefined}
+                    onClick={() => setTab(s.id)}
+                  >
+                    {on && !reduce ? (
+                      <motion.span
+                        layoutId="inst-sac-pill"
+                        className="inst-tabs__pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      />
+                    ) : null}
+                    <Icon size={16} strokeWidth={2} aria-hidden />
+                    <span>{s.nombre}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </LayoutGroup>
           {activo && (
             <Reveal as="article" className="inst-panel glass-card" delay={60} key={activo.id}>
               <div>
@@ -219,7 +256,7 @@ export function InstitucionalLayout() {
       <section id="comunidad" className="section-pad">
         <div className="container-narrow">
           <Reveal>
-            <h2>Vida pastoral</h2>
+            <TextReveal as="h2">Vida pastoral</TextReveal>
           </Reveal>
           <div className="inst-pastoral">
             {pastorales.map((p, i) => (
@@ -247,7 +284,7 @@ export function InstitucionalLayout() {
               <Reveal key={f.id} delay={i * 50} variant="scale">
                 <button
                   type="button"
-                  className="inst-gal__item"
+                  className="inst-gal__item gallery-zoom"
                   onClick={() => setLb({ src: f.src, alt: f.alt })}
                 >
                   <SafeImage src={f.src} alt={f.alt} width={480} height={360} />
@@ -310,15 +347,28 @@ export function InstitucionalLayout() {
           display: flex;
           align-items: center;
           gap: 1.25rem;
-          padding: 1rem var(--page-margin);
+          padding: 1.15rem var(--page-margin);
           position: sticky;
           top: 0;
           z-index: 40;
-          background: color-mix(in srgb, #fff 72%, transparent);
-          backdrop-filter: blur(16px) saturate(1.15);
-          -webkit-backdrop-filter: blur(16px) saturate(1.15);
-          border-bottom: 1px solid color-mix(in srgb, #fff 50%, transparent);
-          box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 5%, transparent);
+          background: transparent;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          border-bottom: 1px solid transparent;
+          box-shadow: none;
+          transition:
+            padding 320ms var(--ease-out-quart),
+            background 320ms ease,
+            box-shadow 320ms ease,
+            border-color 320ms ease;
+        }
+        .inst-nav.is-compact {
+          padding: 0.65rem var(--page-margin);
+          background: color-mix(in srgb, #fff 78%, transparent);
+          backdrop-filter: blur(18px) saturate(1.2);
+          -webkit-backdrop-filter: blur(18px) saturate(1.2);
+          border-bottom: 1px solid color-mix(in srgb, #fff 55%, transparent);
+          box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 6%, transparent);
         }
         .inst-nav__brand {
           display: flex;
@@ -352,6 +402,36 @@ export function InstitucionalLayout() {
         .inst-nav__links a {
           color: var(--ink);
           text-decoration: none;
+          position: relative;
+          opacity: 0.72;
+          transition: opacity 200ms ease;
+        }
+        .inst-nav__links a:hover,
+        .inst-nav__links a.is-active {
+          opacity: 1;
+        }
+        .inst-nav__links a.is-active::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -0.35rem;
+          height: 2px;
+          border-radius: 2px;
+          background: var(--field);
+        }
+        .inst-hero__title {
+          font-size: clamp(2.2rem, 5vw, 4rem);
+          margin: 0;
+        }
+        .inst-hero__city {
+          display: block;
+          margin: 0.35rem 0 0;
+          font-size: clamp(1.05rem, 2vw, 1.4rem);
+          color: var(--muted);
+          font-family: var(--font-body);
+          font-weight: 500;
+          letter-spacing: 0;
         }
         .inst-nav__cta {
           margin-left: auto;
@@ -387,19 +467,6 @@ export function InstitucionalLayout() {
           letter-spacing: 0.04em;
           text-transform: uppercase;
           margin: 0 0 0.75rem;
-        }
-        .inst-hero h1 {
-          font-size: clamp(2.2rem, 5vw, 4rem);
-          margin: 0;
-        }
-        .inst-hero__city {
-          display: block;
-          margin-top: 0.35rem;
-          font-size: clamp(1.05rem, 2vw, 1.4rem);
-          color: var(--muted);
-          font-family: var(--font-body);
-          font-weight: 500;
-          letter-spacing: 0;
         }
         .inst-hero__lema {
           font-family: var(--font-display);
@@ -563,6 +630,8 @@ export function InstitucionalLayout() {
           margin: 1.75rem 0 1rem;
         }
         .inst-tabs button {
+          position: relative;
+          z-index: 0;
           min-height: var(--touch-min);
           padding: 0.55rem 1rem;
           border-radius: 999px;
@@ -576,10 +645,23 @@ export function InstitucionalLayout() {
           align-items: center;
           gap: 0.4rem;
         }
-        .inst-tabs button.is-active {
+        .inst-tabs__pill {
+          position: absolute;
+          inset: 0;
+          border-radius: 999px;
           background: var(--field);
+          z-index: -1;
+        }
+        .inst-tabs button.is-active {
           color: var(--field-ink);
           border-color: transparent;
+          background: transparent;
+        }
+        .inst-tabs button.is-active:not(:has(.inst-tabs__pill)) {
+          background: var(--field);
+        }
+        .inst-tabs button > :not(.inst-tabs__pill) {
+          position: relative;
         }
         .inst-panel {
           display: grid;
