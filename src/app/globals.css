@@ -260,17 +260,19 @@ body {
   border-radius: 50%;
 }
 
-/* ─── Vista switcher (glass premium) ─── */
+/* ─── Vista switcher — siempre abajo: no pisa el menú sticky ─── */
 .vista-switcher {
   position: fixed;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: auto;
+  bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+  right: 0.85rem;
+  left: auto;
   z-index: 80;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.4rem 0.35rem 0.8rem;
-  background: color-mix(in srgb, #0f172a 62%, transparent);
+  background: color-mix(in srgb, #0f172a 72%, transparent);
   color: #fff;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, #fff 22%, transparent);
@@ -280,7 +282,7 @@ body {
     0 1px 2px color-mix(in srgb, #000 12%, transparent),
     0 12px 32px color-mix(in srgb, #0f172a 28%, transparent),
     inset 0 1px 0 color-mix(in srgb, #fff 16%, transparent);
-  max-width: calc(100vw - 1.5rem);
+  max-width: min(36rem, calc(100vw - 1.5rem));
 }
 
 .vista-switcher__label {
@@ -350,14 +352,14 @@ body {
   position: relative;
 }
 
-@media (max-width: 640px) {
-  /* Espacio para el switcher fijo abajo (no tapar CTAs / footer) */
-  .inst,
-  .dev,
-  .com {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-  }
+/* Hueco inferior en todas las vistas para el switcher flotante */
+.inst,
+.dev,
+.com {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
 
+@media (max-width: 640px) {
   .inst-hero,
   .dev-hero,
   .com-hero {
@@ -365,8 +367,6 @@ body {
   }
 
   .vista-switcher {
-    top: auto;
-    bottom: max(0.65rem, env(safe-area-inset-bottom, 0px));
     right: 0.5rem;
     left: 0.5rem;
     max-width: none;
