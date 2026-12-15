@@ -27,6 +27,8 @@ export interface HorarioBloque {
 
 export interface Horarios {
   misas: HorarioBloque[]
+  /** Atención al público en oficina parroquial (tarjeta oficial). */
+  oficina: HorarioBloque[]
   confesiones: HorarioBloque
   horaSanta: HorarioBloque
 }
@@ -79,7 +81,8 @@ export interface Contacto {
   telefono: string
   telefonoWa: string
   email: string
-  horarioNotaria: string
+  /** Resumen de atención en oficina (tarjeta oficial). */
+  horarioOficina: string
   facebook: string
   facebookLabel: string
   mapsUrl: string
@@ -133,7 +136,7 @@ export const parroquia: ParroquiaData = {
       'Ser una parroquia viva, cercana y misionera, donde cada persona encuentre un hogar de fe, esperanza y amor en la Diócesis de Tampico.',
   },
 
-  // Horarios de eucaristía confirmados por la oficina parroquial (audio dic 2026).
+  // Horarios de eucaristía y oficina (tarjeta oficial + audio dic 2026).
   horarios: {
     misas: [
       {
@@ -149,11 +152,30 @@ export const parroquia: ParroquiaData = {
         nota: 'Cuatro eucaristías. La de 10:30 es para niños.',
       },
     ],
+    oficina: [
+      {
+        titulo: 'Oficina',
+        dias: 'Martes a sábado',
+        horas: ['09:30 – 18:30'],
+        nota: 'Horario de atención al público.',
+      },
+      {
+        titulo: 'Oficina · domingo',
+        dias: 'Domingo',
+        horas: ['09:30 – 12:30'],
+      },
+      {
+        titulo: 'Trámites',
+        dias: 'Martes a sábado',
+        horas: ['09:30 – 18:00'],
+        nota: 'Documentos, separaciones y consultas administrativas.',
+      },
+    ],
     confesiones: {
       titulo: 'Confesiones',
       dias: 'Viernes y antes de las misas de precepto',
       horas: ['10:00', '12:00', 'Antes de misa (solicitar al sacerdote)'],
-      nota: 'También se atiende con cita en notaría parroquial.',
+      nota: 'También se atiende con cita en la oficina parroquial.',
     },
     horaSanta: {
       titulo: 'Hora Santa / Exposición del Santísimo',
@@ -169,7 +191,7 @@ export const parroquia: ParroquiaData = {
       id: 'bautizo',
       nombre: 'Bautizos',
       descripcion:
-        'El primer sacramento de la vida cristiana. Separa tu fecha en notaría con la solicitud y documentos.',
+        'El primer sacramento de la vida cristiana. Separa tu fecha en la oficina con la solicitud y documentos.',
       requisitos: [
         'Llenar solicitud',
         'Copia del acta de nacimiento del bebé',
@@ -214,7 +236,7 @@ export const parroquia: ParroquiaData = {
       id: 'comunion',
       nombre: 'Primera Comunión',
       descripcion:
-        'Preparación catequética para recibir por primera vez el Cuerpo de Cristo. Separa con la solicitud en notaría.',
+        'Preparación catequética para recibir por primera vez el Cuerpo de Cristo. Separa con la solicitud en la oficina.',
       requisitos: [
         'Llenar solicitud',
         'Copia del acta de bautismo',
@@ -239,7 +261,7 @@ export const parroquia: ParroquiaData = {
       descripcion:
         'Fortalece el don del Espíritu Santo. Formación para adolescentes y jóvenes de la parroquia.',
       requisitos: [
-        'Consultar requisitos vigentes en la notaría parroquial',
+        'Consultar requisitos vigentes en la oficina parroquial',
         'Inscripción al proceso de Confirmación',
         'Padrino o madrina según lineamientos diocesanos',
       ],
@@ -253,7 +275,7 @@ export const parroquia: ParroquiaData = {
         'Los requisitos dependen de cada caso. Es necesario acudir o llamar a la parroquia para orientación personalizada.',
       requisitos: [
         'Acudir o llamar a la parroquia (obligatorio; varía según el caso)',
-        'Entrevista y orientación en notaría',
+        'Entrevista y orientación en la oficina',
         'No iniciar trámites solo con información de la web',
       ],
       whatsappText:
@@ -278,7 +300,7 @@ export const parroquia: ParroquiaData = {
       descripcion:
         'Acción de gracias por la vida de las jóvenes y presentaciones de niños ante el Señor. Coordinar en parroquia.',
       requisitos: [
-        'Acudir o llamar a la notaría para requisitos y fechas',
+        'Acudir o llamar a la oficina para requisitos y fechas',
         'Reservar con anticipación',
         'Coordinación litúrgica con la parroquia',
       ],
@@ -452,8 +474,8 @@ export const parroquia: ParroquiaData = {
     telefono: '+52 833 213 1903',
     telefonoWa: '5218332131903',
     email: 'parroquiadelourdestampico@yahoo.com',
-    horarioNotaria:
-      'Martes a sábado · 09:30–18:30 · Domingo · 09:30–12:30 · Trámites hasta 18:00',
+    horarioOficina:
+      'Martes a sábado 09:30–18:30 · Domingo 09:30–12:30 · Trámites hasta 18:00',
     facebook: 'https://www.facebook.com/share/1JSAP7zsJt/',
     facebookLabel: 'Parroquia de Nuestra Señora de Lourdes | Tampico',
     mapsUrl: 'https://maps.app.goo.gl/4ZnxMRTLjTcjiFh18',

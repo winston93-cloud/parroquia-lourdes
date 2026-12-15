@@ -124,7 +124,7 @@ export function InstitucionalLayout() {
               target="_blank"
               rel="noreferrer"
             >
-              <MessageCircle size={18} /> Contactar notaría
+              <MessageCircle size={18} /> Contactar oficina
             </a>
           </div>
         </div>
@@ -143,6 +143,32 @@ export function InstitucionalLayout() {
                 as="article"
                 className="inst-strip__col glass-card lift-card"
                 delay={i * 80}
+              >
+                <h3>{b.titulo}</h3>
+                <p className="inst-strip__days">{b.dias}</p>
+                <ul>
+                  {b.horas.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                {b.nota ? <small>{b.nota}</small> : null}
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={120}>
+            <p className="inst-kicker" style={{ marginTop: '2rem' }}>
+              Atención
+            </p>
+            <h2 className="inst-strip__title">Horario de oficina</h2>
+          </Reveal>
+          <div className="inst-strip__grid inst-strip__grid--oficina">
+            {horarios.oficina.map((b, i) => (
+              <Reveal
+                key={b.titulo}
+                as="article"
+                className="inst-strip__col glass-card lift-card inst-strip__col--oficina"
+                delay={140 + i * 70}
               >
                 <h3>{b.titulo}</h3>
                 <p className="inst-strip__days">{b.dias}</p>
@@ -196,7 +222,7 @@ export function InstitucionalLayout() {
             <p className="inst-kicker">Oficina parroquial</p>
             <h2>Sacramentos y servicios</h2>
             <p className="inst-lead">
-              Requisitos claros y contacto directo con la notaría.
+              Requisitos claros y contacto directo con la oficina.
             </p>
           </Reveal>
           <LayoutGroup id="inst-sac-tabs">
@@ -243,7 +269,7 @@ export function InstitucionalLayout() {
                 </div>
                 <p>{activo.descripcion}</p>
                 <p className="inst-panel__hint">
-                  {activo.requisitos.length} requisitos · consulta con notaría
+                  {activo.requisitos.length} requisitos · consulta en oficina
                 </p>
               </div>
               <div className="inst-panel__actions">
@@ -308,7 +334,7 @@ export function InstitucionalLayout() {
       <footer id="ubicacion" className="inst-foot">
         <div className="container-narrow inst-foot__grid">
           <div>
-            <h2>Notaría y ubicación</h2>
+            <h2>Oficina y ubicación</h2>
             <p>
               <MapPin size={16} className="inline" /> {contacto.direccion},{' '}
               {contacto.colonia}, C.P. {contacto.cp}
@@ -321,7 +347,9 @@ export function InstitucionalLayout() {
                 {contacto.telefono}
               </a>
             </p>
-            <p>{contacto.horarioNotaria}</p>
+            <p>
+              <strong>Horario de oficina:</strong> {contacto.horarioOficina}
+            </p>
             <p>
               <a href={contacto.facebook} target="_blank" rel="noreferrer">
                 {contacto.facebookLabel}
@@ -560,6 +588,9 @@ export function InstitucionalLayout() {
             grid-template-columns: repeat(3, 1fr);
             gap: 1.15rem;
           }
+          .inst-strip__grid--oficina {
+            grid-template-columns: repeat(3, 1fr);
+          }
         }
         .inst-strip__col {
           padding: 1.5rem 1.35rem;
@@ -572,6 +603,15 @@ export function InstitucionalLayout() {
             0 2px 6px rgba(15, 41, 66, 0.06),
             0 14px 32px rgba(15, 41, 66, 0.12),
             0 32px 64px rgba(15, 41, 66, 0.08);
+        }
+        .inst-strip__col--oficina {
+          border-color: color-mix(in srgb, var(--accent, #c59b27) 35%, rgba(255, 255, 255, 0.65));
+          background:
+            linear-gradient(
+              160deg,
+              color-mix(in srgb, #fff 88%, #dbeafe) 0%,
+              rgba(255, 255, 255, 0.78) 100%
+            ) !important;
         }
         .inst-strip__col:hover {
           box-shadow:

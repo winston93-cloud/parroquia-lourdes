@@ -37,7 +37,8 @@ const ICONS = {
 } as const
 
 export function ComunidadLayout() {
-  const { identidad, sacramentos, pastorales, galeria, contacto, nav } = parroquia
+  const { identidad, horarios, sacramentos, pastorales, galeria, contacto, nav } =
+    parroquia
   const [proxima, setProxima] = useState(() => calcularProximaMisa())
   const [filtro, setFiltro] = useState<string>('todos')
   const [lb, setLb] = useState<{ src: string; alt: string } | null>(null)
@@ -104,7 +105,7 @@ export function ComunidadLayout() {
               Próxima misa
             </a>
             <a className="btn-ghost btn-ghost--on-dark" href="#comunidad">
-              Ver grupos
+              Grupos pastorales
             </a>
           </div>
         </div>
@@ -144,6 +145,22 @@ export function ComunidadLayout() {
           </a>
         </article>
 
+        <article className="com-bento__oficina glass-card lift-card">
+          <p className="com-kicker">Oficina parroquial</p>
+          <h2>Horario de oficina</h2>
+          <ul className="com-bento__oficina-list">
+            {horarios.oficina.map((b) => (
+              <li key={b.titulo}>
+                <strong>{b.titulo}</strong>
+                <span>
+                  {b.dias} · {b.horas.join(' · ')}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="com-bento__oficina-note">{contacto.horarioOficina}</p>
+        </article>
+
         <div className="com-bento__mosaic">
           {mosaico.slice(0, 3).map((f, i) => (
             <Reveal key={f.id} delay={i * 90} variant="scale">
@@ -162,36 +179,6 @@ export function ComunidadLayout() {
               </button>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      <section id="comunidad" className="section-pad com-groups">
-        <div className="container-narrow">
-          <Reveal>
-            <p className="com-kicker">Participa</p>
-            <h2>Grupos y pastorales</h2>
-          </Reveal>
-          <div className="com-groups__grid">
-            {pastorales.map((p, i) => {
-              const Icon = ICONS[p.icono]
-              return (
-                <Reveal
-                  key={p.id}
-                  as="article"
-                  className="com-card glass-card hover-reveal"
-                  delay={i * 70}
-                >
-                  <span className="com-card__icon hover-reveal__icon" aria-hidden>
-                    <Icon size={26} strokeWidth={1.85} />
-                  </span>
-                  <h3>{p.nombre}</h3>
-                  <p className="com-card__meta">Coordinación</p>
-                  <p>{p.encargado}</p>
-                  {p.descripcion ? <p className="com-card__desc">{p.descripcion}</p> : null}
-                </Reveal>
-              )
-            })}
-          </div>
         </div>
       </section>
 
@@ -246,6 +233,36 @@ export function ComunidadLayout() {
         </div>
       </section>
 
+      <section id="comunidad" className="section-pad com-groups">
+        <div className="container-narrow">
+          <Reveal>
+            <p className="com-kicker">Participa</p>
+            <h2>Grupos y pastorales</h2>
+          </Reveal>
+          <div className="com-groups__grid">
+            {pastorales.map((p, i) => {
+              const Icon = ICONS[p.icono]
+              return (
+                <Reveal
+                  key={p.id}
+                  as="article"
+                  className="com-card glass-card hover-reveal"
+                  delay={i * 70}
+                >
+                  <span className="com-card__icon hover-reveal__icon" aria-hidden>
+                    <Icon size={26} strokeWidth={1.85} />
+                  </span>
+                  <h3>{p.nombre}</h3>
+                  <p className="com-card__meta">Coordinación</p>
+                  <p>{p.encargado}</p>
+                  {p.descripcion ? <p className="com-card__desc">{p.descripcion}</p> : null}
+                </Reveal>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
       <section id="galeria" className="section-pad com-feed">
         <div className="container-narrow">
           <h2>Vida en fotos</h2>
@@ -266,6 +283,9 @@ export function ComunidadLayout() {
               C.P. {contacto.cp} · {contacto.ciudad}
             </p>
             <p>{contacto.telefono}</p>
+            <p>
+              <strong>Horario de oficina:</strong> {contacto.horarioOficina}
+            </p>
             <a
               className="btn-primary"
               href={contacto.mapsUrl}
@@ -432,17 +452,56 @@ export function ComunidadLayout() {
         @media (min-width: 900px) {
           .com-bento {
             grid-template-columns: 1.15fr 1fr;
-            grid-template-rows: auto auto;
+            grid-template-rows: auto auto auto;
             gap: 1.15rem;
           }
           .com-bento__welcome {
-            grid-row: 1 / span 2;
+            grid-row: 1 / span 3;
           }
         }
         .com-bento__welcome,
-        .com-bento__next {
+        .com-bento__next,
+        .com-bento__oficina {
           border-radius: 1.25rem;
           padding: clamp(1.45rem, 3vw, 2.2rem);
+        }
+        .com-bento__oficina {
+          background: rgba(255, 255, 255, 0.82) !important;
+          border: 1px solid color-mix(in srgb, #0284c7 22%, transparent);
+          box-shadow:
+            0 2px 8px rgba(2, 132, 199, 0.08),
+            0 16px 36px rgba(2, 132, 199, 0.14);
+        }
+        .com-bento__oficina h2 {
+          font-size: clamp(1.55rem, 2.8vw, 2rem);
+          margin: 0 0 0.85rem;
+        }
+        .com-bento__oficina-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: grid;
+          gap: 0.65rem;
+        }
+        .com-bento__oficina-list li {
+          display: grid;
+          gap: 0.15rem;
+          padding: 0.65rem 0.75rem;
+          border-radius: 0.85rem;
+          background: color-mix(in srgb, #0284c7 8%, #fff);
+        }
+        .com-bento__oficina-list strong {
+          font-size: 0.92rem;
+          color: #0369a1;
+        }
+        .com-bento__oficina-list span {
+          font-size: 0.95rem;
+          color: var(--ink);
+        }
+        .com-bento__oficina-note {
+          margin: 0.85rem 0 0;
+          font-size: 0.85rem;
+          color: var(--muted);
         }
         .com-bento__welcome {
           background: rgba(255, 255, 255, 0.78) !important;

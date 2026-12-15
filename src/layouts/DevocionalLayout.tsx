@@ -15,8 +15,25 @@ import { GaleriaCoverflow } from '@/components/GaleriaCoverflow'
 import { Reveal } from '@/components/Reveal'
 import { PaperGrain } from '@/components/PaperGrain'
 import { useHeroParallax } from '@/hooks/useHeroParallax'
-import { MessageCircle } from 'lucide-react'
+import {
+  Baby,
+  HeartHandshake,
+  MessageCircle,
+  Music2,
+  Sparkles,
+  Users,
+  UsersRound,
+} from 'lucide-react'
 import type { Sacramento } from '@/data/parroquiaData'
+
+const PASTORAL_ICONS = {
+  child: Baby,
+  youth: Sparkles,
+  family: UsersRound,
+  heart: HeartHandshake,
+  music: Music2,
+  rosary: Users,
+} as const
 
 const CATS: Array<GaleriaCategoria | 'Todas'> = [
   'Todas',
@@ -27,10 +44,12 @@ const CATS: Array<GaleriaCategoria | 'Todas'> = [
 ]
 
 export function DevocionalLayout() {
-  const { identidad, horarios, sacramentos, galeria, contacto, nav } = parroquia
+  const { identidad, horarios, sacramentos, pastorales, galeria, contacto, nav } =
+    parroquia
   const [cat, setCat] = useState<(typeof CATS)[number]>('Todas')
   const [lb, setLb] = useState<{ src: string; alt: string } | null>(null)
   const [sacOpen, setSacOpen] = useState<Sacramento | null>(null)
+  const [focusPastoral, setFocusPastoral] = useState<string | null>(null)
 
   const fotos = useMemo(() => {
     const base = galeria.slice(0, 8)
@@ -122,6 +141,25 @@ export function DevocionalLayout() {
                 </tbody>
               </table>
               <table>
+                <caption>Horario de oficina</caption>
+                <thead>
+                  <tr>
+                    <th>Atención</th>
+                    <th>Días</th>
+                    <th>Horas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {horarios.oficina.map((b) => (
+                    <tr key={b.titulo}>
+                      <td>{b.titulo}</td>
+                      <td>{b.dias}</td>
+                      <td>{b.horas.join(' · ')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <table>
                 <caption>Confesiones y Hora Santa</caption>
                 <tbody>
                   <tr>
@@ -141,7 +179,7 @@ export function DevocionalLayout() {
         </div>
       </section>
 
-      <section id="comunidad" className="section-pad dev-advocacion">
+      <section id="advocacion" className="section-pad dev-advocacion">
         <div className="container-narrow dev-advocacion__inner">
           <Reveal as="figure" className="dev-advocacion__figure" variant="scale" delay={40}>
             <SafeImage
@@ -214,11 +252,55 @@ export function DevocionalLayout() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <MessageCircle size={16} /> Notaría
+                    <MessageCircle size={16} /> Oficina
                   </a>
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="comunidad" className="section-pad dev-pastoral">
+        <div className="container-narrow">
+          <Reveal>
+            <p className="dev-kicker">Comunidad</p>
+            <h2 className="dev-section-title">Grupos pastorales</h2>
+            <p className="dev-pastoral__lead">
+              Señala un grupo para ponerlo en foco. Contraste vivo, como la
+              comunidad que late en la parroquia.
+            </p>
+          </Reveal>
+          <div
+            className={`dev-pastoral__stage${focusPastoral ? ' is-focusing' : ''}`}
+          >
+            {pastorales.map((p, i) => {
+              const Icon = PASTORAL_ICONS[p.icono]
+              const on = focusPastoral === p.id
+              return (
+                <Reveal key={p.id} delay={Math.min(i * 40, 360)} variant="scale">
+                  <article
+                    className={`dev-pastoral__card${on ? ' is-in-focus' : ''}`}
+                    tabIndex={0}
+                    onMouseEnter={() => setFocusPastoral(p.id)}
+                    onMouseLeave={() => setFocusPastoral(null)}
+                    onFocus={() => setFocusPastoral(p.id)}
+                    onBlur={() => setFocusPastoral(null)}
+                  >
+                    <span className="dev-pastoral__glow" aria-hidden />
+                    <span className="dev-pastoral__icon" aria-hidden>
+                      <Icon size={22} strokeWidth={1.85} />
+                    </span>
+                    <h3>{p.nombre}</h3>
+                    <p className="dev-pastoral__meta">Coordinación</p>
+                    <p className="dev-pastoral__who">{p.encargado}</p>
+                    {p.descripcion ? (
+                      <p className="dev-pastoral__desc">{p.descripcion}</p>
+                    ) : null}
+                  </article>
+                </Reveal>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -231,7 +313,9 @@ export function DevocionalLayout() {
             <br />
             {contacto.ciudad}, {contacto.estado}
             <br />
-            {contacto.telefono} · {contacto.horarioNotaria}
+            {contacto.telefono}
+            <br />
+            <strong>Horario de oficina:</strong> {contacto.horarioOficina}
           </p>
           <div className="dev-foot__actions">
             <a className="btn-primary" href={contacto.mapsUrl} target="_blank" rel="noreferrer">
@@ -264,7 +348,7 @@ export function DevocionalLayout() {
         secciones={sacOpen?.secciones}
         notas={sacOpen?.notas}
         ctaHref={sacOpen ? enlaceWhatsAppSacramento(sacOpen) : undefined}
-        ctaLabel="Escribir a notaría"
+        ctaLabel="Escribir a la oficina"
       />
 
       <style jsx>{`
@@ -614,6 +698,174 @@ export function DevocionalLayout() {
         .dev-card .btn-ghost {
           border-radius: 0.2rem;
           border-color: rgba(197, 155, 39, 0.55);
+        }
+
+        .dev-pastoral {
+          position: relative;
+          background:
+            radial-gradient(ellipse 80% 60% at 20% 0%, rgba(197, 155, 39, 0.18), transparent 55%),
+            radial-gradient(ellipse 70% 50% at 90% 30%, rgba(56, 189, 248, 0.12), transparent 50%),
+            linear-gradient(180deg, #0f2744 0%, #1b365d 42%, #152a4a 100%);
+          color: #faf7f2;
+          overflow: hidden;
+        }
+        .dev-pastoral .dev-kicker {
+          color: #fcd34d;
+        }
+        .dev-pastoral .dev-section-title {
+          color: #fffaf3;
+        }
+        .dev-pastoral__lead {
+          max-width: 36rem;
+          margin: -0.5rem auto 1.75rem;
+          text-align: center;
+          color: color-mix(in srgb, #fffaf3 72%, transparent);
+          font-size: 1.02rem;
+          line-height: 1.55;
+        }
+        .dev-pastoral__stage {
+          display: grid;
+          gap: 0.85rem;
+          transition: filter 420ms ease;
+        }
+        @media (min-width: 640px) {
+          .dev-pastoral__stage {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (min-width: 960px) {
+          .dev-pastoral__stage {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+          }
+        }
+        .dev-pastoral__stage.is-focusing .dev-pastoral__card:not(.is-in-focus) {
+          filter: saturate(0.5) brightness(0.7);
+          opacity: 0.48;
+          transform: scale(0.985);
+        }
+        .dev-pastoral__stage.is-focusing .dev-pastoral__card.is-in-focus {
+          opacity: 1;
+          filter: none;
+          z-index: 2;
+        }
+        .dev-pastoral__card {
+          position: relative;
+          isolation: isolate;
+          min-height: 100%;
+          padding: 1.25rem 1.2rem 1.35rem;
+          border-radius: 1.15rem;
+          border: 1px solid color-mix(in srgb, #fcd34d 28%, transparent);
+          background:
+            linear-gradient(
+              155deg,
+              color-mix(in srgb, #fff 12%, transparent) 0%,
+              color-mix(in srgb, #0ea5e9 10%, transparent) 48%,
+              color-mix(in srgb, #c59b27 14%, transparent) 100%
+            );
+          backdrop-filter: blur(14px) saturate(1.2);
+          -webkit-backdrop-filter: blur(14px) saturate(1.2);
+          box-shadow:
+            0 1px 0 color-mix(in srgb, #fff 18%, transparent) inset,
+            0 18px 40px color-mix(in srgb, #000 28%, transparent);
+          cursor: default;
+          outline: none;
+          transition:
+            transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 380ms ease,
+            box-shadow 380ms ease,
+            background 380ms ease;
+        }
+        .dev-pastoral__card:hover,
+        .dev-pastoral__card:focus-visible,
+        .dev-pastoral__card.is-in-focus {
+          transform: translateY(-6px) scale(1.03);
+          border-color: #fcd34d;
+          background:
+            linear-gradient(
+              155deg,
+              color-mix(in srgb, #fff 22%, transparent) 0%,
+              color-mix(in srgb, #38bdf8 22%, transparent) 45%,
+              color-mix(in srgb, #f59e0b 28%, transparent) 100%
+            );
+          box-shadow:
+            0 0 0 1px color-mix(in srgb, #fcd34d 55%, transparent),
+            0 0 36px color-mix(in srgb, #38bdf8 45%, transparent),
+            0 0 48px color-mix(in srgb, #f59e0b 35%, transparent),
+            0 28px 56px color-mix(in srgb, #000 35%, transparent);
+        }
+        .dev-pastoral__glow {
+          position: absolute;
+          inset: -40% -20% auto;
+          height: 70%;
+          background: radial-gradient(
+            circle at 50% 40%,
+            color-mix(in srgb, #38bdf8 45%, transparent),
+            transparent 68%
+          );
+          opacity: 0;
+          pointer-events: none;
+          z-index: -1;
+          transition: opacity 380ms ease;
+        }
+        .dev-pastoral__card.is-in-focus .dev-pastoral__glow,
+        .dev-pastoral__card:hover .dev-pastoral__glow,
+        .dev-pastoral__card:focus-visible .dev-pastoral__glow {
+          opacity: 1;
+        }
+        .dev-pastoral__icon {
+          display: grid;
+          place-items: center;
+          width: 2.75rem;
+          height: 2.75rem;
+          margin-bottom: 0.85rem;
+          border-radius: 0.85rem;
+          background: color-mix(in srgb, #fcd34d 22%, transparent);
+          color: #fde68a;
+          transition: transform 380ms ease, background 380ms ease, color 380ms ease;
+        }
+        .dev-pastoral__card.is-in-focus .dev-pastoral__icon,
+        .dev-pastoral__card:hover .dev-pastoral__icon {
+          transform: scale(1.08) rotate(-4deg);
+          background: color-mix(in srgb, #fff 88%, #38bdf8);
+          color: #0c4a6e;
+        }
+        .dev-pastoral__card h3 {
+          margin: 0 0 0.45rem;
+          font-size: 1.12rem;
+          color: #fffaf3;
+          line-height: 1.25;
+        }
+        .dev-pastoral__meta {
+          margin: 0 0 0.2rem;
+          font-size: 0.7rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          font-weight: 700;
+          color: #fcd34d;
+        }
+        .dev-pastoral__who {
+          margin: 0;
+          font-size: 0.95rem;
+          line-height: 1.4;
+          color: color-mix(in srgb, #fffaf3 92%, transparent);
+        }
+        .dev-pastoral__desc {
+          margin: 0.55rem 0 0;
+          font-size: 0.88rem;
+          color: color-mix(in srgb, #fffaf3 70%, transparent);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .dev-pastoral__card,
+          .dev-pastoral__icon,
+          .dev-pastoral__glow {
+            transition: none;
+          }
+          .dev-pastoral__card:hover,
+          .dev-pastoral__card:focus-visible,
+          .dev-pastoral__card.is-in-focus {
+            transform: none;
+          }
         }
 
         .dev-foot {
