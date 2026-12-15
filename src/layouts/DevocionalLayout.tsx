@@ -271,6 +271,8 @@ export function DevocionalLayout() {
         title={sacOpen?.nombre ?? ''}
         description={sacOpen?.descripcion}
         items={sacOpen?.requisitos}
+        secciones={sacOpen?.secciones}
+        notas={sacOpen?.notas}
         ctaHref={sacOpen ? enlaceWhatsAppSacramento(sacOpen) : undefined}
         ctaLabel="Escribir a notaría"
       />

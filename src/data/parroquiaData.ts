@@ -31,11 +31,26 @@ export interface Horarios {
   horaSanta: HorarioBloque
 }
 
+export interface SacramentoSeccion {
+  titulo: string
+  items: string[]
+}
+
+export interface SacramentoNota {
+  texto: string
+  /** Resalta plazos o montos importantes. */
+  destacada?: boolean
+}
+
 export interface Sacramento {
   id: string
   nombre: string
   descripcion: string
+  /** Lista corta / “Para separar” (también alimenta el modal). */
   requisitos: string[]
+  /** Bloques adicionales (horarios, modalidades, donativos). */
+  secciones?: SacramentoSeccion[]
+  notas?: SacramentoNota[]
   whatsappText: string
 }
 
@@ -148,18 +163,49 @@ export const parroquia: ParroquiaData = {
     },
   },
 
-  // Requisitos: bautizo/1.ª comunión — listado oficial en foto pendiente de oficina.
-  // Bodas y casos especiales: acudir o llamar a la parroquia (indicación de la oficina).
+  // Requisitos oficiales (oficina parroquial, dic 2026) — texto limpio, no fotos.
   sacramentos: [
     {
       id: 'bautizo',
       nombre: 'Bautizos',
       descripcion:
-        'El primer sacramento de la vida cristiana. Solicita el listado oficial de requisitos en la notaría parroquial.',
+        'El primer sacramento de la vida cristiana. Separa tu fecha en notaría con la solicitud y documentos.',
       requisitos: [
-        'Acudir o llamar a la notaría para el listado oficial vigente',
-        'Preparación previa de padres y padrinos',
-        'Solicitar fecha con anticipación',
+        'Llenar solicitud',
+        'Copia del acta de nacimiento del bebé',
+        'Nombres completos de padrinos',
+        'Anticipo de $1,000.00',
+        'Copia del acta de matrimonio de la Iglesia Católica de los padrinos',
+        'Copia del acta de confirmación de los padrinos (si son solteros)',
+        'Comprobantes de pláticas prebautismales de papás y padrinos',
+      ],
+      secciones: [
+        {
+          titulo: 'En la capilla (donativo $1,500.00)',
+          items: [
+            'Cupo máximo: 45 personas',
+            'Martes a sábado: 10:00, 11:00, 12:00, 13:00 y 16:00',
+            'Domingo: 13:15 en el templo',
+          ],
+        },
+        {
+          titulo: 'Bautizos comunitarios',
+          items: [
+            '4.º domingo de cada mes',
+            'Donativo: $550.00',
+          ],
+        },
+      ],
+      notas: [
+        {
+          texto:
+            'Entregar comprobantes de pláticas y liquidar $500.00 a más tardar 20 días antes del bautismo.',
+          destacada: true,
+        },
+        {
+          texto:
+            'Pláticas en la Parroquia de Lourdes: 1.er y 3.er sábado de cada mes, de 17:00 a 19:00.',
+        },
       ],
       whatsappText:
         'Hola, deseo información para Bautizo en la Parroquia Nuestra Señora de Lourdes.',
@@ -168,11 +214,21 @@ export const parroquia: ParroquiaData = {
       id: 'comunion',
       nombre: 'Primera Comunión',
       descripcion:
-        'Preparación catequética para recibir por primera vez el Cuerpo de Cristo. El listado oficial se entrega en oficina.',
+        'Preparación catequética para recibir por primera vez el Cuerpo de Cristo. Separa con la solicitud en notaría.',
       requisitos: [
-        'Acudir o llamar a la notaría / catequesis para el listado oficial',
-        'Inscripción en el proceso parroquial',
-        'Participación de la familia según indiquen en oficina',
+        'Llenar solicitud',
+        'Copia del acta de bautismo',
+        'Comprobante de preparación de 1.ª Comunión',
+        'Nombre completo de padrinos',
+        'Copia del acta de matrimonio religioso',
+        'Copia del acta de confirmación (si el padrino o madrina es soltero/a)',
+        'Anticipo del 60% del donativo total',
+      ],
+      notas: [
+        {
+          texto: 'Liquidar el donativo 20 días antes de la ceremonia.',
+          destacada: true,
+        },
       ],
       whatsappText:
         'Hola, deseo información sobre Primera Comunión en Nuestra Señora de Lourdes.',
@@ -396,7 +452,8 @@ export const parroquia: ParroquiaData = {
     telefono: '+52 833 213 1903',
     telefonoWa: '5218332131903',
     email: 'parroquiadelourdestampico@yahoo.com',
-    horarioNotaria: 'Lunes a viernes · 09:00–13:00 y 16:00–19:00 (sujeto a avisos)',
+    horarioNotaria:
+      'Martes a sábado · 09:30–18:30 · Domingo · 09:30–12:30 · Trámites hasta 18:00',
     facebook: 'https://www.facebook.com/share/1JSAP7zsJt/',
     facebookLabel: 'Parroquia de Nuestra Señora de Lourdes | Tampico',
     mapsUrl: 'https://maps.app.goo.gl/4ZnxMRTLjTcjiFh18',

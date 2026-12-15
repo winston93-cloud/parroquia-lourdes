@@ -321,6 +321,8 @@ export function ComunidadLayout() {
         title={sacOpen?.nombre ?? ''}
         description={sacOpen?.descripcion}
         items={sacOpen?.requisitos}
+        secciones={sacOpen?.secciones}
+        notas={sacOpen?.notas}
         ctaHref={sacOpen ? enlaceWhatsAppSacramento(sacOpen) : undefined}
         ctaLabel="Consultar por WhatsApp"
       />

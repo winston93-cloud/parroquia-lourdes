@@ -4,12 +4,17 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
+import type { SacramentoNota, SacramentoSeccion } from '@/data/parroquiaData'
 
 type Props = {
   open: boolean
   title: string
   description?: string
+  /** Encabezado de la lista principal (p. ej. “Para separar”). */
+  listTitle?: string
   items?: string[]
+  secciones?: SacramentoSeccion[]
+  notas?: SacramentoNota[]
   ctaHref?: string
   ctaLabel?: string
   onClose: () => void
@@ -21,7 +26,10 @@ export function InfoModal({
   open,
   title,
   description,
+  listTitle = 'Para separar',
   items,
+  secciones,
+  notas,
   ctaHref,
   ctaLabel = 'Continuar',
   onClose,
@@ -44,6 +52,8 @@ export function InfoModal({
   }, [open, onClose])
 
   if (typeof document === 'undefined') return null
+
+  const tieneLista = !!items && items.length > 0
 
   return createPortal(
     <AnimatePresence>
@@ -75,15 +85,47 @@ export function InfoModal({
             >
               <X size={20} />
             </button>
+            <p className="info-modal__eyebrow">Requisitos oficiales</p>
             <h2 id="info-modal-title">{title}</h2>
             {description ? <p className="info-modal__desc">{description}</p> : null}
-            {items && items.length > 0 ? (
-              <ul className="info-modal__list">
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+
+            {tieneLista ? (
+              <section className="info-modal__block">
+                <h3>{listTitle}</h3>
+                <ol className="info-modal__list">
+                  {items!.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ol>
+              </section>
             ) : null}
+
+            {secciones?.map((sec) => (
+              <section key={sec.titulo} className="info-modal__block">
+                <h3>{sec.titulo}</h3>
+                <ul className="info-modal__list info-modal__list--plain">
+                  {sec.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+
+            {notas && notas.length > 0 ? (
+              <div className="info-modal__notas">
+                {notas.map((n) => (
+                  <p
+                    key={n.texto}
+                    className={
+                      n.destacada ? 'info-modal__nota info-modal__nota--hot' : 'info-modal__nota'
+                    }
+                  >
+                    {n.texto}
+                  </p>
+                ))}
+              </div>
+            ) : null}
+
             {ctaHref ? (
               <a
                 className="btn-primary info-modal__cta"

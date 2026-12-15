@@ -367,6 +367,8 @@ export function InstitucionalLayout() {
         title={activo?.nombre ?? ''}
         description={activo?.descripcion}
         items={activo?.requisitos}
+        secciones={activo?.secciones}
+        notas={activo?.notas}
         ctaHref={activo ? enlaceWhatsAppSacramento(activo) : undefined}
         ctaLabel="Consultar por WhatsApp"
       />
