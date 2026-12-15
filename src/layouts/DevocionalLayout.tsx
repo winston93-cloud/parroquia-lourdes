@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
 import {
   enlaceWhatsAppGeneral,
   enlaceWhatsAppSacramento,
@@ -14,6 +15,7 @@ import { HeroRotator } from '@/components/HeroRotator'
 import { GaleriaCoverflow } from '@/components/GaleriaCoverflow'
 import { Reveal } from '@/components/Reveal'
 import { PaperGrain } from '@/components/PaperGrain'
+import { useHeroParallax } from '@/hooks/useHeroParallax'
 import { MessageCircle } from 'lucide-react'
 import type { Sacramento } from '@/data/parroquiaData'
 
@@ -36,6 +38,7 @@ export function DevocionalLayout() {
     if (cat === 'Todas') return base
     return base.filter((f) => f.categoria === cat)
   }, [galeria, cat])
+  const { sectionRef: heroRef, y: heroY } = useHeroParallax(78)
 
   return (
     <div className="dev">
@@ -65,10 +68,12 @@ export function DevocionalLayout() {
         <div className="dev-head__rule" aria-hidden />
       </header>
 
-      <section id="inicio" className="dev-hero">
-        <div className="dev-hero__media">
-          <HeroRotator imgClassName="dev-hero__bg" />
-        </div>
+      <section id="inicio" className="dev-hero" ref={heroRef}>
+        <motion.div className="dev-hero__media" style={{ y: heroY }}>
+          <div className="hero-parallax-media">
+            <HeroRotator imgClassName="dev-hero__bg" />
+          </div>
+        </motion.div>
         <div className="dev-hero__veil motion-hero-veil" aria-hidden />
         <div className="dev-hero__content motion-hero-copy">
           <p className="dev-hero__anni">{identidad.aniversario}</p>
@@ -194,7 +199,8 @@ export function DevocionalLayout() {
           <h2 className="dev-section-title">Sacramentos</h2>
           <div className="dev-sac__grid">
             {sacramentos.map((s) => (
-              <article key={s.id} className="dev-card lift-card">
+              <article key={s.id} className="dev-card lift-card hover-reveal">
+                <span className="hover-reveal__mark" aria-hidden />
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
                 <div className="dev-card__actions">

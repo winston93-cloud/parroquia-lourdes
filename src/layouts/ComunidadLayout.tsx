@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
 import {
   enlaceWhatsAppGeneral,
   enlaceWhatsAppSacramento,
@@ -13,6 +14,7 @@ import { InfoModal } from '@/components/InfoModal'
 import { HeroRotator } from '@/components/HeroRotator'
 import { GaleriaCoverflow } from '@/components/GaleriaCoverflow'
 import { Reveal } from '@/components/Reveal'
+import { useHeroParallax } from '@/hooks/useHeroParallax'
 import type { Sacramento } from '@/data/parroquiaData'
 import {
   Baby,
@@ -41,6 +43,7 @@ export function ComunidadLayout() {
   const [filtro, setFiltro] = useState<string>('todos')
   const [lb, setLb] = useState<{ src: string; alt: string } | null>(null)
   const [sacOpen, setSacOpen] = useState<Sacramento | null>(null)
+  const { sectionRef: heroRef, y: heroY } = useHeroParallax(78)
 
   useEffect(() => {
     const tick = () => setProxima(calcularProximaMisa())
@@ -88,11 +91,13 @@ export function ComunidadLayout() {
         </a>
       </header>
 
-      <section id="inicio" className="com-hero">
-        <div className="com-hero__media">
-          <HeroRotator imgClassName="com-hero__photo" />
-          <div className="com-hero__scrim" aria-hidden />
-        </div>
+      <section id="inicio" className="com-hero" ref={heroRef}>
+        <motion.div className="com-hero__media" style={{ y: heroY }}>
+          <div className="hero-parallax-media">
+            <HeroRotator imgClassName="com-hero__photo" />
+            <div className="com-hero__scrim" aria-hidden />
+          </div>
+        </motion.div>
         <div className="com-hero__copy motion-hero-copy">
           <p className="com-kicker">{identidad.aniversario}</p>
           <h1>Fe que se vive en comunidad</h1>
@@ -176,10 +181,10 @@ export function ComunidadLayout() {
                 <Reveal
                   key={p.id}
                   as="article"
-                  className="com-card glass-card lift-card"
+                  className="com-card glass-card lift-card hover-reveal"
                   delay={i * 70}
                 >
-                  <span className="com-card__icon" aria-hidden>
+                  <span className="com-card__icon hover-reveal__icon" aria-hidden>
                     <Icon size={26} strokeWidth={1.85} />
                   </span>
                   <h3>{p.nombre}</h3>
@@ -217,7 +222,8 @@ export function ComunidadLayout() {
           </div>
           <div className="com-sac-grid">
             {sacFiltrados.map((s) => (
-              <article key={s.id} className="com-card com-card--sac glass-card lift-card">
+              <article key={s.id} className="com-card com-card--sac glass-card lift-card hover-reveal">
+                <span className="hover-reveal__mark" aria-hidden />
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
                 <div className="com-card__actions">

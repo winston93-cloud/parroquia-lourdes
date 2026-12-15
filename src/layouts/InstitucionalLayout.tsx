@@ -14,6 +14,7 @@ import { HeroRotator } from '@/components/HeroRotator'
 import { GaleriaCoverflow } from '@/components/GaleriaCoverflow'
 import { Reveal } from '@/components/Reveal'
 import { useScrollNav } from '@/hooks/useScrollNav'
+import { useHeroParallax } from '@/hooks/useHeroParallax'
 import {
   Baby,
   Church,
@@ -59,6 +60,7 @@ export function InstitucionalLayout() {
   const reduce = useReducedMotion()
   const sectionIds = useMemo(() => SECTION_IDS, [])
   const { compact, active } = useScrollNav(sectionIds)
+  const { sectionRef: heroRef, y: heroY } = useHeroParallax(78)
 
   return (
     <div className="inst">
@@ -100,11 +102,13 @@ export function InstitucionalLayout() {
         </a>
       </header>
 
-      <section id="inicio" className="inst-hero">
-        <div className="inst-hero__bleed">
-          <HeroRotator imgClassName="inst-hero__photo" />
-          <div className="inst-hero__scrim" aria-hidden />
-        </div>
+      <section id="inicio" className="inst-hero" ref={heroRef}>
+        <motion.div className="inst-hero__bleed" style={{ y: heroY }}>
+          <div className="hero-parallax-media">
+            <HeroRotator imgClassName="inst-hero__photo" />
+            <div className="inst-hero__scrim" aria-hidden />
+          </div>
+        </motion.div>
         <div className="inst-hero__copy motion-hero-copy">
           <p className="inst-hero__eyebrow">{identidad.aniversario}</p>
           <h1>{identidad.nombre}</h1>
@@ -228,13 +232,15 @@ export function InstitucionalLayout() {
           {activo && (
             <Reveal
               as="article"
-              className="inst-panel glass-card lift-card"
+              className="inst-panel glass-card lift-card hover-reveal"
               delay={60}
               key={activo.id}
             >
               <div>
                 <div className="inst-panel__head">
-                  <SacIcon size={22} aria-hidden />
+                  <span className="hover-reveal__icon inst-panel__icon">
+                    <SacIcon size={22} aria-hidden />
+                  </span>
                   <h3>{activo.nombre}</h3>
                 </div>
                 <p>{activo.descripcion}</p>
@@ -275,9 +281,10 @@ export function InstitucionalLayout() {
               <Reveal
                 key={p.id}
                 as="article"
-                className="inst-pastoral__card glass-card lift-card"
+                className="inst-pastoral__card glass-card lift-card hover-reveal"
                 delay={i * 70}
               >
+                <span className="hover-reveal__mark" aria-hidden />
                 <h3>{p.nombre}</h3>
                 <p className="inst-pastoral__meta">Coordinación</p>
                 <p>{p.encargado}</p>

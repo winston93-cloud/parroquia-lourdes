@@ -158,6 +158,109 @@ a.btn-ghost:hover {
   transform: translateY(-4px) scale(1.02);
 }
 
+/* Hover reveal — sacramentos / grupos (premium, lento; solo puntero fino) */
+.hover-reveal {
+  position: relative;
+  border: 1px solid transparent;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 520ms ease;
+}
+
+.hover-reveal__mark {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+  background: color-mix(in srgb, currentColor 35%, transparent);
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 520ms ease,
+    box-shadow 520ms ease;
+}
+
+.hover-reveal__icon {
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 520ms ease,
+    color 520ms ease,
+    box-shadow 520ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-reveal:hover,
+  .hover-reveal:focus-within {
+    transform: translateY(-7px);
+  }
+
+  .inst .hover-reveal:hover,
+  .inst .hover-reveal:focus-within {
+    border-color: color-mix(in srgb, #b8860b 55%, transparent);
+    box-shadow:
+      0 8px 20px rgba(15, 41, 66, 0.08),
+      0 22px 48px rgba(184, 134, 11, 0.16);
+  }
+
+  .dev .hover-reveal:hover,
+  .dev .hover-reveal:focus-within {
+    border-color: color-mix(in srgb, #c59b27 65%, transparent);
+    box-shadow:
+      0 8px 18px rgba(27, 54, 93, 0.08),
+      0 24px 52px rgba(197, 155, 39, 0.2);
+  }
+
+  .com .hover-reveal:hover,
+  .com .hover-reveal:focus-within {
+    border-color: color-mix(in srgb, #0284c7 50%, transparent);
+    box-shadow:
+      0 8px 20px rgba(2, 132, 199, 0.1),
+      0 24px 52px rgba(2, 132, 199, 0.18),
+      0 0 28px rgba(217, 119, 6, 0.1);
+  }
+
+  .hover-reveal:hover .hover-reveal__mark,
+  .hover-reveal:focus-within .hover-reveal__mark {
+    transform: scale(1.35);
+    background: currentColor;
+    box-shadow: 0 0 16px color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  .hover-reveal:hover .hover-reveal__icon,
+  .hover-reveal:focus-within .hover-reveal__icon {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px color-mix(in srgb, currentColor 28%, transparent);
+  }
+
+  .inst .hover-reveal:hover .hover-reveal__mark,
+  .inst .hover-reveal:focus-within .hover-reveal__mark,
+  .inst .hover-reveal:hover .hover-reveal__icon,
+  .inst .hover-reveal:focus-within .hover-reveal__icon {
+    color: #b8860b;
+  }
+
+  .dev .hover-reveal:hover .hover-reveal__mark,
+  .dev .hover-reveal:focus-within .hover-reveal__mark {
+    color: #c59b27;
+    background: #c59b27;
+  }
+
+  .com .hover-reveal:hover .hover-reveal__icon,
+  .com .hover-reveal:focus-within .hover-reveal__icon {
+    color: #0284c7;
+    background: color-mix(in srgb, #0284c7 16%, #fff);
+  }
+}
+
+/* Parallax layer: un poco más grande para no ver bordes al moverse */
+.hero-parallax-media {
+  position: absolute;
+  inset: -6%;
+  transform-origin: center center;
+}
+
 .gallery-zoom img,
 .gallery-zoom :is(.img-fallback) {
   transition: transform 450ms ease-out;
@@ -216,10 +319,19 @@ a.btn-ghost:hover {
     transform: none !important;
   }
   .lift-card:hover,
+  .hover-reveal:hover,
+  .hover-reveal:focus-within,
   .btn-primary:hover,
   .btn-ghost:hover,
   .gallery-zoom:hover img {
     transform: none !important;
+  }
+  .hover-reveal:hover .hover-reveal__mark,
+  .hover-reveal:hover .hover-reveal__icon,
+  .hover-reveal:focus-within .hover-reveal__mark,
+  .hover-reveal:focus-within .hover-reveal__icon {
+    transform: none !important;
+    box-shadow: none !important;
   }
 }
 
