@@ -10,6 +10,8 @@ import {
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
 import { InfoModal } from '@/components/InfoModal'
+import { HeroRotator } from '@/components/HeroRotator'
+import { GaleriaCoverflow } from '@/components/GaleriaCoverflow'
 import { Reveal } from '@/components/Reveal'
 import { PaperGrain } from '@/components/PaperGrain'
 import { MessageCircle } from 'lucide-react'
@@ -65,14 +67,7 @@ export function DevocionalLayout() {
 
       <section id="inicio" className="dev-hero">
         <div className="dev-hero__media">
-          <SafeImage
-            src="/images/clean/hero-altar.jpg"
-            alt="Altar y atmósfera litúrgica del templo"
-            className="dev-hero__bg ken-burns"
-            width={1400}
-            height={1050}
-            priority
-          />
+          <HeroRotator imgClassName="dev-hero__bg" />
         </div>
         <div className="dev-hero__veil motion-hero-veil" aria-hidden />
         <div className="dev-hero__content motion-hero-copy">
@@ -187,18 +182,10 @@ export function DevocionalLayout() {
               </button>
             ))}
           </div>
-          <div className="dev-retablo">
-            {fotos.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                className="gallery-zoom"
-                onClick={() => setLb({ src: f.src, alt: f.alt })}
-              >
-                <SafeImage src={f.src} alt={f.alt} width={400} height={500} />
-              </button>
-            ))}
-          </div>
+          <GaleriaCoverflow
+            fotos={fotos}
+            onOpen={(f) => setLb({ src: f.src, alt: f.alt })}
+          />
         </div>
       </section>
 

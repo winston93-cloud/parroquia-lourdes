@@ -10,6 +10,8 @@ import {
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
 import { InfoModal } from '@/components/InfoModal'
+import { HeroRotator } from '@/components/HeroRotator'
+import { GaleriaCoverflow } from '@/components/GaleriaCoverflow'
 import { Reveal } from '@/components/Reveal'
 import { useScrollNav } from '@/hooks/useScrollNav'
 import {
@@ -100,14 +102,7 @@ export function InstitucionalLayout() {
 
       <section id="inicio" className="inst-hero">
         <div className="inst-hero__bleed">
-          <SafeImage
-            src="/images/clean/hero-templo-fachada.jpg"
-            alt="Fachada del templo y gruta de Lourdes al atardecer"
-            className="inst-hero__photo motion-hero-photo"
-            width={1400}
-            height={1050}
-            priority
-          />
+          <HeroRotator imgClassName="inst-hero__photo" />
           <div className="inst-hero__scrim" aria-hidden />
         </div>
         <div className="inst-hero__copy motion-hero-copy">
@@ -298,20 +293,10 @@ export function InstitucionalLayout() {
           <Reveal>
             <h2>Galería</h2>
           </Reveal>
-          <div className="inst-gal__grid">
-            {visibles.map((f, i) => (
-              <Reveal key={f.id} delay={i * 50} variant="scale">
-                <button
-                  type="button"
-                  className="inst-gal__item gallery-zoom lift-card"
-                  onClick={() => setLb({ src: f.src, alt: f.alt })}
-                >
-                  <SafeImage src={f.src} alt={f.alt} width={480} height={360} />
-                  <span>{f.categoria}</span>
-                </button>
-              </Reveal>
-            ))}
-          </div>
+          <GaleriaCoverflow
+            fotos={visibles}
+            onOpen={(f) => setLb({ src: f.src, alt: f.alt })}
+          />
         </div>
       </section>
 

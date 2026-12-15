@@ -10,6 +10,8 @@ import { calcularProximaMisa } from '@/lib/proximaMisa'
 import { SafeImage } from '@/components/SafeImage'
 import { Lightbox } from '@/components/Lightbox'
 import { InfoModal } from '@/components/InfoModal'
+import { HeroRotator } from '@/components/HeroRotator'
+import { GaleriaCoverflow } from '@/components/GaleriaCoverflow'
 import { Reveal } from '@/components/Reveal'
 import type { Sacramento } from '@/data/parroquiaData'
 import {
@@ -88,14 +90,7 @@ export function ComunidadLayout() {
 
       <section id="inicio" className="com-hero">
         <div className="com-hero__media">
-          <SafeImage
-            src="/images/clean/hero-templo-fachada.jpg"
-            alt="Comunidad parroquial en el templo"
-            className="com-hero__photo motion-hero-photo"
-            width={1400}
-            height={1050}
-            priority
-          />
+          <HeroRotator imgClassName="com-hero__photo" />
           <div className="com-hero__scrim" aria-hidden />
         </div>
         <div className="com-hero__copy motion-hero-copy">
@@ -251,29 +246,10 @@ export function ComunidadLayout() {
       <section id="galeria" className="section-pad com-feed">
         <div className="container-narrow">
           <h2>Vida en fotos</h2>
-          <div className="com-masonry">
-            {mosaico.map((f, i) => (
-              <Reveal
-                key={f.id}
-                delay={i * 55}
-                variant="scale"
-                className={
-                  i % 5 === 0 ? 'is-tall' : i % 3 === 0 ? 'is-wide' : undefined
-                }
-              >
-                <button
-                  type="button"
-                  className={`gallery-zoom${
-                    i % 5 === 0 ? ' is-tall' : i % 3 === 0 ? ' is-wide' : ''
-                  }`}
-                  onClick={() => setLb({ src: f.src, alt: f.alt })}
-                >
-                  <SafeImage src={f.src} alt={f.alt} width={480} height={600} />
-                  <span>{f.categoria}</span>
-                </button>
-              </Reveal>
-            ))}
-          </div>
+          <GaleriaCoverflow
+            fotos={mosaico}
+            onOpen={(f) => setLb({ src: f.src, alt: f.alt })}
+          />
         </div>
       </section>
 
