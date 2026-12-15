@@ -60,7 +60,7 @@ export function InstitucionalLayout() {
   const reduce = useReducedMotion()
   const sectionIds = useMemo(() => SECTION_IDS, [])
   const { compact, active } = useScrollNav(sectionIds)
-  const { sectionRef: heroRef, y: heroY } = useHeroParallax(78)
+  const { sectionRef: heroRef, mediaRef: heroMediaRef } = useHeroParallax(130)
 
   return (
     <div className="inst">
@@ -103,12 +103,10 @@ export function InstitucionalLayout() {
       </header>
 
       <section id="inicio" className="inst-hero" ref={heroRef}>
-        <motion.div className="inst-hero__bleed" style={{ y: heroY }}>
-          <div className="hero-parallax-media">
-            <HeroRotator imgClassName="inst-hero__photo" />
-            <div className="inst-hero__scrim" aria-hidden />
-          </div>
-        </motion.div>
+        <div className="inst-hero__bleed hero-parallax-media" ref={heroMediaRef}>
+          <HeroRotator imgClassName="inst-hero__photo" />
+          <div className="inst-hero__scrim" aria-hidden />
+        </div>
         <div className="inst-hero__copy motion-hero-copy">
           <p className="inst-hero__eyebrow">{identidad.aniversario}</p>
           <h1>{identidad.nombre}</h1>
@@ -232,7 +230,7 @@ export function InstitucionalLayout() {
           {activo && (
             <Reveal
               as="article"
-              className="inst-panel glass-card lift-card hover-reveal"
+              className="inst-panel glass-card hover-reveal"
               delay={60}
               key={activo.id}
             >
@@ -281,7 +279,7 @@ export function InstitucionalLayout() {
               <Reveal
                 key={p.id}
                 as="article"
-                className="inst-pastoral__card glass-card lift-card hover-reveal"
+                className="inst-pastoral__card glass-card hover-reveal"
                 delay={i * 70}
               >
                 <span className="hover-reveal__mark" aria-hidden />

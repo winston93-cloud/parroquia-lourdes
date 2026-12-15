@@ -1,7 +1,6 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
 import {
   enlaceWhatsAppGeneral,
   enlaceWhatsAppSacramento,
@@ -38,7 +37,7 @@ export function DevocionalLayout() {
     if (cat === 'Todas') return base
     return base.filter((f) => f.categoria === cat)
   }, [galeria, cat])
-  const { sectionRef: heroRef, y: heroY } = useHeroParallax(78)
+  const { sectionRef: heroRef, mediaRef: heroMediaRef } = useHeroParallax(130)
 
   return (
     <div className="dev">
@@ -69,11 +68,9 @@ export function DevocionalLayout() {
       </header>
 
       <section id="inicio" className="dev-hero" ref={heroRef}>
-        <motion.div className="dev-hero__media" style={{ y: heroY }}>
-          <div className="hero-parallax-media">
-            <HeroRotator imgClassName="dev-hero__bg" />
-          </div>
-        </motion.div>
+        <div className="dev-hero__media hero-parallax-media" ref={heroMediaRef}>
+          <HeroRotator imgClassName="dev-hero__bg" />
+        </div>
         <div className="dev-hero__veil motion-hero-veil" aria-hidden />
         <div className="dev-hero__content motion-hero-copy">
           <p className="dev-hero__anni">{identidad.aniversario}</p>
@@ -199,7 +196,7 @@ export function DevocionalLayout() {
           <h2 className="dev-section-title">Sacramentos</h2>
           <div className="dev-sac__grid">
             {sacramentos.map((s) => (
-              <article key={s.id} className="dev-card lift-card hover-reveal">
+              <article key={s.id} className="dev-card hover-reveal">
                 <span className="hover-reveal__mark" aria-hidden />
                 <h3>{s.nombre}</h3>
                 <p>{s.descripcion}</p>
@@ -598,12 +595,6 @@ export function DevocionalLayout() {
             0 2px 6px rgba(27, 54, 93, 0.06),
             0 16px 36px rgba(197, 155, 39, 0.16),
             0 32px 64px rgba(27, 54, 93, 0.08);
-        }
-        .dev-card:hover {
-          box-shadow:
-            0 8px 20px rgba(27, 54, 93, 0.1),
-            0 28px 56px rgba(197, 155, 39, 0.22),
-            0 0 32px rgba(197, 155, 39, 0.16);
         }
         .dev-card h3 {
           margin: 0;
