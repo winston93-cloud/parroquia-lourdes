@@ -37,6 +37,7 @@ export function HeroRotator({
   }, [reduce, slides.length, holdMs, fadeMs])
 
   const slide = slides[index]
+  const position = slide.objectPosition
 
   if (reduce) {
     return (
@@ -46,6 +47,7 @@ export function HeroRotator({
           src={slides[0].src}
           alt={slides[0].alt}
           className={`hero-rotator__img ${imgClassName}`}
+          style={{ objectPosition: slides[0].objectPosition }}
           width={1400}
           height={1050}
           decoding="async"
@@ -67,7 +69,8 @@ export function HeroRotator({
           height={1050}
           decoding="async"
           className={`hero-rotator__img ${imgClassName}`}
-          initial={{ opacity: 0, filter: 'blur(14px)', scale: 1.045 }}
+          style={{ objectPosition: position }}
+          initial={{ opacity: 0, filter: 'blur(14px)', scale: 1.02 }}
           animate={{
             opacity: 1,
             filter: 'blur(0px)',
@@ -81,7 +84,7 @@ export function HeroRotator({
           exit={{
             opacity: 0,
             filter: 'blur(10px)',
-            scale: 1.02,
+            scale: 1.01,
             transition: {
               duration: sec * 0.9,
               ease: [0.4, 0, 0.2, 1],
