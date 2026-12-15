@@ -118,25 +118,20 @@ export const parroquia: ParroquiaData = {
       'Ser una parroquia viva, cercana y misionera, donde cada persona encuentre un hogar de fe, esperanza y amor en la Diócesis de Tampico.',
   },
 
+  // Horarios de eucaristía confirmados por la oficina parroquial (audio dic 2026).
   horarios: {
     misas: [
       {
-        titulo: 'Entre semana',
-        dias: 'Lunes a viernes',
-        horas: ['09:00', '18:00', '19:00 / 20:00 según el día'],
-        nota: 'Confirma el horario del día en oficina o redes; algunos días varían.',
-      },
-      {
-        titulo: 'Sábado (precepto)',
-        dias: 'Sábado',
-        horas: ['09:00', '18:00', '19:00'],
-        nota: 'Las de 18:00 y 19:00 cumplen el precepto dominical.',
+        titulo: 'Martes a sábado',
+        dias: 'Martes a sábado',
+        horas: ['09:00', '19:00'],
+        nota: 'Eucaristías fijas: mañana y noche. El sábado por la tarde cumple precepto dominical.',
       },
       {
         titulo: 'Domingo',
         dias: 'Domingo',
-        horas: ['08:00', '09:00', '10:00', '10:30', '12:00', '18:00', '19:00', '19:30'],
-        nota: '10:00 con niños · 18:00 juvenil (según calendario pastoral).',
+        horas: ['09:00', '10:30', '12:00', '18:00'],
+        nota: 'Cuatro eucaristías. La de 10:30 es para niños.',
       },
     ],
     confesiones: {
@@ -153,17 +148,18 @@ export const parroquia: ParroquiaData = {
     },
   },
 
+  // Requisitos: bautizo/1.ª comunión — listado oficial en foto pendiente de oficina.
+  // Bodas y casos especiales: acudir o llamar a la parroquia (indicación de la oficina).
   sacramentos: [
     {
       id: 'bautizo',
       nombre: 'Bautizos',
       descripcion:
-        'El primer sacramento de la vida cristiana. Celebramos el bautismo de niños y adultos con preparación previa.',
+        'El primer sacramento de la vida cristiana. Solicita el listado oficial de requisitos en la notaría parroquial.',
       requisitos: [
-        'Acta de nacimiento del bautizando',
-        'Plática prebautismal de padres y padrinos',
-        'Padrinos católicos practicantes',
-        'Solicitar fecha con anticipación en notaría',
+        'Acudir o llamar a la notaría para el listado oficial vigente',
+        'Preparación previa de padres y padrinos',
+        'Solicitar fecha con anticipación',
       ],
       whatsappText:
         'Hola, deseo información para Bautizo en la Parroquia Nuestra Señora de Lourdes.',
@@ -172,12 +168,11 @@ export const parroquia: ParroquiaData = {
       id: 'comunion',
       nombre: 'Primera Comunión',
       descripcion:
-        'Preparación catequética para que los niños reciban por primera vez el Cuerpo de Cristo.',
+        'Preparación catequética para recibir por primera vez el Cuerpo de Cristo. El listado oficial se entrega en oficina.',
       requisitos: [
-        'Inscripción en catequesis parroquial',
-        'Acta de bautismo',
-        'Asistencia regular a clases y misas',
-        'Participación de los padres en reuniones',
+        'Acudir o llamar a la notaría / catequesis para el listado oficial',
+        'Inscripción en el proceso parroquial',
+        'Participación de la familia según indiquen en oficina',
       ],
       whatsappText:
         'Hola, deseo información sobre Primera Comunión en Nuestra Señora de Lourdes.',
@@ -188,10 +183,9 @@ export const parroquia: ParroquiaData = {
       descripcion:
         'Fortalece el don del Espíritu Santo. Formación para adolescentes y jóvenes de la parroquia.',
       requisitos: [
-        'Acta de bautismo y de Primera Comunión',
+        'Consultar requisitos vigentes en la notaría parroquial',
         'Inscripción al proceso de Confirmación',
-        'Padrino o madrina confirmados',
-        'Retiro y servicio pastoral',
+        'Padrino o madrina según lineamientos diocesanos',
       ],
       whatsappText:
         'Hola, deseo información sobre Confirmación en Nuestra Señora de Lourdes.',
@@ -200,12 +194,11 @@ export const parroquia: ParroquiaData = {
       id: 'matrimonio',
       nombre: 'Matrimonios',
       descripcion:
-        'Acompañamos a las parejas en la preparación al sacramento del Matrimonio.',
+        'Los requisitos dependen de cada caso. Es necesario acudir o llamar a la parroquia para orientación personalizada.',
       requisitos: [
-        'Actas de bautismo actualizadas de ambos',
-        'Curso prematrimonial',
-        'Entrevista con el párroco',
-        'Trámites civiles al corriente',
+        'Acudir o llamar a la parroquia (obligatorio; varía según el caso)',
+        'Entrevista y orientación en notaría',
+        'No iniciar trámites solo con información de la web',
       ],
       whatsappText:
         'Hola, deseo información para Matrimonio en la Parroquia Nuestra Señora de Lourdes.',
@@ -227,12 +220,11 @@ export const parroquia: ParroquiaData = {
       id: 'xv',
       nombre: 'XV Años / Presentaciones',
       descripcion:
-        'Acción de gracias por la vida de las jóvenes y presentaciones de niños ante el Señor.',
+        'Acción de gracias por la vida de las jóvenes y presentaciones de niños ante el Señor. Coordinar en parroquia.',
       requisitos: [
-        'Reservar fecha con anticipación',
-        'Acta de bautismo cuando aplique',
+        'Acudir o llamar a la notaría para requisitos y fechas',
+        'Reservar con anticipación',
         'Coordinación litúrgica con la parroquia',
-        'Aportación según lineamientos vigentes',
       ],
       whatsappText:
         'Hola, deseo información para XV Años o Presentación en Nuestra Señora de Lourdes.',
@@ -424,34 +416,21 @@ export const parroquia: ParroquiaData = {
   ],
 }
 
-/** Horas de misa aplanadas para el widget “Próxima misa”. */
+/** Horas de misa aplanadas para el widget “Próxima misa” (oficina parroquial, dic 2026). */
 export const MISAS_SEMANA: { dia: number; hora: string; etiqueta: string }[] = [
-  { dia: 0, hora: '08:00', etiqueta: 'Misa dominical' },
   { dia: 0, hora: '09:00', etiqueta: 'Misa dominical' },
-  { dia: 0, hora: '10:00', etiqueta: 'Misa con niños' },
-  { dia: 0, hora: '10:30', etiqueta: 'Misa dominical' },
+  { dia: 0, hora: '10:30', etiqueta: 'Misa con niños' },
   { dia: 0, hora: '12:00', etiqueta: 'Misa dominical' },
-  { dia: 0, hora: '18:00', etiqueta: 'Misa juvenil' },
-  { dia: 0, hora: '19:00', etiqueta: 'Misa dominical' },
-  { dia: 0, hora: '19:30', etiqueta: 'Misa dominical' },
-  { dia: 1, hora: '09:00', etiqueta: 'Misa' },
-  { dia: 1, hora: '18:00', etiqueta: 'Misa' },
-  { dia: 1, hora: '20:00', etiqueta: 'Misa' },
+  { dia: 0, hora: '18:00', etiqueta: 'Misa dominical' },
+  // Sin eucaristía fija el lunes (según oficina).
   { dia: 2, hora: '09:00', etiqueta: 'Misa' },
-  { dia: 2, hora: '18:00', etiqueta: 'Misa' },
   { dia: 2, hora: '19:00', etiqueta: 'Misa' },
-  { dia: 2, hora: '20:00', etiqueta: 'Misa' },
   { dia: 3, hora: '09:00', etiqueta: 'Misa' },
-  { dia: 3, hora: '18:00', etiqueta: 'Misa' },
   { dia: 3, hora: '19:00', etiqueta: 'Misa' },
-  { dia: 3, hora: '20:00', etiqueta: 'Misa' },
-  { dia: 4, hora: '08:00', etiqueta: 'Misa' },
   { dia: 4, hora: '09:00', etiqueta: 'Misa' },
   { dia: 4, hora: '19:00', etiqueta: 'Misa' },
   { dia: 5, hora: '09:00', etiqueta: 'Misa' },
-  { dia: 5, hora: '18:00', etiqueta: 'Misa' },
   { dia: 5, hora: '19:00', etiqueta: 'Misa' },
   { dia: 6, hora: '09:00', etiqueta: 'Misa' },
-  { dia: 6, hora: '18:00', etiqueta: 'Misa de precepto' },
   { dia: 6, hora: '19:00', etiqueta: 'Misa de precepto' },
 ]

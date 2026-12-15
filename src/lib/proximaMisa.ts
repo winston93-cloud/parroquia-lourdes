@@ -81,8 +81,8 @@ export function calcularProximaMisa(base = new Date()): ProximaMisa {
   return (
     candidatos[0] ?? {
       etiqueta: 'Misa dominical',
-      hora: '08:00',
-      cuando: 'Próximo domingo · 08:00',
+      hora: '09:00',
+      cuando: 'Próximo domingo · 09:00',
       fecha: ahora,
       esHoy: false,
     }

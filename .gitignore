@@ -28,6 +28,7 @@ yarn-error.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+/tmp/
 
 # taste skill working files
 .taste-skill/
