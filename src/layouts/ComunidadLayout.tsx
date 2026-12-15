@@ -188,7 +188,9 @@ export function ComunidadLayout() {
                     <Icon size={26} strokeWidth={1.85} />
                   </span>
                   <h3>{p.nombre}</h3>
-                  <p>{p.descripcion}</p>
+                  <p className="com-card__meta">Coordinación</p>
+                  <p>{p.encargado}</p>
+                  {p.descripcion ? <p className="com-card__desc">{p.descripcion}</p> : null}
                 </Reveal>
               )
             })}
@@ -630,7 +632,7 @@ export function ComunidadLayout() {
         }
         .com-card {
           border-radius: 1.25rem;
-          padding: 1.5rem 1.35rem;
+          padding: 1.25rem 1.2rem;
           min-height: 100%;
           background: rgba(255, 255, 255, 0.78) !important;
           backdrop-filter: blur(18px);
@@ -670,14 +672,28 @@ export function ComunidadLayout() {
           color: var(--accent);
         }
         .com-card h3 {
-          margin: 0 0 0.45rem;
-          font-size: 1.25rem;
+          margin: 0 0 0.55rem;
+          font-size: 1.12rem;
+          line-height: 1.25;
+        }
+        .com-card__meta {
+          margin: 0 0 0.2rem !important;
+          color: color-mix(in srgb, var(--sky) 70%, var(--muted)) !important;
+          font-size: 0.72rem !important;
+          font-weight: 650;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
         }
         .com-card p {
           margin: 0;
-          color: var(--muted);
-          font-size: 0.98rem;
-          line-height: 1.45;
+          color: var(--ink);
+          font-size: 0.95rem;
+          line-height: 1.4;
+        }
+        .com-card__desc {
+          margin-top: 0.55rem !important;
+          color: var(--muted) !important;
+          font-size: 0.9rem !important;
         }
         .com-card--sac {
           display: flex;

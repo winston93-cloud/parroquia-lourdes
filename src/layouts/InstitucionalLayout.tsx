@@ -284,7 +284,9 @@ export function InstitucionalLayout() {
                 delay={i * 70}
               >
                 <h3>{p.nombre}</h3>
-                <p>{p.descripcion}</p>
+                <p className="inst-pastoral__meta">Coordinación</p>
+                <p>{p.encargado}</p>
+                {p.descripcion ? <p className="inst-pastoral__desc">{p.descripcion}</p> : null}
               </Reveal>
             ))}
           </div>
@@ -801,14 +803,28 @@ export function InstitucionalLayout() {
             0 14px 32px rgba(15, 41, 66, 0.12);
         }
         .inst-pastoral h3 {
-          font-size: 1.2rem;
-          margin: 0 0 0.45rem;
+          font-size: 1.08rem;
+          margin: 0 0 0.5rem;
+          line-height: 1.25;
+        }
+        .inst-pastoral__meta {
+          margin: 0 0 0.2rem !important;
+          color: color-mix(in srgb, var(--accent) 55%, var(--muted)) !important;
+          font-size: 0.7rem !important;
+          font-weight: 650;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
         }
         .inst-pastoral p {
           margin: 0;
-          color: var(--muted);
-          line-height: 1.55;
-          font-size: 0.95rem;
+          color: var(--ink);
+          line-height: 1.4;
+          font-size: 0.92rem;
+        }
+        .inst-pastoral__desc {
+          margin-top: 0.5rem !important;
+          color: var(--muted) !important;
+          font-size: 0.88rem !important;
         }
 
         .inst-gal__grid {

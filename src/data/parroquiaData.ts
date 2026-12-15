@@ -42,7 +42,9 @@ export interface Sacramento {
 export interface Pastoral {
   id: string
   nombre: string
-  descripcion: string
+  /** Coordinación / encargados del grupo (dato parroquial). */
+  encargado: string
+  descripcion?: string
   icono: 'child' | 'youth' | 'family' | 'heart' | 'music' | 'rosary'
 }
 
@@ -237,43 +239,93 @@ export const parroquia: ParroquiaData = {
     },
   ],
 
+  // Grupos oficiales + encargados (listado parroquial, dic 2026).
+  // #7 Marías: Maestra Nena (corrección explícita; no Sara Ostos).
+  // #17 Sectores: Sara Ostos (indicación provisional de coordinación).
   pastorales: [
+    { id: 'abba', nombre: 'Abbá', encargado: 'Lucrecia', icono: 'rosary' },
+    { id: 'adoradores', nombre: 'Adoradores', encargado: 'Nora Vargas', icono: 'rosary' },
     {
       id: 'catequesis',
-      nombre: 'Catequesis Infantil',
-      descripcion: 'Formación en la fe para niños que se preparan a los sacramentos.',
+      nombre: 'Catequesis',
+      encargado: 'Ernestina Gómez',
       icono: 'child',
     },
     {
-      id: 'juvenil',
-      nombre: 'Pastoral Juvenil',
-      descripcion: 'Encuentros, misa juvenil y servicio para adolescentes y jóvenes.',
-      icono: 'youth',
-    },
-    {
-      id: 'familiar',
-      nombre: 'Pastoral Familiar',
-      descripcion: 'Acompañamiento a matrimonios y hogares en su caminar cristiano.',
-      icono: 'family',
-    },
-    {
-      id: 'caritas',
-      nombre: 'Cáritas Parroquial',
-      descripcion: 'Ayuda concreta a familias en situación vulnerable de nuestra zona.',
-      icono: 'heart',
-    },
-    {
-      id: 'coros',
-      nombre: 'Coros y Liturgia',
-      descripcion: 'Música y servicio al altar que elevan la celebración de la Eucaristía.',
+      id: 'coro-infantil',
+      nombre: 'Coro Infantil',
+      encargado: 'Gabriela Mideles',
       icono: 'music',
     },
     {
-      id: 'legion',
-      nombre: 'Legión de María',
-      descripcion: 'Oración y apostolado mariano al estilo de la Virgen de Lourdes.',
+      id: 'jovenes-profesionistas',
+      nombre: 'Jóvenes Profesionistas',
+      encargado: 'Valeria',
+      icono: 'youth',
+    },
+    { id: 'liturgia', nombre: 'Liturgia', encargado: 'Alfredo Vargas', icono: 'music' },
+    {
+      id: 'marias-sagrarios',
+      nombre: 'Marías de los Sagrarios',
+      encargado: 'Maestra Nena',
       icono: 'rosary',
     },
+    {
+      id: 'matrimonios',
+      nombre: 'Matrimonios',
+      encargado: 'Jesús Eduardo Flores Villanueva y Rosa Leonor Peña Zamarripa',
+      icono: 'family',
+    },
+    {
+      id: 'monaguillos',
+      nombre: 'Monaguillos',
+      encargado: 'Diana y Adrián',
+      icono: 'child',
+    },
+    {
+      id: 'casa-comun',
+      nombre: 'Pastoral Cuidado de la Casa Común',
+      encargado: 'Amalia',
+      icono: 'heart',
+    },
+    {
+      id: 'pastoral-mujer',
+      nombre: 'Pastoral de la Mujer',
+      encargado: 'Roberta Leal',
+      icono: 'heart',
+    },
+    {
+      id: 'pastoral-salud',
+      nombre: 'Pastoral de la Salud',
+      encargado: 'Marco Chong',
+      icono: 'heart',
+    },
+    {
+      id: 'pastoral-social',
+      nombre: 'Pastoral Social',
+      encargado: 'Álvaro y Margarita Camacho',
+      icono: 'heart',
+    },
+    {
+      id: 'pastoral-vocacional',
+      nombre: 'Pastoral Vocacional',
+      encargado: 'Cecy Cavazos',
+      icono: 'rosary',
+    },
+    {
+      id: 'renovacion',
+      nombre: 'Renovación',
+      encargado: 'Carlos Gerardo Isidro Pérez y Odett Mejía Boer',
+      icono: 'youth',
+    },
+    {
+      id: 'san-charbel',
+      nombre: 'San Chárbel',
+      encargado: 'Claudia Manzur',
+      icono: 'rosary',
+    },
+    { id: 'sectores', nombre: 'Sectores', encargado: 'Sara Ostos', icono: 'family' },
+    { id: 'siervos', nombre: 'Siervos', encargado: 'Jorge Martínez', icono: 'heart' },
   ],
 
   galeria: [
